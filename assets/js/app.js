@@ -387,6 +387,34 @@
     show(albums[0], filters.firstChild, false);
   }
 
+  function renderModel(model) {
+    var lock = document.getElementById('model-lock');
+    if (lock) lock.hidden = true;
+    var scheme = document.getElementById('model-scheme');
+    if (scheme && model.svg) scheme.innerHTML = model.svg;
+
+    var params = document.getElementById('model-params');
+    if (params && model.params) {
+      params.innerHTML = '<dl class="params" style="margin-top:1.6em">' + model.params.map(function (p) {
+        return '<div class="param"><dt>' + esc(p.name) + '</dt><dd>' + esc(p.value) +
+          '<small>' + esc(p.meaning) + '</small></dd></div>';
+      }).join('') + '</dl>';
+    }
+
+    var howto = document.getElementById('model-howto');
+    if (howto && model.howto) howto.innerHTML = model.howto;
+
+    var fs = document.getElementById('model-formulas');
+    if (fs && model.formulas) {
+      fs.innerHTML = '<div class="grid-3" style="margin-top:1.8em">' + model.formulas.map(function (f) {
+        return '<div class="note note--dark"><p class="note__title">' + esc(f.name) + '</p>' +
+          '<p style="font-family:var(--sans);font-size:1.02rem;line-height:1.5;color:var(--paper)">' +
+          esc(f.expression) + '</p><p class="small" style="color:var(--muted-2);margin-top:.8em">' +
+          esc(f.note) + '</p></div>';
+      }).join('') + '</div>';
+    }
+  }
+
   function renderGeo(geo) {
     var scheme = document.getElementById('geo-scheme');
     if (scheme && geo.svg) scheme.innerHTML = geo.svg;
@@ -421,6 +449,7 @@
       if (!data) return;
       showMap();
       if (data.geo) renderGeo(data.geo);
+      if (data.model) renderModel(data.model);
       var shell = document.querySelector('.chapters[data-book]');
       if (shell) openBook(shell, data);
       addLockedPhotos(data);
