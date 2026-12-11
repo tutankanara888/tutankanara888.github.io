@@ -363,9 +363,22 @@
     show(albums[0], filters.firstChild, false);
   }
 
+  function showMap() {
+    var fig = document.querySelector('[data-map]');
+    if (!fig) return;
+    var img = fig.querySelector('img');
+    if (img) {
+      img.src = 'assets/img/art/map1.jpg';
+      img.alt = 'Карта появления порталов';
+    }
+    var cap = fig.querySelector('figcaption');
+    if (cap) cap.textContent = 'Карта появления порталов — одна из иллюстраций четвёртой книги.';
+  }
+
   if (SN.isUnlocked()) {
     SN.stored().then(function (data) {
       if (!data) return;
+      showMap();
       var shell = document.querySelector('.chapters[data-book]');
       if (shell) openBook(shell, data);
       addLockedPhotos(data);
