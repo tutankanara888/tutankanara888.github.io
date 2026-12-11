@@ -414,7 +414,7 @@
         var next = new URLSearchParams(location.search).get('next');
         window.location.href = next || 'private/index.html';
       }).catch(function () {
-        msg.textContent = 'Код не подошёл. Проверьте последнюю главу четвёртой книги.';
+        msg.textContent = 'Код не подошёл. Проверьте, правильно ли он введён.';
         msg.className = 'access__msg is-error';
         btn.disabled = false;
       });
