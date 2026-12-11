@@ -65,7 +65,7 @@
   var kindFilters = document.getElementById('photo-filters');
   var bookFilters = document.getElementById('book-filters');
   var search = document.getElementById('photo-search');
-  var state = { kind: 'all', book: 'all', q: '' };
+  var state = { kind: 'all', book: 'b1', q: '' };
 
   function applyPhotoFilters() {
     if (!grid) return;
@@ -102,6 +102,7 @@
       applyPhotoFilters();
     });
   }
+  if (grid) applyPhotoFilters();
 
   /* ---------- лайтбокс ---------- */
   var lb = document.getElementById('lightbox');
@@ -275,9 +276,53 @@
     }
   }
 
-  var shell = document.querySelector('.chapters[data-book]');
-  if (shell && SN.isUnlocked()) {
-    SN.stored().then(function (data) { if (data) openBook(shell, data); });
+  function photoSrc(p) {
+    var wide = p.kind === 'formula' || p.kind === 'map' || p.kind === 'doc';
+    return 'assets/img/' + (wide ? 'wide' : 'thumb') + '/' + p.base + '.jpg';
+  }
+
+  function renderPhoto(p) {
+    return '<figure data-book="' + p.book + '" data-kind="' + p.kind + '" data-chapter="' +
+      (p.chapter_num || 0) + '" data-cap="' + esc(p.caption) + '" tabindex="0">' +
+      '<img src="' + photoSrc(p) + '" alt="' + esc(p.caption) + '" loading="lazy">' +
+      '<figcaption>' + esc(p.caption) + '</figcaption></figure>';
+  }
+
+  function updatePhotoCounts() {
+    if (!grid) return;
+    var figs = grid.querySelectorAll('figure');
+    var byKind = {}, byBook = {};
+    figs.forEach(function (f) {
+      byKind[f.dataset.kind] = (byKind[f.dataset.kind] || 0) + 1;
+      byBook[f.dataset.book] = (byBook[f.dataset.book] || 0) + 1;
+    });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      el.textContent = el.dataset.count === 'all' ? figs.length : (byKind[el.dataset.count] || 0);
+    });
+    document.querySelectorAll('[data-bcount]').forEach(function (el) {
+      el.textContent = byBook[el.dataset.bcount] || 0;
+    });
+    var sum = document.getElementById('photo-summary');
+    if (sum) sum.textContent = figs.length + ' изображений открыто';
+  }
+
+  function addLockedPhotos(data) {
+    if (!grid || !data || !data.photos || !data.photos.length) return;
+    var html = data.photos.map(renderPhoto).join('');
+    grid.insertAdjacentHTML('beforeend', html);
+    updatePhotoCounts();
+    applyPhotoFilters();
+    var note = document.getElementById('photos-locked-note');
+    if (note) note.remove();
+  }
+
+  if (SN.isUnlocked()) {
+    SN.stored().then(function (data) {
+      if (!data) return;
+      var shell = document.querySelector('.chapters[data-book]');
+      if (shell) openBook(shell, data);
+      addLockedPhotos(data);
+    });
   }
 
   /* кабинет: без кода — на страницу входа */
