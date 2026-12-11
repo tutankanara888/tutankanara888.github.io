@@ -112,9 +112,14 @@
   var visible = [];
   var index = 0;
 
-  function openLb(fig) {
+  var activeGrid = null;
+
+  function openLb(fig, container) {
     if (!lb) return;
-    visible = Array.prototype.slice.call(grid.querySelectorAll('figure')).filter(function (f) { return f.style.display !== 'none'; });
+    activeGrid = container || grid;
+    visible = Array.prototype.slice.call(activeGrid.querySelectorAll('figure')).filter(function (f) {
+      return f.style.display !== 'none';
+    });
     index = visible.indexOf(fig);
     renderLb();
     lb.classList.add('is-open');
@@ -124,8 +129,8 @@
     var fig = visible[index];
     if (!fig) return;
     var img = fig.querySelector('img');
-    var src = img.getAttribute('src');
-    if (src.indexOf('/thumb/') !== -1) src = src.replace('/thumb/', '/full/');
+    var src = fig.dataset.full || img.getAttribute('src');
+    if (!fig.dataset.full && src.indexOf('/thumb/') !== -1) src = src.replace('/thumb/', '/full/');
     lbImg.src = src;
     lbImg.alt = img.alt || '';
     lbCap.textContent = fig.dataset.cap || '';
@@ -142,18 +147,19 @@
     index = (index + d + visible.length) % visible.length;
     renderLb();
   }
-  if (grid) {
-    grid.addEventListener('click', function (e) {
+  function bindGallery(container) {
+    container.addEventListener('click', function (e) {
       var fig = e.target.closest('figure');
-      if (fig) openLb(fig);
+      if (fig) openLb(fig, container);
     });
-    grid.addEventListener('keydown', function (e) {
+    container.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         var fig = e.target.closest('figure');
-        if (fig) { e.preventDefault(); openLb(fig); }
+        if (fig) { e.preventDefault(); openLb(fig, container); }
       }
     });
   }
+  if (grid) bindGallery(grid);
   if (lb) {
     document.getElementById('lb-close').addEventListener('click', closeLb);
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb__img')) closeLb(); });
@@ -316,12 +322,54 @@
     if (note) note.remove();
   }
 
+  function renderMaterials(albums) {
+    var matGrid = document.getElementById('materials-grid');
+    var filters = document.getElementById('album-filters');
+    var desc = document.getElementById('album-desc');
+    var count = document.getElementById('materials-count');
+    if (!matGrid || !filters || !albums || !albums.length) return;
+
+    var lock = document.getElementById('materials-lock');
+    var body = document.getElementById('materials-body');
+    if (lock) lock.hidden = true;
+    if (body) body.hidden = false;
+    var head = document.getElementById('materials-head');
+    if (head) head.style.paddingBottom = 'clamp(20px,3vw,36px)';
+
+    function show(album, chip, scroll) {
+      filters.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+      if (chip) chip.classList.add('is-active');
+      matGrid.innerHTML = album.photos.map(function (ph) {
+        var dir = 'assets/materials/' + album.id + '/';
+        return '<figure data-full="' + dir + ph.file + '.jpg" data-cap="" tabindex="0">' +
+          '<img src="' + dir + ph.file + '-t.jpg" loading="lazy" alt=""></figure>';
+      }).join('');
+      if (desc) desc.textContent = album.desc || '';
+      if (count) count.textContent = album.title + ' — ' + album.photos.length + ' кадров';
+      if (scroll && body) {
+        window.scrollTo({ top: body.offsetTop - 80, behavior: 'smooth' });
+      }
+    }
+
+    albums.forEach(function (album, i) {
+      var b = document.createElement('button');
+      b.className = 'chip chip--dark' + (i === 0 ? ' is-active' : '');
+      b.textContent = album.title + ' (' + album.photos.length + ')';
+      b.addEventListener('click', function () { show(album, b, true); });
+      filters.appendChild(b);
+    });
+
+    bindGallery(matGrid);
+    show(albums[0], filters.firstChild, false);
+  }
+
   if (SN.isUnlocked()) {
     SN.stored().then(function (data) {
       if (!data) return;
       var shell = document.querySelector('.chapters[data-book]');
       if (shell) openBook(shell, data);
       addLockedPhotos(data);
+      if (data.materials) renderMaterials(data.materials);
     });
   }
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дополнительные материалы — Секретов нет</title>
+<meta name="description" content="Фотоархив перевала Дятлова, которого нет в книгах.">
+<meta property="og:title" content="Дополнительные материалы — Секретов нет">
+<meta property="og:description" content="Фотоархив перевала Дятлова, которого нет в книгах.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/full/b1-003.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0f">
+<link rel="preload" href="assets/fonts/unbounded-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-materials">
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-head" id="head">
+  <a class="brand" href="index.html" aria-label="Секретов нет — на главную">
+    <span class="brand__mark"><span>СН</span></span>
+    <span class="brand__text">Секретов <b>нет</b></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Основная навигация"><a href="rassledovanie.html">Расследование</a><a href="knigi.html">Книги</a><a href="geografia.html">География</a><a href="foto.html">Фотоархив</a><a href="materialy.html" aria-current="page">Материалы</a><a href="model.html">Модель</a></nav>
+  <div class="head-cta"><a class="btn btn--solid" href="dostup.html">Вход по коду</a></div>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<main id="main">
+
+<section class="band band--ink-2" id="materials-head" style="padding-top:clamp(120px,15vh,180px)">
+  <div class="shell">
+    <p class="kicker">Дополнительные материалы</p>
+    <h1 class="h1">Фотоархив перевала</h1>
+    <p class="lead" style="margin-top:1.2em;color:#c9cdc8;max-width:56ch">Плёнки, поисковые работы, портреты и документы, которых нет в книгах. Раздел открывается кодом из книги.</p>
+    <div id="materials-lock" class="lock" style="max-width:640px;margin-top:2.4em">
+      <h3 class="h3">Доступ по коду</h3>
+      <p>Введите код из последней главы четвёртой книги — и здесь появятся альбомы: плёнки, поисковые работы, фотографии с Дятловым, Дубининой, Золотарёвым, Колеватовым, Тибо и материалы следователя.</p>
+      <p><a class="btn btn--solid" href="dostup.html?next=materialy.html">Ввести код</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink" id="materials-body" style="padding-top:clamp(24px,4vw,48px)" hidden>
+  <div class="shell">
+    <div style="display:flex;gap:.45em;flex-wrap:wrap;margin-bottom:1.4em" id="album-filters"></div>
+    <p class="small" id="album-desc" style="color:var(--paper-3);max-width:70ch;margin:0 0 1.8em"></p>
+    <div class="photogrid" id="materials-grid"></div>
+    <p class="small muted" style="margin-top:1.6em" id="materials-count"></p>
+  </div>
+</section>
+
+<section class="band band--ink" style="padding-top:0">
+  <div class="shell">
+    <div class="note note--dark" id="sources" style="max-width:820px">
+      <p class="note__title">Об источниках</p>
+      <p>Материалы собраны из открытых источников и авторского архива; часть кадров — архивные фотографии и документы. Если вы правообладатель и хотите уточнить подпись или убрать материал — <a class="link-u" href="ob-avtore.html#contacts">напишите автору</a>.</p>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+  <div class="lb__bar"><span id="lb-count"></span><button class="lb__close" id="lb-close">закрыть</button></div>
+  <div class="lb__img"><img id="lb-img" alt=""></div>
+  <div class="lb__cap" id="lb-cap"></div>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div class="foot__brand">
+      <div class="brand" style="margin-bottom:1.2em"><span class="brand__mark">СН</span><span class="brand__text">Секретов <b>нет</b></span></div>
+      <p>Сайт-приложение к циклу расследований о перевале Дятлова. Не заменяет книги: здесь — обзор, карты, досье и материалы, которых нет в тексте.</p>
+    </div>
+    <div><h4>Разделы</h4><ul>
+      <li><a href="rassledovanie.html">О расследовании</a></li>
+      <li><a href="knigi.html">Книги I–IV</a></li>
+      <li><a href="geografia.html">Другие перевалы</a></li>
+      <li><a href="foto.html">Фотоархив</a></li>
+      <li><a href="materialy.html">Доп. материалы</a></li>
+    </ul></div>
+    <div><h4>Читателям</h4><ul>
+      <li><a href="dostup.html">Вход по коду из книги</a></li>
+      <li><a href="model.html">Как устроена модель</a></li>
+      <li><a href="ob-avtore.html">Об авторе и проекте</a></li>
+      <li><a href="https://author.today/work/602409" rel="noopener" target="_blank">Купить на Author.Today</a></li>
+    </ul></div>
+    <div><h4>Правовое</h4><ul>
+      <li><a href="ob-avtore.html#disclaimer">Дисклеймер</a></li>
+      <li><a href="ob-avtore.html#rights">Права на материалы</a></li>
+      <li><a href="ob-avtore.html#contacts">Связаться</a></li>
+    </ul></div>
+  </div>
+  <div class="shell foot__bottom">
+    <span>© Сергей Подгорных. Тексты и изображения книг цикла.</span>
+    <span>Сделано как приложение к серии, а не замена ей.</span>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

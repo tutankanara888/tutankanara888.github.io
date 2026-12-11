@@ -493,3 +493,8 @@ p:last-child{margin-bottom:0}
 .page-about .site-head:not(.is-solid) .nav a{color:#4b514e}
 .page-about .site-head:not(.is-solid) .nav a:hover{color:var(--ink)}
 .page-about .site-head.is-solid .nav a{color:var(--paper-3)}
+
+[hidden]{display:none !important}
+
+#album-filters{max-width:100%}
+#album-filters .chip{max-width:100%;white-space:normal;text-align:left}
