@@ -242,6 +242,30 @@
 
   window.SN = SN;
 
+  var accessBox = document.getElementById('access-state');
+  var accessLabel = document.getElementById('access-label');
+  var accessBtn = document.getElementById('access-btn');
+
+  function refreshAccess() {
+    var on = SN.isUnlocked();
+    document.body.classList.toggle('is-unlocked', on);
+    if (accessBox) accessBox.classList.toggle('is-unlocked', on);
+    if (accessLabel) accessLabel.textContent = on ? 'полный доступ' : 'гостевой доступ';
+    if (accessBtn) accessBtn.textContent = on ? 'Выйти' : 'Войти';
+  }
+  refreshAccess();
+
+  if (accessBtn) {
+    accessBtn.addEventListener('click', function () {
+      if (SN.isUnlocked()) {
+        SN.lock();
+        window.location.reload();
+      } else {
+        window.location.href = (accessBox && accessBox.dataset.login) || 'dostup.html';
+      }
+    });
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -363,6 +387,23 @@
     show(albums[0], filters.firstChild, false);
   }
 
+  function renderGeo(geo) {
+    var scheme = document.getElementById('geo-scheme');
+    if (scheme && geo.svg) scheme.innerHTML = geo.svg;
+    var note = document.getElementById('geo-note');
+    if (note) note.remove();
+    var box = document.getElementById('geo-table');
+    if (box && geo.table) {
+      var rows = geo.table.map(function (r) {
+        return '<tr><td class="num">' + esc(r.circle) + '</td><td class="num">' + esc(r.name) +
+          '</td><td class="num">' + esc(r.dist) + ' км</td><td>' + esc(r.note) + '</td></tr>';
+      }).join('');
+      box.innerHTML = '<div style="overflow-x:auto;margin-top:1.4em"><table class="table">' +
+        '<thead><tr><th>Круг</th><th>Точка</th><th>Расстояние</th><th>Что это</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>';
+    }
+  }
+
   function showMap() {
     var fig = document.querySelector('[data-map]');
     if (!fig) return;
@@ -379,6 +420,7 @@
     SN.stored().then(function (data) {
       if (!data) return;
       showMap();
+      if (data.geo) renderGeo(data.geo);
       var shell = document.querySelector('.chapters[data-book]');
       if (shell) openBook(shell, data);
       addLockedPhotos(data);

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>География — Секретов нет</title>
-<meta name="description" content="Карта системы: другие «перевалы Дятлова», расстояния и номера кругов.">
+<meta name="description" content="Другие «перевалы Дятлова»: случаи, о которых рассказывает цикл.">
 <meta property="og:title" content="География — Секретов нет">
-<meta property="og:description" content="Карта системы: другие «перевалы Дятлова», расстояния и номера кругов.">
+<meta property="og:description" content="Другие «перевалы Дятлова»: случаи, о которых рассказывает цикл.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/full/b1-003.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,11 @@
     <span class="brand__text">Секретов <b>нет</b></span>
   </a>
   <nav class="nav" id="nav" aria-label="Основная навигация"><a href="rassledovanie.html">Расследование</a><a href="knigi.html">Книги</a><a href="geografia.html" aria-current="page">География</a><a href="foto.html">Фотоархив</a><a href="materialy.html">Материалы</a><a href="model.html">Модель</a></nav>
-  <div class="head-cta"><a class="btn btn--solid" href="dostup.html">Вход по коду</a></div>
+  <div class="head-access" id="access-state" data-login="dostup.html">
+    <span class="head-access__dot" aria-hidden="true"></span>
+    <span class="head-access__label" id="access-label">гостевой доступ</span>
+    <button class="head-access__btn" id="access-btn" type="button">Войти</button>
+  </div>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
 <main id="main">
@@ -34,18 +38,20 @@
     <div>
       <p class="kicker">География</p>
       <h1 class="h1">Другие «перевалы Дятлова»</h1>
-      <p class="lead" style="margin-top:1.2em;color:#c9cdc8">Если порталы — система, у неё есть центр и шаг. Центр — кедр и настил на перевале. Шаг — 331,5 километра. На этой схеме — восемь точек, которые автор считает проявлениями той же системы.</p>
-      <p class="small muted" style="margin-top:1.4em">Расстояния — по книге, азимуты — расчётные, от перевала. Кольца подписаны номерами кругов.</p>
+      <p class="lead" style="margin-top:1.2em;color:#c9cdc8">Если порталы — система, у неё есть центр и шаг. Центр — кедр и настил на перевале, и от него автор откладывает кольца. На схеме — точки, которые он считает проявлениями той же системы.</p>
+      <p class="small muted" id="geo-note" style="margin-top:1.4em">Схема с кольцами и расстояниями, а также таблица открываются кодом из книги. <a class="link-u" href="dostup.html">Ввести код</a></p>
     </div>
-    <figure class="map-fig" style="max-width:560px;justify-self:center"><svg viewBox="0 0 560 560" role="img" aria-label="Схема системы: концентрические круги вокруг перевала Дятлова"><line class="spoke" x1="280.0" y1="280.0" x2="280.0" y2="95.2"/><line class="spoke" x1="280.0" y1="280.0" x2="372.4" y2="120.0"/><line class="spoke" x1="280.0" y1="280.0" x2="440.0" y2="187.6"/><line class="spoke" x1="280.0" y1="280.0" x2="464.8" y2="280.0"/><line class="spoke" x1="280.0" y1="280.0" x2="440.0" y2="372.4"/><line class="spoke" x1="280.0" y1="280.0" x2="372.4" y2="440.0"/><line class="spoke" x1="280.0" y1="280.0" x2="280.0" y2="464.8"/><line class="spoke" x1="280.0" y1="280.0" x2="187.6" y2="440.0"/><line class="spoke" x1="280.0" y1="280.0" x2="120.0" y2="372.4"/><line class="spoke" x1="280.0" y1="280.0" x2="95.2" y2="280.0"/><line class="spoke" x1="280.0" y1="280.0" x2="120.0" y2="187.6"/><line class="spoke" x1="280.0" y1="280.0" x2="187.6" y2="120.0"/><circle class="ring" cx="280.0" cy="280.0" r="17.4"/><text class="ring-label" x="295.4" y="277.0" text-anchor="end">1</text><circle class="ring" cx="280.0" cy="280.0" r="34.9"/><text class="ring-label" x="312.9" y="277.0" text-anchor="end">2</text><circle class="ring" cx="280.0" cy="280.0" r="52.3"/><text class="ring-label" x="330.3" y="277.0" text-anchor="end">3</text><circle class="ring" cx="280.0" cy="280.0" r="69.7"/><text class="ring-label" x="347.7" y="277.0" text-anchor="end">4</text><circle class="ring" cx="280.0" cy="280.0" r="87.2"/><text class="ring-label" x="365.2" y="277.0" text-anchor="end">5</text><circle class="ring" cx="280.0" cy="280.0" r="104.6"/><text class="ring-label" x="382.6" y="277.0" text-anchor="end">6</text><circle class="ring ring--major" cx="280.0" cy="280.0" r="122.0"/><text class="ring-label" x="400.0" y="277.0" text-anchor="end">7</text><circle class="ring ring--major" cx="280.0" cy="280.0" r="139.5"/><text class="ring-label" x="417.5" y="277.0" text-anchor="end">8</text><circle class="ring" cx="280.0" cy="280.0" r="156.9"/><text class="ring-label" x="434.9" y="277.0" text-anchor="end">9</text><circle class="ring" cx="280.0" cy="280.0" r="174.3"/><text class="ring-label" x="452.3" y="277.0" text-anchor="end">10</text><line class="axis" x1="280.0" y1="280.0" x2="207.0" y2="378.6"/><g><circle class="pt-hit" cx="197.4" cy="372.3"/><circle class="pt" cx="197.4" cy="372.3" r="4.4"/><title>Фишт — 2355 км, 7-й круг</title></g><g><circle class="pt-hit" cx="148.2" cy="325.4"/><circle class="pt" cx="148.2" cy="325.4" r="4.4"/><title>Поп-Иван — 2650 км, 8-й круг</title></g><g><circle class="pt-hit" cx="226.5" cy="234.4"/><circle class="pt" cx="226.5" cy="234.4" r="4.4"/><title>Чивруай — 1337 км, 4-й круг</title></g><g><circle class="pt-hit" cx="432.4" cy="288.8"/><circle class="pt" cx="432.4" cy="288.8" r="4.4"/><title>Коровина — 2903 км, 9-й круг</title></g><g><circle class="pt-hit" cx="341.9" cy="405.2"/><circle class="pt" cx="341.9" cy="405.2" r="4.4"/><title>Шатаева — 2656 км, 8-й круг</title></g><g><circle class="pt-hit" cx="457.9" cy="276.3"/><circle class="pt" cx="457.9" cy="276.3" r="4.4"/><title>Орлов — 3384 км, 10-й круг</title></g><g><circle class="pt-hit" cx="294.4" cy="248.5"/><circle class="pt" cx="294.4" cy="248.5" r="4.4"/><title>Ерёмкин — 658 км, 2-й круг</title></g><circle class="pt pt--origin" cx="207.0" cy="378.6" r="4.6"/><text class="pt-label" x="197.0" y="394.6" text-anchor="end">Эльбрус</text><text class="pt-label" x="207.4" y="366.3" text-anchor="start">Фишт</text><text class="pt-label" x="154.2" y="341.4" text-anchor="middle">Поп-Иван</text><text class="pt-label" x="238.5" y="238.4" text-anchor="start">Чивруай</text><text class="pt-label" x="420.4" y="292.8" text-anchor="end">Коровина</text><text class="pt-label" x="353.9" y="399.2" text-anchor="start">Шатаева</text><text class="pt-label" x="459.9" y="264.3" text-anchor="middle">Орлов</text><text class="pt-label" x="304.4" y="262.5" text-anchor="start">Ерёмкин</text><circle class="center" cx="280.0" cy="280.0" r="6"/><text class="center-label" x="280.0" y="302.0" text-anchor="middle">Перевал Дятлова</text><text class="ring-label" x="280.0" y="316.0" text-anchor="middle">61,764844° N · 59,454150° E</text></svg></figure>
+    <figure class="map-fig" id="geo-scheme" style="max-width:560px;justify-self:center">
+      <img src="assets/img/art/hero.jpg" alt="Иллюстрация из книги" loading="lazy" style="width:100%;display:block">
+    </figure>
   </div>
 </section>
 
 <section class="band band--paper">
   <div class="shell">
     <h2 class="h2">Расстояния и круги</h2>
-    <div style="overflow-x:auto;margin-top:1.4em">
-      <table class="table"><thead><tr><th>Круг</th><th>Точка</th><th>Расстояние</th><th>Что это</th></tr></thead><tbody><tr><td class="num">2</td><td class="num">Ерёмкин</td><td class="num">658 км</td><td>Приполярный Урал, 1988</td></tr><tr><td class="num">4</td><td class="num">Чивруай</td><td class="num">1337 км</td><td>Хибины, 1973</td></tr><tr><td class="num">7</td><td class="num">Эльбрус</td><td class="num">2333 км</td><td>стартовая точка, 1942</td></tr><tr><td class="num">7</td><td class="num">Фишт</td><td class="num">2355 км</td><td>вторая точка запуска</td></tr><tr><td class="num">8</td><td class="num">Поп-Иван</td><td class="num">2650 км</td><td>Карпаты, 2019</td></tr><tr><td class="num">8</td><td class="num">Шатаева</td><td class="num">2656 км</td><td>Памир, 1974</td></tr><tr><td class="num">9</td><td class="num">Коровина</td><td class="num">2903 км</td><td>Хамар-Дабан, 1993</td></tr><tr><td class="num">10</td><td class="num">Орлов</td><td class="num">3384 км</td><td>Сохондо, 1981</td></tr></tbody></table>
+    <div id="geo-table">
+      <p class="small muted" style="margin-top:1em">Таблица расстояний и кругов открывается кодом из книги. <a class="link-u" href="dostup.html">Ввести код</a></p>
     </div>
     <p class="small muted" style="margin-top:1.2em">Полная таблица кругов, периодов и расчётных дат — в четвёртой книге и в закрытом разделе сайта.</p>
   </div>
@@ -61,91 +67,91 @@
         <div class="case__top"><span class="case__year">1959</span><span class="case__place">Северный Урал</span></div>
         <h3>Группа Игоря Дятлова</h3>
         <p>Девять туристов Уральского политехнического института погибли в лыжном походе к Отортену. Палатку нашли разрезанной, тела — на склоне и в овраге у ручья. Официально — стихийная сила, сверх возможностей человека. В цикле этот случай — не загадка, а точка отсчёта: автор считает, что группа ушла с перевала живой.</p>
-        <div class="case__foot"><span>склон Холатчахля, перевал Дятлова</span><span>0 км</span><span>центр системы</span><span>базовый случай</span></div>
+        <div class="case__foot"><span>склон Холатчахля, перевал Дятлова</span><span class="code-only">0 км</span><span class="code-only">центр системы</span><span>базовый случай</span></div>
       </article>
       <article class="case" id="30-" data-book="b2">
         <div class="case__top"><span class="case__year">1975</span><span class="case__place">Западный Кавказ, Адыгея</span></div>
         <h3>30-й Всесоюзный маршрут</h3>
         <p>Плановый маршрут, который проходили даже дети, накрыло внезапным ураганом. Группа раскололась: одни ушли вниз, другие остались. Погибшие — в позах, знакомых по перевалу Дятлова.</p>
-        <div class="case__foot"><span>Гузерипль, балка Могильная</span><span>2350 км</span><span>седьмой круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>Гузерипль, балка Могильная</span><span class="code-only">2350 км</span><span class="code-only">седьмой круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b2">
         <div class="case__top"><span class="case__year">1986</span><span class="case__place">Краснодарский край</span></div>
         <h3>Группа Брагинца</h3>
         <p>Поход выходного дня, на учёт не встали. В непогоду двое вышли за помощью, руководитель вернулся к группе и погиб отдельно, ниже, под скалами. Тёплые вещи остались сухими в полиэтилене. Один из погибших поседел.</p>
-        <div class="case__foot"><span>седловина Фишта, ~2450 м</span><span>2357 км</span><span>седьмой круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>седловина Фишта, ~2450 м</span><span class="code-only">2357 км</span><span class="code-only">седьмой круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b1">
         <div class="case__top"><span class="case__year">1993</span><span class="case__place">Бурятия</span></div>
         <h3>Группа Людмилы Коровиной</h3>
         <p>Шестеро погибли летом от переохлаждения, почти все — в тонких трико, трое босиком. Выжила одна девушка. Люди бились головой о камни, у первого погибшего шла пена изо рта. Руководительница лежала сверху на участнике.</p>
-        <div class="case__foot"><span>пик Ретранслятор, Хамар-Дабан</span><span>2903 км</span><span>девятый круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>пик Ретранслятор, Хамар-Дабан</span><span class="code-only">2903 км</span><span class="code-only">девятый круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b2">
         <div class="case__top"><span class="case__year">1973</span><span class="case__place">Кольский полуостров</span></div>
         <h3>Чивруай</h3>
         <p>Десять студентов Куйбышевского авиационного института в сумерки полезли на плато в пургу при −24 °C и ветре до 50 м/с. Пятеро легли на расстеленную палатку и замёрзли, не достав тёплые вещи.</p>
-        <div class="case__foot"><span>плато Чивруай, Ловозёрские тундры</span><span>1337 км</span><span>четвёртый круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>плато Чивруай, Ловозёрские тундры</span><span class="code-only">1337 км</span><span class="code-only">четвёртый круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-1961" data-book="b2">
         <div class="case__top"><span class="case__year">1961</span><span class="case__place">Мурманская область</span></div>
         <h3>Хибины, 1961</h3>
         <p>Группа студентов Ленинградского сельхозинститута не вернулась из похода. Искали военные и милиция, двоих нашли только через два месяца. Один пытался выйти сам и не дошёл.</p>
-        <div class="case__foot"><span>Хибины</span><span>— км</span><span>—</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>Хибины</span><span class="code-only">— км</span><span class="code-only">—</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">1974</span><span class="case__place">Памир</span></div>
         <h3>Группа Эльвиры Шатаевой</h3>
         <p>Женская группа мастеров спорта. Ураган порвал палатки и унёс тёплые вещи, спасатели не смогли пробиться. Одну из погибших нашли накрывшей другой альпинисткой — «фирменный стиль дятловцев».</p>
-        <div class="case__foot"><span>пик Ленина, 7500 м</span><span>2656 км</span><span>восьмой круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>пик Ленина, 7500 м</span><span class="code-only">2656 км</span><span class="code-only">восьмой круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">1981</span><span class="case__place">Забайкалье</span></div>
         <h3>Группа Орлова</h3>
         <p>Четверо опытных таёжников пропали на шестнадцатикилометровом переходе к зимовью. Трое найдены в одинаковых позах с раскинутыми руками, четвёртый — в 700 метрах дальше, лицом в снег, с разложенными по пути вещами.</p>
-        <div class="case__foot"><span>голец Быркыхтын-Янг, Сохондо</span><span>3384 км</span><span>десятый круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>голец Быркыхтын-Янг, Сохондо</span><span class="code-only">3384 км</span><span class="code-only">десятый круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">1988</span><span class="case__place">Приполярный Урал</span></div>
         <h3>Группа Ерёмкина</h3>
         <p>Погибли тринадцать человек из двух групп. Ерёмкина достали из-под снега живым. Автора заинтересовали фамилии Золотарёв и Юдин в списке участников.</p>
-        <div class="case__foot"><span>Приполярный Урал</span><span>658 км</span><span>второй круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>Приполярный Урал</span><span class="code-only">658 км</span><span class="code-only">второй круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">1990</span><span class="case__place">Кабардино-Балкария</span></div>
         <h3>Группа Левина</h3>
         <p>Опытный спасатель и врач, в группе — двое японцев. Была снежная пещера и радиосвязь, но люди выходили на снег без ботинок, рация разбита, в пещере лужа крови. Период на этом круге — ровно шестнадцать лет.</p>
-        <div class="case__foot"><span>Эльбрус, ~4000 м</span><span>2336 км</span><span>седьмой круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>Эльбрус, ~4000 м</span><span class="code-only">2336 км</span><span class="code-only">седьмой круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">1989</span><span class="case__place">Памир</span></div>
         <h3>Группа Клочкова</h3>
         <p>Последняя записка — 18 июля. По расстоянию попадает на восьмой круг, но по высоте и времени в модель не укладывается, а «дятловских» признаков в описании гибели нет. Единственный случай, который автор оставляет за рамками.</p>
-        <div class="case__foot"><span>Памир, перевал Рыжий</span><span>2656 км</span><span>восьмой круг</span><span>вне системы</span></div>
+        <div class="case__foot"><span>Памир, перевал Рыжий</span><span class="code-only">2656 км</span><span class="code-only">восьмой круг</span><span>вне системы</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">2019</span><span class="case__place">Украинские Карпаты</span></div>
         <h3>Поп-Иван</h3>
         <p>Незарегистрированная группа из десяти человек попала под ветер до 30 м/с и мороз. Одного нашли в 500 метрах от спасательного пункта без куртки, второго — в 350 метрах от вершины, с GPS в руках.</p>
-        <div class="case__foot"><span>гора Поп-Иван Черногорский, 2022 м</span><span>2650 км</span><span>восьмой круг</span><span>случай в системе</span></div>
+        <div class="case__foot"><span>гора Поп-Иван Черногорский, 2022 м</span><span class="code-only">2650 км</span><span class="code-only">восьмой круг</span><span>случай в системе</span></div>
       </article>
       <article class="case" id="-" data-book="b2">
         <div class="case__top"><span class="case__year">1965</span><span class="case__place">Мурманская область</span></div>
         <h3>Четвёрка на Кольском</h3>
         <p>Четверо исчезли бесследно. Нашли стоянку с палаткой, рюкзаками и восемью парами разорванных кед, затем — обглоданные останки. Причину смерти не установили.</p>
-        <div class="case__foot"><span>долина на Кольском полуострове</span><span>— км</span><span>—</span><span>контекст</span></div>
+        <div class="case__foot"><span>долина на Кольском полуострове</span><span class="code-only">— км</span><span class="code-only">—</span><span>контекст</span></div>
       </article>
       <article class="case" id="-" data-book="b2">
         <div class="case__top"><span class="case__year">2009</span><span class="case__place">Северный Урал</span></div>
         <h3>Брошенный лагерь у Хозья-Холат-Чахль</h3>
         <p>Туристы нашли непоставленную палатку, спальник, рюкзак, аптечку, котелок, обложку паспорта, кошелёк с ключом и аккуратно упакованную технику. По распечаткам погоды и расписаний установили: лагерь оставлен в июле 2009 года.</p>
-        <div class="case__foot"><span>между Маньпупунёром и Хозья-Холат-Чахль</span><span>— км</span><span>—</span><span>контекст</span></div>
+        <div class="case__foot"><span>между Маньпупунёром и Хозья-Холат-Чахль</span><span class="code-only">— км</span><span class="code-only">—</span><span>контекст</span></div>
       </article>
       <article class="case" id="-" data-book="b4">
         <div class="case__top"><span class="case__year">1942</span><span class="case__place">Северное Приэльбрусье</span></div>
         <h3>«Немецкий аэродром» на Эльбрусе</h3>
         <p>По версии автора — место, где Аненербе запустило генератор порталов. Здесь садился «Фокке-Вульф», привозили тибетских лам, остались металлические конструкции и каменные пирамидки. Отсюда отсчитывается вся хронология системы.</p>
-        <div class="case__foot"><span>плато на высоте 2850 м</span><span>2333 км</span><span>седьмой круг</span><span>точка запуска</span></div>
+        <div class="case__foot"><span>плато на высоте 2850 м</span><span class="code-only">2333 км</span><span class="code-only">седьмой круг</span><span>точка запуска</span></div>
       </article></div>
     <p class="small muted" style="margin-top:1.6em">Описания сокращены и пересказаны: это не цитаты из книги, а навигация по ней. Названия групп и даты приведены так, как их даёт автор.</p>
   </div>

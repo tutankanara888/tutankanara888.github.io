@@ -498,3 +498,21 @@ p:last-child{margin-bottom:0}
 
 #album-filters{max-width:100%}
 #album-filters .chip{max-width:100%;white-space:normal;text-align:left}
+
+/* индикатор доступа в шапке */
+.head-access{display:flex;align-items:center;gap:.55em;flex:none;margin-left:1.2em;
+  border:1px solid var(--line-d);padding:.45em .7em;font-family:var(--sans);font-size:.66rem;letter-spacing:.04em}
+.head-access__dot{width:7px;height:7px;border-radius:50%;background:var(--muted-2);flex:none;transition:background .2s}
+.head-access__label{text-transform:uppercase;color:var(--paper-3);white-space:nowrap}
+.head-access__btn{font-family:var(--sans);font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--red-2);border-left:1px solid var(--line-d);padding-left:.7em;white-space:nowrap}
+.head-access__btn:hover{color:var(--paper)}
+.head-access.is-unlocked{border-color:rgba(140,200,150,.45)}
+.head-access.is-unlocked .head-access__dot{background:#7fbf8f;box-shadow:0 0 8px rgba(127,191,143,.7)}
+.head-access.is-unlocked .head-access__label{color:#a8d4b0}
+.page-about .site-head:not(.is-solid) .head-access{border-color:rgba(18,22,22,.25)}
+.page-about .site-head:not(.is-solid) .head-access__label{color:#4b514e}
+.page-about .site-head:not(.is-solid) .head-access__btn{color:var(--red)}
+.code-only{display:none !important}
+body.is-unlocked .code-only{display:revert !important}
+@media (max-width:860px){.head-access{margin-left:auto;font-size:.6rem;padding:.4em .55em}}

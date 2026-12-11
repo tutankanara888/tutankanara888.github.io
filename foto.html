@@ -24,7 +24,11 @@
     <span class="brand__text">Секретов <b>нет</b></span>
   </a>
   <nav class="nav" id="nav" aria-label="Основная навигация"><a href="rassledovanie.html">Расследование</a><a href="knigi.html">Книги</a><a href="geografia.html">География</a><a href="foto.html" aria-current="page">Фотоархив</a><a href="materialy.html">Материалы</a><a href="model.html">Модель</a></nav>
-  <div class="head-cta"><a class="btn btn--solid" href="dostup.html">Вход по коду</a></div>
+  <div class="head-access" id="access-state" data-login="dostup.html">
+    <span class="head-access__dot" aria-hidden="true"></span>
+    <span class="head-access__label" id="access-label">гостевой доступ</span>
+    <button class="head-access__btn" id="access-btn" type="button">Войти</button>
+  </div>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
 <main id="main">
@@ -34,15 +38,15 @@
     <p class="kicker">Фотоархив</p>
     <h1 class="h1">Все иллюстрации цикла</h1>
     <p class="lead" style="margin-top:1.2em;color:#c9cdc8;max-width:54ch">Кадры из четырёх книг: архивные фотографии, портреты участников, документы, реконструкции и сканы расчётов. Подписи — авторские.</p>
-    <div class="meta" style="margin-top:1.2em" id="photo-summary">151 изображений открыто · ещё 105 — по коду · 87 реконструкций · 25 архивных кадров</div>
+    <div class="meta" style="margin-top:1.2em" id="photo-summary">139 изображений открыто · ещё 117 — по коду · 87 реконструкций · 25 архивных кадров</div>
   </div>
 </section>
 
 <section class="band band--ink" style="padding-top:clamp(28px,4vw,48px)">
   <div class="shell">
-    <div style="display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:1em" id="photo-filters"><button class="chip is-active" data-kfilter="all">всё <span class="chip__count" data-count="all">151</span></button><button class="chip" data-kfilter="photo">реконструкция <span class="chip__count" data-count="photo">87</span></button><button class="chip" data-kfilter="arch">архив <span class="chip__count" data-count="arch">25</span></button><button class="chip" data-kfilter="portrait">портрет <span class="chip__count" data-count="portrait">25</span></button><button class="chip" data-kfilter="doc">документ <span class="chip__count" data-count="doc">2</span></button><button class="chip" data-kfilter="map">карта <span class="chip__count" data-count="map">11</span></button><button class="chip" data-kfilter="formula">расчёт <span class="chip__count" data-count="formula">1</span></button></div>
+    <div style="display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:1em" id="photo-filters"><button class="chip is-active" data-kfilter="all">всё <span class="chip__count" data-count="all">139</span></button><button class="chip" data-kfilter="photo">реконструкция <span class="chip__count" data-count="photo">87</span></button><button class="chip" data-kfilter="arch">архив <span class="chip__count" data-count="arch">25</span></button><button class="chip" data-kfilter="portrait">портрет <span class="chip__count" data-count="portrait">25</span></button><button class="chip" data-kfilter="doc">документ <span class="chip__count" data-count="doc">2</span></button></div>
     <div style="display:flex;gap:.5em;flex-wrap:wrap;align-items:center;margin-bottom:1.2em">
-      <div style="display:flex;gap:.4em;flex-wrap:wrap" id="book-filters"><button class="chip chip--dark is-active" data-bfilter="b1">книга I <span class="chip__count" data-bcount="b1">45</span></button><button class="chip chip--dark" data-bfilter="b2">книга II <span class="chip__count" data-bcount="b2">29</span></button><button class="chip chip--dark" data-bfilter="b3">книга III <span class="chip__count" data-bcount="b3">20</span></button><button class="chip chip--dark" data-bfilter="b4">книга IV <span class="chip__count" data-bcount="b4">57</span></button></div>
+      <div style="display:flex;gap:.4em;flex-wrap:wrap" id="book-filters"><button class="chip chip--dark is-active" data-bfilter="b1">книга I <span class="chip__count" data-bcount="b1">43</span></button><button class="chip chip--dark" data-bfilter="b2">книга II <span class="chip__count" data-bcount="b2">28</span></button><button class="chip chip--dark" data-bfilter="b3">книга III <span class="chip__count" data-bcount="b3">20</span></button><button class="chip chip--dark" data-bfilter="b4">книга IV <span class="chip__count" data-bcount="b4">48</span></button></div>
       <input id="photo-search" type="search" placeholder="поиск по подписи" aria-label="Поиск по подписи" style="margin-left:auto;background:transparent;border:1px solid var(--line-d);color:var(--paper);padding:.55em .8em;font-family:var(--serif);font-size:.85rem;min-width:220px">
     </div>
     <p class="small" id="photos-locked-note" style="margin:0 0 2em;color:var(--paper-3)">Показаны кадры глав 1–4. Кадры из глав 5 и дальше открываются кодом из книги — <a class="link-u" href="dostup.html">ввести код</a>.</p>
@@ -114,11 +118,7 @@
         <img src="assets/img/thumb/b1-033.jpg" alt="Фото 33: Реконструктор событий." loading="lazy" width="1024" height="1024">
         <figcaption>Фото 33: Реконструктор событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-chapter="3" data-cap="Фото 34: Демонстрационный полёт платформы Гребенникова." tabindex="0">
         <img src="assets/img/thumb/b1-034.jpg" alt="Фото 34: Демонстрационный полёт платформы Гребенникова." loading="lazy" width="1156" height="719">
-        <figcaption>Фото 34: Демонстрационный полёт платформы Гребенникова.</figcaption></figure><figure data-book="b1" data-kind="map" data-chapter="3" data-cap="Фото 35: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне. Вид от палатки Дятлова. Точками обозначены тела туристов." tabindex="0">
-        <img src="assets/img/wide/b1-035.jpg" alt="Фото 35: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне. Вид от палатки Дятлова. Точками обозначены тела туристов." loading="lazy" width="640" height="462">
-        <figcaption>Фото 35: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне. Вид от палатки Дятлова. Точками обозначены тела туристов.</figcaption></figure><figure data-book="b1" data-kind="map" data-chapter="3" data-cap="Фото 36: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне." tabindex="0">
-        <img src="assets/img/wide/b1-036.jpg" alt="Фото 36: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне." loading="lazy" width="640" height="455">
-        <figcaption>Фото 36: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-chapter="3" data-cap="Фото 37: Семён Золотарёв." tabindex="0">
+        <figcaption>Фото 34: Демонстрационный полёт платформы Гребенникова.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-chapter="3" data-cap="Фото 37: Семён Золотарёв." tabindex="0">
         <img src="assets/img/thumb/b1-037.jpg" alt="Фото 37: Семён Золотарёв." loading="lazy" width="479" height="717">
         <figcaption>Фото 37: Семён Золотарёв.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-chapter="3" data-cap="Фото 38: Валентин Золотарёв." tabindex="0">
         <img src="assets/img/thumb/b1-038.jpg" alt="Фото 38: Валентин Золотарёв." loading="lazy" width="678" height="941">
@@ -152,9 +152,7 @@
         <img src="assets/img/thumb/b2a-075.jpg" alt="Фото 75: Семён Золотарёв 1947 год." loading="lazy" width="343" height="480">
         <figcaption>Фото 75: Семён Золотарёв 1947 год.</figcaption></figure><figure data-book="b2" data-kind="photo" data-chapter="2" data-cap="Фото 76: Реконструкция событий." tabindex="0">
         <img src="assets/img/thumb/b2a-076.jpg" alt="Фото 76: Реконструкция событий." loading="lazy" width="1186" height="1779">
-        <figcaption>Фото 76: Реконструкция событий.</figcaption></figure><figure data-book="b2" data-kind="formula" data-chapter="2" data-cap="Фото 77: Фрагмент постановления физико-технической экспертизы." tabindex="0">
-        <img src="assets/img/wide/b2a-077.jpg" alt="Фото 77: Фрагмент постановления физико-технической экспертизы." loading="lazy" width="800" height="360">
-        <figcaption>Фото 77: Фрагмент постановления физико-технической экспертизы.</figcaption></figure><figure data-book="b2" data-kind="photo" data-chapter="2" data-cap="Фото 78: Фантом на горе Мертвецов идёт среди деревьев." tabindex="0">
+        <figcaption>Фото 76: Реконструкция событий.</figcaption></figure><figure data-book="b2" data-kind="photo" data-chapter="2" data-cap="Фото 78: Фантом на горе Мертвецов идёт среди деревьев." tabindex="0">
         <img src="assets/img/thumb/b2a-078.jpg" alt="Фото 78: Фантом на горе Мертвецов идёт среди деревьев." loading="lazy" width="799" height="807">
         <figcaption>Фото 78: Фантом на горе Мертвецов идёт среди деревьев.</figcaption></figure><figure data-book="b2" data-kind="portrait" data-chapter="2" data-cap="Фото 79: Фантом с увеличенной контрастностью." tabindex="0">
         <img src="assets/img/thumb/b2a-079.jpg" alt="Фото 79: Фантом с увеличенной контрастностью." loading="lazy" width="341" height="425">
@@ -320,33 +318,15 @@
         <img src="assets/img/thumb/b4a-195.jpg" alt="Фото 194:Координаты на перевале Дятлова." loading="lazy" width="1005" height="646">
         <figcaption>Фото 194:Координаты на перевале Дятлова.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="4" data-cap="Фото 195: Азимут: перевал Дятлова – Ижевск." tabindex="0">
         <img src="assets/img/thumb/b4a-196.jpg" alt="Фото 195: Азимут: перевал Дятлова – Ижевск." loading="lazy" width="683" height="514">
-        <figcaption>Фото 195: Азимут: перевал Дятлова – Ижевск.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="4" data-cap="Фото 196: Расстояние от Перевала Дятлова (место стоянки группы) до Ижевска." tabindex="0">
-        <img src="assets/img/wide/b4a-197.jpg" alt="Фото 196: Расстояние от Перевала Дятлова (место стоянки группы) до Ижевска." loading="lazy" width="965" height="637">
-        <figcaption>Фото 196: Расстояние от Перевала Дятлова (место стоянки группы) до Ижевска.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="4" data-cap="Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус." tabindex="0">
+        <figcaption>Фото 195: Азимут: перевал Дятлова – Ижевск.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="4" data-cap="Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус." tabindex="0">
         <img src="assets/img/thumb/b4a-198.jpg" alt="Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус." loading="lazy" width="839" height="494">
-        <figcaption>Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="4" data-cap="Фото 198: Расстояние: перевал Дятлова – Эльбрус." tabindex="0">
-        <img src="assets/img/wide/b4a-199.jpg" alt="Фото 198: Расстояние: перевал Дятлова – Эльбрус." loading="lazy" width="630" height="573">
-        <figcaption>Фото 198: Расстояние: перевал Дятлова – Эльбрус.</figcaption></figure><figure data-book="b4" data-kind="arch" data-chapter="4" data-cap="Фото 200: Азимут: перевал Дятлова – гора Фишт." tabindex="0">
+        <figcaption>Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус.</figcaption></figure><figure data-book="b4" data-kind="arch" data-chapter="4" data-cap="Фото 200: Азимут: перевал Дятлова – гора Фишт." tabindex="0">
         <img src="assets/img/thumb/b4a-200.jpg" alt="Фото 200: Азимут: перевал Дятлова – гора Фишт." loading="lazy" width="637" height="555">
         <figcaption>Фото 200: Азимут: перевал Дятлова – гора Фишт.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="4" data-cap="Фото 200: Азимут: перевал Дятлова – гора Фишт." tabindex="0">
         <img src="assets/img/thumb/b4a-201.jpg" alt="Фото 200: Азимут: перевал Дятлова – гора Фишт." loading="lazy" width="839" height="494">
-        <figcaption>Фото 200: Азимут: перевал Дятлова – гора Фишт.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="4" data-cap="Фото 201: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." tabindex="0">
-        <img src="assets/img/wide/b4a-202.jpg" alt="Фото 201: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." loading="lazy" width="966" height="649">
-        <figcaption>Фото 201: Фишт – Эльбрус. Расстояние показано через перевал Дятлова.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="4" data-cap="Фото 202: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." tabindex="0">
-        <img src="assets/img/wide/b4a-203.jpg" alt="Фото 202: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." loading="lazy" width="937" height="631">
-        <figcaption>Фото 202: Фишт – Эльбрус. Расстояние показано через перевал Дятлова.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="4" data-cap="Фото 203: Реконструкция событий." tabindex="0">
+        <figcaption>Фото 200: Азимут: перевал Дятлова – гора Фишт.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="4" data-cap="Фото 203: Реконструкция событий." tabindex="0">
         <img src="assets/img/thumb/b4a-204.jpg" alt="Фото 203: Реконструкция событий." loading="lazy" width="550" height="341">
-        <figcaption>Фото 203: Реконструкция событий.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="0" data-cap="Фото 213: Направление: Чивруай — перевал Дятлова — группа Коровиной." tabindex="0">
-        <img src="assets/img/wide/b4c-214.jpg" alt="Фото 213: Направление: Чивруай — перевал Дятлова — группа Коровиной." loading="lazy" width="637" height="555">
-        <figcaption>Фото 213: Направление: Чивруай — перевал Дятлова — группа Коровиной.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="0" data-cap="Фото 214: Направление: Чивруай — перевал Дятлова — Фишт." tabindex="0">
-        <img src="assets/img/wide/b4c-215.jpg" alt="Фото 214: Направление: Чивруай — перевал Дятлова — Фишт." loading="lazy" width="637" height="507">
-        <figcaption>Фото 214: Направление: Чивруай — перевал Дятлова — Фишт.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="0" data-cap="Фото 215: Направление: Чивруай — перевал Дятлова — Фишт — группа Коровиной." tabindex="0">
-        <img src="assets/img/wide/b4c-216.jpg" alt="Фото 215: Направление: Чивруай — перевал Дятлова — Фишт — группа Коровиной." loading="lazy" width="623" height="523">
-        <figcaption>Фото 215: Направление: Чивруай — перевал Дятлова — Фишт — группа Коровиной.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="0" data-cap="Фото 216: Направление: Чивруай — перевал Дятлова — Поп-Иван — Фишт — Эльбрус — группа Коровиной." tabindex="0">
-        <img src="assets/img/wide/b4c-217.jpg" alt="Фото 216: Направление: Чивруай — перевал Дятлова — Поп-Иван — Фишт — Эльбрус — группа Коровиной." loading="lazy" width="630" height="523">
-        <figcaption>Фото 216: Направление: Чивруай — перевал Дятлова — Поп-Иван — Фишт — Эльбрус — группа Коровиной.</figcaption></figure><figure data-book="b4" data-kind="map" data-chapter="0" data-cap="Фото 217: Карта появления порталов." tabindex="0">
-        <img src="assets/img/wide/b4c-218.jpg" alt="Фото 217: Карта появления порталов." loading="lazy" width="945" height="638">
-        <figcaption>Фото 217: Карта появления порталов.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="0" data-cap="Фото 218: Малый круг группы Коровиной." tabindex="0">
+        <figcaption>Фото 203: Реконструкция событий.</figcaption></figure><figure data-book="b4" data-kind="photo" data-chapter="0" data-cap="Фото 218: Малый круг группы Коровиной." tabindex="0">
         <img src="assets/img/thumb/b4c-219.jpg" alt="Фото 218: Малый круг группы Коровиной." loading="lazy" width="325" height="220">
         <figcaption>Фото 218: Малый круг группы Коровиной.</figcaption></figure></div>
     <p class="small muted" style="margin-top:1.6em">Часть сканов формул и таблиц читается только в полном размере — они открыты в <a class="link-u" href="dostup.html">закрытом разделе</a>.</p>
