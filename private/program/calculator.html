@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор порталов перевала Дятлова</title>
+
+<link rel="stylesheet" href="vendor/leaflet.css"/>
+<script src="vendor/leaflet.js"></script>
+
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         margin: 0; padding: 16px; background: #f4f6f8; color: #222; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 16px; margin: 16px 0 8px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px 16px;
+          box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; }
+  .field label { font-size: 12px; color: #555; margin-bottom: 3px; cursor: help; }
+  .field input { width: 110px; padding: 6px 8px; border: 1px solid #ccd;
+                 border-radius: 6px; font-size: 14px; }
+  .field .input-row { display: flex; gap: 4px; align-items: stretch; }
+  .field .input-row input { flex: 1; min-width: 80px; }
+  .field .input-row button.icon { padding: 4px 8px; font-size: 14px;
+    background: #6c5ce7; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  .field .input-row button.icon:hover { background: #5547c9; }
+  .field .input-row button.icon:disabled { background: #bbb; cursor: not-allowed; }
+  button { padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
+           font-size: 14px; background: #2c6bed; color: #fff; transition: .15s; }
+  button:hover { background: #1d56c9; }
+  button.secondary { background: #e3e8ef; color: #222; }
+  button.secondary:hover { background: #d0d7e2; }
+  button.danger { background: #d9534f; }
+  button.danger:hover { background: #b93b37; }
+  button.toggle { background: #6c5ce7; }
+  button.toggle:hover { background: #5547c9; }
+  button.check { background: #e67e22; }
+  button.check:hover { background: #c96b12; }
+  button.elevcheck { background: #e67e22; }
+  button.elevcheck:hover { background: #c96b12; }
+  button.help { background: #6c5ce7; font-size: 15px; padding: 8px 16px; }
+  button.help:hover { background: #5547c9; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 5px 6px; text-align: center; border-bottom: 1px solid #e5e8ee;
+           white-space: nowrap; }
+  th { background: #f0f3f7; font-weight: 600; font-size: 11px; cursor: help; }
+  th:hover { background: #e3e8f0; }
+  tr.green td { background: #e6f7ea; }
+  tr.orange td { background: #fff4e0; }
+  tr.red td { background: #fde8e8; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { filter: brightness(0.94); }
+  #result { font-size: 13px; }
+  #elev-comparison { margin-top: 10px; }
+  #map { height: 520px; border-radius: 8px; }
+  .status { font-size: 13px; color: #555; margin-top: 8px; }
+  .note { font-size: 12px; color: #777; }
+  .hint { font-size: 12px; color: #2c6bed; margin-bottom: 8px; }
+  .table-note { background: #fff3cd; border-left: 4px solid #ffc107;
+                padding: 10px 14px; border-radius: 4px; font-size: 12px;
+                margin: 10px 0; line-height: 1.6; color: #856404; }
+  .table-note b { color: #856404; }
+  .forecast-note { font-size: 12px; color: #856404; background: #fff8e1;
+                   border-left: 3px solid #ffc107; padding: 6px 10px;
+                   border-radius: 4px; margin-top: 8px; line-height: 1.5; }
+  .highlight { animation: flash 0.6s ease-out; }
+  @keyframes flash { 0% { background: #fff7cc; } 100% { background: transparent; } }
+  .group-label { background: rgba(255,255,255,0.95); border: 1px solid #b0b8c8;
+                 border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 600;
+                 color: #222; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+                 cursor: pointer; pointer-events: auto; transition: background .15s; }
+  .group-label:hover { background: #e3ecff; border-color: #2c6bed; }
+  .group-label::before { display: none; }
+  [data-tooltip] { position: relative; cursor: help; }
+  [data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
+    background: #222; color: #fff; padding: 6px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: normal; white-space: normal; width: max-content;
+    max-width: 340px; z-index: 1000; line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    margin-bottom: 6px; pointer-events: none;
+  }
+  .map-toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+                 font-size: 13px; color: #333; margin-bottom: 8px; }
+  .map-toolbar label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .map-toolbar label.click-mode-active { background: #e3ecff; padding: 4px 8px;
+                                         border-radius: 6px; font-weight: 600; }
+  .coverage-status { font-size: 12px; color: #856404; padding: 2px 8px;
+                     background: #fff8e1; border-radius: 10px; }
+  .legend { font-size: 12px; margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; cursor: help; }
+  .legend .sw { width: 22px; height: 3px; display: inline-block; }
+  .legend .sw-zone { width: 22px; height: 12px; display: inline-block; border-radius: 3px;
+                     background: rgba(255,112,67,0.35); border: 1px solid rgba(217,74,43,0.6); }
+  .warn { background: #fff3cd; border-left: 4px solid #ffc107; padding: 8px 12px;
+          border-radius: 4px; font-size: 12px; margin-bottom: 10px; }
+  .book-banner {
+    background: #e3ecff; border-left: 4px solid #2c6bed;
+    padding: 10px 14px; border-radius: 4px; font-size: 13px;
+    margin-bottom: 10px; line-height: 1.55;
+  }
+  .book-banner b { color: #1d56c9; }
+  .book-banner a { color: #1d56c9; text-decoration: underline; font-weight: 600; }
+  .book-banner a:hover { color: #0f3a8f; }
+  .table-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .table-title .badge { display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+  .badge-ideal { background: #d4edda; color: #155724; }
+  .badge-formula { background: #fff3cd; color: #856404; }
+  #pointTitle { transition: color .2s; }
+  #pointTitle.from-group { color: #2c6bed; }
+  #pointTitle.control-point { color: #9b59b6; }
+  #pointTitle.from-map { color: #2c6bed; }
+  #pointTitle.out-of-range { color: #c0392b; }
+  #pointTitle.out-of-elev { color: #c0392b; }
+  code { background: #f0f3f7; padding: 1px 4px; border-radius: 3px; font-size: 12px; cursor: help; }
+  #hStatus { font-size: 11px; color: #999; margin-left: 4px; font-weight: normal; }
+  #hStatus.loading { color: #e67e22; }
+  #hStatus.ok { color: #27ae60; }
+  #hStatus.error { color: #c0392b; }
+
+  .range-ok { color: #155724; background: #d4edda; padding: 10px 14px;
+    border-radius: 6px; margin-bottom: 10px; font-weight: 600;
+    border-left: 4px solid #27ae60; font-size: 14px; }
+  .range-edge { color: #856404; background: #fff3cd; padding: 10px 14px;
+    border-radius: 6px; margin-bottom: 10px; font-weight: 600;
+    border-left: 4px solid #f39c12; font-size: 14px; }
+  .range-out { color: #721c24; background: #f8d7da; padding: 18px 22px;
+    border-radius: 8px; margin-bottom: 14px;
+    font-weight: 700; font-size: 20px; text-align: center;
+    border: 3px solid #c0392b; line-height: 1.4; letter-spacing: 0.5px; }
+  .range-out small { display: block; font-size: 13px; font-weight: 400;
+    margin-top: 12px; color: #58151c; letter-spacing: 0; }
+  .elev-ok { color: #155724; background: #d4edda; padding: 8px 12px;
+    border-radius: 6px; margin-bottom: 8px; font-weight: 600;
+    border-left: 4px solid #27ae60; font-size: 13px; }
+  .elev-out { color: #721c24; background: #f8d7da; padding: 18px 22px;
+    border-radius: 8px; margin-bottom: 14px;
+    font-weight: 700; font-size: 20px; text-align: center;
+    border: 3px solid #c0392b; line-height: 1.4; letter-spacing: 0.5px; }
+  .elev-out small { display: block; font-size: 13px; font-weight: 400;
+    margin-top: 12px; color: #58151c; letter-spacing: 0; }
+  .result-body { white-space: pre-wrap; font-family: monospace; font-size: 13px; }
+  #nearby-info { margin-top: 10px; padding: 10px 14px; background: #fff8e1;
+                 border-left: 4px solid #f39c12; border-radius: 6px;
+                 font-size: 13px; line-height: 1.6; }
+  .elev-comparison-box {
+    background: #fff3cd; border-left: 4px solid #ffc107;
+    padding: 10px 14px; border-radius: 6px;
+    font-size: 13px; line-height: 1.7; color: #856404;
+  }
+  .elev-comparison-box b { color: #856404; }
+  .elev-comparison-box small { color: #666; font-size: 12px; display: block; margin-top: 8px;
+                                line-height: 1.5; }
+
+  /* Модальное окно инструкции */
+  .help-modal {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.65); z-index: 10000;
+    padding: 20px; overflow-y: auto;
+  }
+  .help-modal.open { display: block; }
+  .help-content {
+    max-width: 900px; margin: 20px auto;
+    background: #fff; border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .help-close {
+    position: sticky; top: 12px; float: right;
+    width: 38px; height: 38px; margin: 12px;
+    border-radius: 50%; background: #d9534f; color: #fff;
+    font-size: 24px; line-height: 1; padding: 0;
+    border: none; cursor: pointer; z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .help-close:hover { background: #b93b37; }
+  .help-body {
+    padding: 20px 32px 32px; line-height: 1.65; font-size: 14px;
+    color: #222;
+  }
+  .help-body h2 { color: #2c6bed; margin-top: 0; margin-bottom: 10px; font-size: 22px; }
+  .help-body h3 { color: #2c6bed; margin-top: 26px; margin-bottom: 10px; font-size: 17px;
+                  border-bottom: 1px solid #e5e8ee; padding-bottom: 4px; }
+  .help-body h4 { color: #333; margin-top: 18px; margin-bottom: 8px; font-size: 15px; }
+  .help-body ul, .help-body ol { padding-left: 24px; margin: 8px 0; }
+  .help-body li { margin-bottom: 6px; }
+  .help-body .warn-inline {
+    background: #fff3cd; border-left: 4px solid #ffc107;
+    padding: 10px 14px; border-radius: 4px; margin: 14px 0;
+    font-size: 13px;
+  }
+  .help-body .info-inline {
+    background: #e3ecff; border-left: 4px solid #2c6bed;
+    padding: 10px 14px; border-radius: 4px; margin: 14px 0;
+    font-size: 13px;
+  }
+  .help-body code {
+    background: #f0f3f7; padding: 1px 6px; border-radius: 3px;
+    font-size: 12.5px; font-family: monospace;
+  }
+  .help-body .book-ref {
+    background: #fff8e1; border: 2px solid #ffc107; border-radius: 8px;
+    padding: 14px 18px; margin: 20px 0; font-size: 14px;
+  }
+  .help-body .book-ref b { color: #856404; }
+  .help-body .book-ref a {
+    color: #1d56c9; text-decoration: underline; font-weight: 600;
+  }
+  .help-body .book-ref a:hover { color: #0f3a8f; }
+  .help-body .book-ref ul { margin: 8px 0; padding-left: 22px; }
+  .help-body .book-ref small { font-size: 12.5px; color: #555; }
+</style>
+</head>
+<body>
+
+<div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+  <h1>Калькулятор порталов перевала Дятлова</h1>
+  <button class="help" onclick="showHelp()" title="Открыть инструкцию по программе">📖 Инструкция</button>
+</div>
+
+<div class="book-banner">
+  📖 <b>Для понимания программы нужна книга.</b>
+  <b>Сергей Подгорных. «Секретов Нет. Тайна перевала Дятлова»</b> (объединённая версия — все 4 книги).
+  <a href="https://author.today/work/602409" target="_blank" rel="noopener">Открыть на author.today</a>.
+  <small style="color:#555;">Если ссылка не открывается — ищите книги 1–4 этой серии в поиске браузера по названию и автору.</small>
+</div>
+
+<div class="warn">
+  <b data-tooltip="Основная таблица: h_эфф подобрана так, чтобы все группы сходились с фактом. Реальная h показана рядом, Δh_волна — вертикальная поправка">Идеальная таблица</b> — основная.
+  <b data-tooltip="Реальные высоты групп (h), Δh_волна = 0, h_эфф = h.">По формуле</b> — открывается по кнопке.
+  Эльбрус и Фишт — <b data-tooltip="Контрольные точки системы, не группы. Эльбрус — старт 1942, Фишт — вторая точка запуска того же года на том же 7-м круге">контрольные точки</b> системы (1942).
+  Портал проявляется только в диапазоне высот рельефа <b>750–7750 м</b>. Нижний порог — по реальной высоте Чивруая (~785–845 м на карте по его координатам, взят запас 750 м). Верхний — по h_эфф Шатаевой (7750 м).
+  <b>Зоны покрытия</b> — <b data-tooltip="Это НЕ точные места проявления портала. Это районы, где по замерам рельефа есть подходящие высоты. Внутри зоны высота может меняться: где-то 2000 м (портал пройдёт), где-то 200 м (не пройдёт). Точное место проверяйте кликом по карте">зоны возможного проявления</b>, а не точные точки.
+  Расчёт: <code title="t = 1942 + T_n(h_эфф)·(k + f) + Δt_m">t = 1942 + T_n(h_эфф)·(k + f) + Δt_m</code>.
+</div>
+
+<div class="card" id="pointCard">
+  <h2 id="pointTitle" title="Заголовок меняется в зависимости от выбора">Своя точка</h2>
+  <div class="row">
+    <div class="field">
+      <label for="lat" title="Широта точки входа в десятичных градусах">Широта</label>
+      <input id="lat" value="67.7500" title="Широта точки входа">
+    </div>
+    <div class="field">
+      <label for="lon" title="Долгота точки входа в десятичных градусах">Долгота</label>
+      <input id="lon" value="34.6800" title="Долгота точки входа">
+    </div>
+    <div class="field">
+      <label for="h" title="Высота рельефа над уровнем моря. Кнопка ⛰ — запросить реальную высоту по координатам. ВНИМАНИЕ: для групп h — приблизительная, из открытых источников, может не совпадать с реальным рельефом. Кнопка «⛰ Сравнить с картой» покажет расхождение">h, м <span id="hStatus"></span></label>
+      <div class="input-row">
+        <input id="h" value="750" title="Высота рельефа, м над уровнем моря">
+        <button class="icon" onclick="fetchElevationForInput()" title="Загрузить реальную высоту рельефа в поле h по координатам">⛰</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="dh" title="Вертикальная поправка: на сколько метров портал выше (+) или ниже (−) точки группы">Δh_волна, м</label>
+      <input id="dh" value="0" title="Вертикальная поправка, м">
+    </div>
+    <div class="field">
+      <label for="k" title="Число целых оборотов портала по кругу">k</label>
+      <input id="k" value="6" title="Число оборотов">
+    </div>
+    <div class="field">
+      <label for="dtm" title="Поправка малого круга, до 1 года">Δt_m, лет</label>
+      <input id="dtm" value="0" title="Поправка малого круга">
+    </div>
+    <div class="field">
+      <label for="yearLimit" title="До какого года рассчитывать варианты k">До года</label>
+      <input id="yearLimit" value="2055" title="До какого года расчёт k">
+    </div>
+    <div class="field">
+      <label for="checkYear" title="Интересующий год для проверки">Проверить год</label>
+      <input id="checkYear" value="2025" title="Год для проверки k">
+    </div>
+    <button onclick="calcPoint()" title="Посчитать дату по текущим значениям">Рассчитать</button>
+    <button class="secondary" onclick="showKVarianty()" title="Показать расчётные окна возможного проявления портала до указанного года">Варианты k</button>
+    <button class="check" onclick="checkYear()" title="Найти ближайшее k для указанного года">Найти k для года</button>
+    <button class="elevcheck" onclick="compareRealElevation()" title="Запросить реальную высоту рельефа по текущим координатам и сравнить с табличной (h в программе)">⛰ Сравнить с картой</button>
+    <button class="danger" onclick="resetFields()" title="Вернуть поля по умолчанию">Сбросить</button>
+  </div>
+  <div class="forecast-note">
+    <b>Варианты k — это предсказание.</b> Каждое k — окно возможного проявления портала.
+    Точность — несколько лет. Стрелка <b>→</b> — будущие окна, <b>←</b> — попадание в факт.
+    <b>Если точка вне системы кругов (дальше 100 км от линии круга) или вне диапазона высот рельефа (750–7750 м), расчёт дат и k не выполняется.</b>
+    Если вы попали в «серую зону» (в круге, но ниже/выше порога по высоте), программа найдёт подходящие высоты в радиусе 30 км.
+  </div>
+  <div id="result" style="margin-top:10px;"></div>
+  <div id="elev-comparison"></div>
+</div>
+
+<div class="card">
+  <h2>Известные группы</h2>
+  <div class="table-title" id="tableTitle"></div>
+
+  <div class="table-note">
+    ⚠️ <b>Высоты и координаты групп — приблизительные</b>, взяты из открытых источников и могут не совпадать с реальным рельефом на карте.
+    Например, у Ерёмкина в таблице указано h = 1200 м, но по координатам на реальной карте высота около 774 м.
+    Модель использует табличные значения (h_эфф), но реальная точка проявления может отличаться по высоте на десятки и сотни метров.
+    Для проверки нажмите <b>«⛰ Сравнить с картой»</b> в карточке «Своя точка» — программа запросит реальную высоту по текущим координатам и покажет расхождение.
+  </div>
+
+  <div class="hint">Клик — загрузить в «Свою точку». Двойной клик — расчётные окна (варианты k).</div>
+  <div class="row" style="margin-bottom:8px;">
+    <button class="toggle" id="toggleBtn" onclick="toggleMode()" title="Переключить таблицу: идеальная ↔ по формуле">Показать таблицу по формуле</button>
+    <button onclick="refreshTable()" title="Пересчитать таблицу">Пересчитать</button>
+    <button class="secondary" onclick="exportCSV()" title="Сохранить в CSV">Экспорт CSV</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th title="Название группы">Группа</th>
+          <th title="Расстояние от перевала, км">Расст., км</th>
+          <th title="Азимут от перевала, °">Азимут</th>
+          <th title="Номер круга">n</th>
+          <th title="Реальная высота группы. ВНИМАНИЕ: значение приблизительное, из открытых источников. Реальный рельеф по координатам может отличаться. Для проверки — кнопка «⛰ Сравнить с картой»">h, м</th>
+          <th title="Вертикальная поправка (расстояние от группы до портала по высоте). В идеальной таблице подобрана, в формуле = 0">Δh_волна, м</th>
+          <th title="Эффективная высота h + Δh_волна — подставляется в формулу">h_эфф, м</th>
+          <th title="Высотный коэффициент α = e^(2·10⁻⁴·(h_эфф − 2200))">α</th>
+          <th title="Период оборота на круге с учётом высоты">T, лет</th>
+          <th title="Доля оборота от Эльбруса до точки">f</th>
+          <th title="Число оборотов до события">k</th>
+          <th title="Поправка малого круга">Δt_m</th>
+          <th title="Расчётная дата">Расчёт</th>
+          <th title="Реальная дата">Факт</th>
+          <th title="Разница, лет. Зелёный ≤1,5; оранжевый ≤3; красный >3">Δ</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<div class="card">
+  <h2>Карта</h2>
+  <div class="map-toolbar">
+    <label title="Показывать названия групп"><input type="checkbox" id="showLabels" checked onchange="updateMap()"> Названия</label>
+    <label title="Показывать линии от перевала к группам"><input type="checkbox" id="showRays" checked onchange="updateMap()"> Линии</label>
+    <label title="Клик по карте — выбрать точку. Высота рельефа подтягивается автоматически"><input type="checkbox" id="clickMode" onchange="toggleClickMode()"> Клик по карте</label>
+    <label title="Показать зоны возможного проявления портала — утолщения вдоль кругов там, где по замерам есть подходящие высоты (750–7750 м). Загрузка 3–5 секунд"><input type="checkbox" id="showCoverage" onchange="toggleCoverage()"> Зоны возможного проявления <span class="coverage-status" id="coverageStatus"></span></label>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="map"></div>
+  <div class="note" style="margin-top:6px;">
+    Центр — <b>перевал Дятлова</b>. Красный круг — 1-й (331,5 км). Толстые линии — контрольные точки (Эльбрус, Фишт).
+    <b>Подписи групп кликабельны</b>. При клике по карте линия: зелёная — в круге, оранжевая — на границе, серая — вне расчёта.
+    <br><b>Зоны возможного проявления портала</b> (галочка) — оранжевые утолщения вдоль кругов. Это <b>районы</b>, где по замерам рельефа есть подходящие высоты, а не точные места. <b>Точное место проверяйте кликом по карте.</b>
+    <br><b>Тип карты</b> переключается в правом верхнем углу карты (значок слоёв): OpenTopoMap, OSM, Спутник, Рельеф, Топо Esri, Гибрид.
+  </div>
+</div>
+
+<!-- Модальное окно инструкции -->
+<div id="helpModal" class="help-modal" onclick="if(event.target===this) closeHelp()">
+  <div class="help-content">
+    <button class="help-close" onclick="closeHelp()" title="Закрыть">×</button>
+    <div class="help-body">
+      <h2>📖 Инструкция по программе</h2>
+
+      <div class="book-ref">
+        <b>Важно:</b> эта программа — только калькулятор. Она не доказывает существование порталов и не даёт гарантий.
+        Чтобы понять, откуда взялись формулы и что означают все числа, <b>нужно прочитать книгу</b>:
+        <br><br>
+        <b>Сергей Подгорных. «Секретов Нет. Тайна перевала Дятлова»</b>
+        (объединённая версия — все четыре книги).
+        <br>
+        <a href="https://author.today/work/602409" target="_blank" rel="noopener">https://author.today/work/602409</a>
+        <br><br>
+        <small>
+          <b>Если ссылка не открывается</b> — ищите четыре книги этой серии на маркетплейсах
+          или в поиске браузера по названиям и автору:
+          <ul>
+            <li>«Секретов Нет. Тайна перевала Дятлова. Книга 1»</li>
+            <li>«Секретов Нет. Тайна перевалов Дятлова. Книга 2»</li>
+            <li>«Секретов Нет. Тайна порталов Дятлова. Книга 3»</li>
+            <li>«Секретов Нет. Тайна группы Дятлова. Книга 4»</li>
+          </ul>
+          Автор — Сергей Подгорных.
+        </small>
+      </div>
+
+      <h3>1. Что это за программа</h3>
+      <p>
+        Это инструмент для расчёта дат возможного проявления порталов — зон, описанных в книге.
+        Программа считает, когда портал может пройти через заданную точку, и показывает,
+        попадает ли эта точка в «опасную зону» по расстоянию и высоте.
+      </p>
+
+      <h3>2. Как открыть программу</h3>
+      <ol>
+        <li>Сохраните файл <code>portal.html</code> на компьютер.</li>
+        <li>Дважды кликните по нему — откроется браузер (Chrome, Firefox, Edge — любой).</li>
+        <li>Ничего устанавливать не нужно. Интернет нужен только для автоматического определения высоты по клику на карту.</li>
+      </ol>
+
+      <h3>3. Общий вид</h3>
+      <p>Сверху вниз:</p>
+      <ul>
+        <li><b>Карточка «Своя точка»</b> — поля для ввода координат, высоты и параметров расчёта.</li>
+        <li><b>Таблица известных групп</b> — 12 случаев, по которым проверялась модель.</li>
+        <li><b>Карта</b> — круги от перевала Дятлова, точки групп, линии и зоны возможного проявления. Тип карты выбирается в правом верхнем углу карты (значок слоёв).</li>
+      </ul>
+      <p>Всё управление — мышкой. Подписи и кнопки имеют всплывающие подсказки: наведите курсор — появится пояснение.</p>
+
+      <h3>4. Как проверить известную группу</h3>
+      <ol>
+        <li>Найдите в таблице нужную строку (например, «Коровина»).</li>
+        <li><b>Кликните по строке</b> — данные группы подставятся в «Свою точку», и внизу карточки появится результат: расстояние, круг, высота, азимут, расчётная дата.</li>
+        <li><b>Двойной клик по строке</b> — покажет список окон (вариантов k) до указанного года. Это и есть предсказание: в какие годы портал проходил или пройдёт через эту точку.</li>
+        <li>Если в таблице включён режим «Идеальная таблица», все группы будут зелёными — потому что высоты подобраны так, чтобы расчёт совпал с фактом. В режиме «По формуле» используются реальные высоты, и часть групп становится оранжевой или красной — это честная картина.</li>
+      </ol>
+
+      <div class="warn-inline">
+        <b>⚠️ Важно про высоты и координаты групп.</b> Значения h в таблице и координаты — <b>приблизительные</b>,
+        взяты из открытых источников и могут не совпадать с реальным рельефом на карте.
+        Например, у Ерёмкина в таблице h = 1200 м, но по координатам на реальной карте высота около 774 м.
+        Модель использует табличные значения (h_эфф), но реальная точка проявления портала может отличаться
+        по высоте на десятки и сотни метров. Для проверки нажмите <b>«⛰ Сравнить с картой»</b> в карточке
+        «Своя точка» — программа запросит реальную высоту по текущим координатам и покажет расхождение.
+      </div>
+
+      <h3>5. Как предсказать новое место</h3>
+      <ol>
+        <li>Включите галочку <b>«Клик по карте»</b> над картой.</li>
+        <li>Кликните по любому месту на карте. Программа сама запросит высоту рельефа (1–2 секунды). В полях появятся координаты и высота, а на карте — синяя точка и линия от перевала.</li>
+        <li>Введите интересующий год в поле <b>«Проверить год»</b> и нажмите <b>«Найти k для года»</b>. Программа покажет ближайшие окна и вердикт:
+          <ul>
+            <li>«ОПАСНО» — год попадает в окно (разница ≤1,5 года);</li>
+            <li>«НА ГРАНИЦЕ» — разница 1,5–3 года;</li>
+            <li>«Далеко» — разница больше 3 лет.</li>
+          </ul>
+        </li>
+        <li>Кнопка <b>«Варианты k»</b> покажет все окна до года, указанного в поле «До года».</li>
+      </ol>
+      <p><b>Если точка вне зоны</b> — программа честно об этом скажет:</p>
+      <ul>
+        <li><b>«ВНЕ СИСТЕМЫ КРУГОВ»</b> — точка дальше 100 км от линии круга. Портал там не проходит.</li>
+        <li><b>«ВНЕ ЗОНЫ ПО ВЫСОТЕ»</b> — высота рельефа ниже 750 м или выше 7750 м. Портал в таких местах не проявляется.</li>
+      </ul>
+      <p>В этих случаях расчёт дат и k не выполняется — программа не даёт ложных предсказаний.</p>
+      <p>Если точка в «серой зоне» (в круге, но по высоте вне диапазона) — программа запросит высоты в 8 точках вокруг клика (радиус 30 км) и покажет, есть ли рядом подходящие высоты.</p>
+
+      <h3>6. Настройки и переключатели</h3>
+
+      <h4>Тип карты</h4>
+      <p>В правом верхнем углу карты — значок слоёв. По клику открывается список базовых слоёв:</p>
+      <ul>
+        <li><b>OpenTopoMap (топо, видны горы)</b> — по умолчанию. Хорошо видны горы (изогипсы, рельеф) и населённые пункты. Лучший выбор для поиска опасных зон.</li>
+        <li><b>OpenStreetMap</b> — стандартная карта. Универсальный вариант.</li>
+        <li><b>Спутник (Esri)</b> — космический снимок. Полезен для оценки рельефа «на глаз».</li>
+        <li><b>Рельеф (Esri Shaded Relief)</b> — затенённый рельеф. Хорошо видно, где горы, а где низменности.</li>
+        <li><b>Топо Esri (спутник + топо)</b> — спутниковая топография. Видны и рельеф, и подписи.</li>
+        <li><b>Гибрид (спутник + подписи)</b> — снимок с названиями стран, городов, рек.</li>
+      </ul>
+      <p>Круги, точки групп и зоны возможного проявления остаются на любом базовом слое — переключение меняет только подложку.</p>
+
+      <h4>Режим таблицы</h4>
+      <p>Кнопка <b>«Показать таблицу по формуле»</b> переключает:</p>
+      <ul>
+        <li><b>Идеальная таблица</b> — высоты подобраны вручную, все группы сходятся с фактом. Основной режим для проверки модели.</li>
+        <li><b>Таблица по формуле</b> — реальные высоты групп. Где сходится, где нет — видно по цвету.</li>
+      </ul>
+      <p>При переключении меняется всё: таблица, цвет линий на карте, цвет маркеров.</p>
+
+      <h4>Галочки над картой</h4>
+      <ul>
+        <li><b>«Названия»</b> — показывать подписи групп. Клик по подписи выбирает группу, даже если две группы стоят в одной точке (например, Шатаева и Клочков).</li>
+        <li><b>«Линии»</b> — показывать линии от перевала к группам.</li>
+        <li><b>«Клик по карте»</b> — включить режим выбора своей точки.</li>
+        <li><b>«Зоны возможного проявления»</b> — показать оранжевые утолщения вдоль кругов там, где по замерам рельефа есть подходящие высоты (750–7750 м). Загрузка занимает 3–5 секунд. <b>Подробнее — в разделе 8.</b></li>
+      </ul>
+
+      <h4>Поля ввода</h4>
+      <ul>
+        <li><b>Широта, долгота</b> — координаты точки. Можно ввести вручную или кликнуть по карте.</li>
+        <li><b>h, м</b> — высота рельефа. При клике по карте подставляется автоматически. Кнопка <b>⛰</b> рядом с полем запрашивает реальную высоту по введённым координатам и подставляет её в поле.</li>
+        <li><b>Δh_волна, м</b> — вертикальная поправка (насколько портал выше или ниже точки). В идеальной таблице подобрана, в формуле = 0. Для новых точек можно оставить 0.</li>
+        <li><b>k</b> — номер оборота. Для проверки известных групп подбирается автоматически. Для предсказания можно ввести вручную или нажать «Варианты k».</li>
+        <li><b>Δt_m, лет</b> — поправка малого круга, обычно 0–1.</li>
+        <li><b>До года</b> — до какого года строить список окон. По умолчанию — текущий год + 30.</li>
+        <li><b>Проверить год</b> — год, для которого ищется ближайшее окно.</li>
+      </ul>
+
+      <h4>Кнопка «⛰ Сравнить с картой»</h4>
+      <p>
+        Эта кнопка запрашивает у сервиса высот <b>реальную высоту рельефа</b> по текущим координатам
+        и сравнивает её с полем <code>h</code>. Показывает:
+      </p>
+      <ul>
+        <li>реальную высоту по координатам;</li>
+        <li>значение h, которое сейчас в программе;</li>
+        <li>расхождение в метрах и вердикт (близко / заметно / большое);</li>
+        <li>пояснение про приблизительность исходных данных.</li>
+      </ul>
+      <p>Это полезно, когда вы загрузили известную группу: можно сразу увидеть, насколько табличная высота отличается от реального рельефа в этих координатах.</p>
+
+      <h3>7. Как читать результаты</h3>
+      <ul>
+        <li><b>Зелёный</b> — расчёт совпадает с фактом (Δ ≤ 1,5 года).</li>
+        <li><b>Оранжевый</b> — расхождение 1,5–3 года (на границе малого круга).</li>
+        <li><b>Красный</b> — расхождение больше 3 лет (модель для этой группы не сходится).</li>
+      </ul>
+      <p>В результатах расчёта вы увидите:</p>
+      <ul>
+        <li>расстояние до перевала и номер круга;</li>
+        <li>отклонение от идеального радиуса круга (если ≤50 км — точка в пределах малого круга, если 50–100 км — на границе, если >100 км — вне системы);</li>
+        <li>высоту рельефа и проверку по высоте;</li>
+        <li>расчётную дату.</li>
+      </ul>
+      <p>Если точка вне системы кругов или вне диапазона высот — появится крупная красная плашка с объяснением, и расчёт дат не выполнится.</p>
+
+      <h3>8. Зоны возможного проявления портала</h3>
+      <p>
+        Когда вы включаете галочку <b>«Зоны возможного проявления»</b>, программа запрашивает высоту рельефа
+        в 24 точках каждого круга (через 15°) и в 3 точках вокруг каждой известной группы.
+        Там, где высота в диапазоне <b>750–7750 м</b>, вдоль круга рисуется оранжевое утолщение.
+      </p>
+
+      <div class="info-inline">
+        <b>Это не точные места проявления портала.</b> Это <b>районы</b>, где по замерам рельефа есть подходящие высоты.
+        Внутри зоны высота может меняться: где-то 2000 м (портал пройдёт), где-то 200 м (не пройдёт).
+        Ширина полосы — до 50 км в обе стороны от линии круга.
+      </div>
+
+      <p>Как это работает:</p>
+      <ul>
+        <li>Замеры идут через 15° по каждому кругу. Если два соседних замера дали высоту в диапазоне — между ними рисуется сплошная полоса. Если замер один (соседние — ниже 750 м или выше 7750 м) — вокруг него рисуется отдельное пятно радиусом 50 км.</li>
+        <li>На малых кругах (1–4) замеры идут часто, полосы сливаются в сплошную ленту.</li>
+        <li>На больших кругах (9–12) замеры редкие, полосы становятся отдельными пятнами с честными просветами — потому что между замерами рельеф может быть любым.</li>
+        <li>Над океаном и низменностями (высота &lt; 750 м) утолщений нет.</li>
+        <li>Вокруг известных групп (Шатаева, Клочков, Поп-Иван, Чивруай и др.) утолщения есть всегда — их высота в диапазоне по определению.</li>
+      </ul>
+
+      <p><b>Как пользоваться:</b> увидели утолщение — кликните в его область на карте. Программа запросит точную высоту в этой точке:</p>
+      <ul>
+        <li>если высота в диапазоне → расчёт дат работает;</li>
+        <li>если ниже/выше → «вне зоны по высоте», плюс программа покажет, есть ли рядом (в радиусе 30 км) подходящие высоты.</li>
+      </ul>
+
+      <p><b>Почему зоны могут не совпадать с точкой клика:</b> полоса — это приближение. Замер в одной точке может дать 2000 м, а в 30 км от неё — 200 м. Программа не знает высоту в каждой точке между замерами, поэтому рисует широкую полосу. Точное место — только кликом.</p>
+
+      <h3>9. Ограничения и предупреждения</h3>
+      <ul>
+        <li><b>Высоты и координаты групп — приблизительные.</b> Из открытых источников. Реальный рельеф может отличаться. Проверяйте кнопкой «⛰ Сравнить с картой».</li>
+        <li><b>Высота по клику</b> — это высота рельефа (поверхности земли), а не высота человека. Если группа была в снежной пещере или на склоне, реальная высота могла отличаться. В таких случаях поправьте поле <code>h</code> вручную.</li>
+        <li><b>Точность API высот</b> — ±10–50 м в горах. Это может сдвинуть дату на месяцы, но не на годы.</li>
+        <li><b>Зоны возможного проявления</b> — приблизительные. Между замерами (каждые 15° на круге) рельеф может меняться. Граница зоны «рваная».</li>
+        <li><b>Программа не работает без интернета</b> в части запроса высоты и зон. Расчёты по уже введённым данным работают всегда.</li>
+        <li><b>Модель феноменологическая</b> — она описывает известные случаи, но не гарантирует, что в предсказанные годы портал обязательно проявится. Это окна возможности, а не расписание.</li>
+      </ul>
+
+      <h3>10. Если что-то не работает</h3>
+      <ul>
+        <li><b>«Ошибка API» при клике по карте</b> — проверьте интернет. Если сервис недоступен, введите высоту вручную.</li>
+        <li><b>Зоны не появляются</b> — подождите 3–5 секунд, проверьте интернет. В статусе рядом с галочкой должно быть «точек в зоне: N». Если «нет данных» — сервис высот недоступен, попробуйте позже.</li>
+        <li><b>Карта не показывает выбранный слой</b> — некоторые тайл-серверы (Esri, OpenTopoMap) могут быть временно недоступны. Переключитесь на OpenStreetMap.</li>
+        <li><b>Таблица пустая</b> — обновите страницу (F5).</li>
+        <li><b>Кнопки не реагируют</b> — откройте консоль браузера (F12 → Console) и пришлите текст ошибки.</li>
+      </ul>
+
+      <h3>11. Что почитать дальше</h3>
+      <div class="book-ref">
+        <b>Сергей Подгорных. «Секретов Нет. Тайна перевала Дятлова»</b>
+        (объединённая версия — все четыре книги).
+        <br>
+        <a href="https://author.today/work/602409" target="_blank" rel="noopener">https://author.today/work/602409</a>
+        <br><br>
+        <b>Если ссылка не открывается</b> — ищите четыре книги этой серии на маркетплейсах
+        или в поиске браузера по названиям и автору:
+        <ul>
+          <li>«Секретов Нет. Тайна перевала Дятлова. Книга 1»</li>
+          <li>«Секретов Нет. Тайна перевалов Дятлова. Книга 2»</li>
+          <li>«Секретов Нет. Тайна порталов Дятлова. Книга 3»</li>
+          <li>«Секретов Нет. Тайна группы Дятлова. Книга 4»</li>
+        </ul>
+        Автор — Сергей Подгорных.
+        <br><br>
+        Программа — только инструмент. Все формулы, пороги, логика кругов и волн описаны в книге.
+        <b>Прочитайте её</b>, чтобы понимать, что стоит за цифрами.
+        Если после книги останутся вопросы — программа поможет проверить расчёты для конкретных мест и дат.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 1. КОНСТАНТЫ
+// ============================================================
+const LAT0 = 61.764844, LON0 = 59.454150;
+const STEP_KM = 331.5;
+const T_BASE = 1.594;
+const BETA = 2.0e-4;
+const H0 = 2200;
+const YEAR0 = 1942;
+const AZ_ELBRUS = 216.5;
+
+const DIST_IN_CIRCLE = 50;
+const DIST_AT_EDGE = 100;
+
+// Нижняя граница высоты — по реальной высоте Чивруая (~785-845 м на карте по координатам), с запасом 750 м
+// Верхняя граница — по h_эфф Шатаевой (7750 м)
+const ELEV_MIN = 750;
+const ELEV_MAX = 7750;
+
+const SMALL_CIRCLE_KM = 50;
+const NEARBY_RADIUS_KM = 30;
+const POINTS_PER_CIRCLE = 24;
+
+// ============================================================
+// 2. БАЗА ГРУПП
+// ============================================================
+const GROUPS_FORMULA = [
+  {name:"Эльбрус",       lat:43.346,   lon:42.439,   h:2850, fact:1942.0,  note:"контрольная точка — старт системы, октябрь 1942"},
+  {name:"Фишт",          lat:43.954,   lon:39.903,   h:2000, fact:1942.2,  note:"контрольная точка — вторая точка запуска, конец 1942"},
+  {name:"Ерёмкин",       lat:67.0259,  lon:65.7494,  h:1200, fact:1988.83, note:"Приполярный Урал; высота — оценка (реальная на карте ~774 м)"},
+  {name:"Чивруай",       lat:67.75,    lon:34.68,    h:975,  fact:1973.07, note:"Ловозёрские тундры, плато Маннепахк (реальная на карте ~785-845 м)"},
+  {name:"30-й маршрут",  lat:43.9823,  lon:39.9735,  h:2000, fact:1975.7,  note:"Западный Кавказ (район Фишта)"},
+  {name:"Левин",         lat:43.315,   lon:42.435,   h:4500, fact:1990.0,  note:"Эльбрус, снежная пещера"},
+  {name:"Поп-Иван",      lat:48.05,    lon:24.60,    h:2020, fact:2019.15, note:"Карпаты, Роман Беркещук"},
+  {name:"Коровина",      lat:51.1947,  lon:103.9683, h:2100, fact:1993.59, note:"Хамар-Дабан, пик Ретранслятор"},
+  {name:"Орлов",         lat:49.887,   lon:111.267,  h:1800, fact:1981.98, note:"Сохондинский заповедник"},
+  {name:"Шатаева",       lat:39.34,    lon:72.88,    h:7134, fact:1974.5,  note:"Памир, пик Ленина"},
+  {name:"Брагинец",      lat:43.941,   lon:39.905,   h:2450, fact:1986.4,  note:"Фишт, седловина"},
+  {name:"Клочков",       lat:39.34,    lon:72.88,    h:5300, fact:1989.5,  note:"Памир, Хадырша"},
+];
+
+const IDEAL_H_EFF = {
+  "Эльбрус": 2850, "Фишт": 2000, "Ерёмкин": 1330, "Чивруай": 975,
+  "30-й маршрут": 2210, "Левин": 4000, "Поп-Иван": 2200, "Коровина": 2040,
+  "Орлов": 1810, "Шатаева": 7750, "Брагинец": 2155, "Клочков": 5725
+};
+
+const CONTROL_POINTS = ["Эльбрус", "Фишт"];
+const DEFAULTS = { lat:"67.7500", lon:"34.6800", h:"750", dh:"0", k:"6", dtm:"0" };
+
+let currentMode = "ideal";
+let nearbyRequestId = 0;
+
+// ============================================================
+// 3. ГЕОМЕТРИЯ
+// ============================================================
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371.0;
+  const p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+  const dp = (lat2 - lat1) * Math.PI / 180;
+  const dl = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+function azimuth(lat1, lon1, lat2, lon2) {
+  const p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+  const dl = (lon2 - lon1) * Math.PI / 180;
+  const x = Math.sin(dl) * Math.cos(p2);
+  const y = Math.cos(p1)*Math.sin(p2) - Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
+  let az = Math.atan2(x, y) * 180 / Math.PI;
+  return (az + 360) % 360;
+}
+
+function geodesicPoint(lat0, lon0, distKm, azDeg) {
+  const R = 6371.0;
+  const p1 = lat0 * Math.PI / 180, l1 = lon0 * Math.PI / 180;
+  const d = distKm / R, az = azDeg * Math.PI / 180;
+  let sinP2 = Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(az);
+  sinP2 = Math.max(-1, Math.min(1, sinP2));
+  const p2 = Math.asin(sinP2);
+  const y = Math.sin(az) * Math.sin(d) * Math.cos(p1);
+  const x = Math.cos(d) - Math.sin(p1) * Math.sin(p2);
+  const l2 = l1 + Math.atan2(y, x);
+  return [p2 * 180 / Math.PI, ((l2 * 180 / Math.PI) + 540) % 360 - 180];
+}
+
+function geodesicCirclePoints(lat0, lon0, radiusKm, steps) {
+  steps = steps || 360;
+  const points = [];
+  for (let i = 0; i <= steps; i++) {
+    const theta = (i / steps) * 360;
+    points.push(geodesicPoint(lat0, lon0, radiusKm, theta));
+  }
+  return points;
+}
+
+// ============================================================
+// 4. ПРОВЕРКИ
+// ============================================================
+function checkRange(lat, lon) {
+  const dist = haversine(LAT0, LON0, lat, lon);
+  const n = Math.max(1, Math.round(dist / STEP_KM));
+  const idealR = n * STEP_KM;
+  const deviation = Math.abs(dist - idealR);
+  let status, text, className;
+  if (deviation <= DIST_IN_CIRCLE) {
+    status = "in"; className = "range-ok";
+    text = "✓ В пределах малого круга (" + deviation.toFixed(1) + " км от линии " + n + "-го круга)";
+  } else if (deviation <= DIST_AT_EDGE) {
+    status = "edge"; className = "range-edge";
+    text = "⚠️ На границе малого круга (" + deviation.toFixed(1) + " км от линии " + n + "-го круга)";
+  } else {
+    status = "out"; className = "range-out";
+    text = "❌ ТОЧКА ВНЕ СИСТЕМЫ КРУГОВ" +
+           "<small>Отклонение от ближайшего (" + n + "-го) круга: " + deviation.toFixed(1) +
+           " км. Портал проходит в пределах 30–50 км от линии круга.</small>";
+  }
+  return { distance_km: dist, n: n, idealR: idealR, deviation: deviation,
+           status: status, text: text, className: className,
+           outOfRange: status === "out" };
+}
+
+function checkElevation(elev) {
+  if (elev >= ELEV_MIN && elev <= ELEV_MAX) {
+    return { ok: true, outOfRange: false, className: "elev-ok",
+             text: "✓ Высота рельефа " + Math.round(elev) + " м — в зоне действия порталов (" + ELEV_MIN + "–" + ELEV_MAX + " м)" };
+  }
+  let why;
+  if (elev < ELEV_MIN) why = "слишком низко (ниже " + ELEV_MIN + " м). Портал туда не опускается.";
+  else why = "слишком высоко (выше " + ELEV_MAX + " м). Портал туда не поднимается.";
+  return {
+    ok: false, outOfRange: true, className: "elev-out",
+    text: "❌ ТОЧКА ВНЕ ЗОНЫ ДЕЙСТВИЯ ПОРТАЛОВ" +
+          "<small>Высота рельефа " + Math.round(elev) + " м — " + why +
+          "<br>Портал проявляется только в диапазоне высот рельефа " + ELEV_MIN + "–" + ELEV_MAX + " м над уровнем моря.<br>Расчёт дат и k не выполняется.</small>"
+  };
+}
+
+// ============================================================
+// 5. РАСЧЁТ
+// ============================================================
+function compute(lat, lon, h_eff, k, dtm) {
+  const dist = haversine(LAT0, LON0, lat, lon);
+  const n = Math.max(1, Math.round(dist / STEP_KM));
+  const az = azimuth(LAT0, LON0, lat, lon);
+  const dphi = ((az - AZ_ELBRUS) % 360 + 360) % 360;
+  const f = dphi / 360;
+  const alpha = Math.exp(BETA * (h_eff - H0));
+  const T = T_BASE * n * alpha;
+  const date = YEAR0 + T * (k + f) + dtm;
+  return { distance_km: dist, n, azimuth: az, dphi, f,
+           h_eff, alpha, T, k, dt_m: dtm, date };
+}
+
+function autoFit(lat, lon, h_eff, fact, maxK) {
+  maxK = maxK || 50;
+  let best = null;
+  for (let k = 0; k < maxK; k++) {
+    const r = compute(lat, lon, h_eff, k, 0);
+    const diff = Math.abs(r.date - fact);
+    if (best === null || diff < best.diff) best = { diff, k, r };
+  }
+  let diff = best.diff, k = best.k, r = best.r;
+  let dtm = 0;
+  if (diff <= 1.0) {
+    dtm = Math.round((fact - r.date) * 100) / 100;
+    dtm = Math.max(-1, Math.min(1, dtm));
+    r = compute(lat, lon, h_eff, k, dtm);
+    diff = Math.abs(r.date - fact);
+  }
+  r.fact = fact; r.diff = diff; r.k = k; r.dt_m = dtm;
+  return r;
+}
+
+function getGroupsForMode(mode) {
+  return GROUPS_FORMULA.map(function(g) {
+    var hEff, dhWave;
+    if (mode === "ideal") { hEff = IDEAL_H_EFF[g.name] || g.h; dhWave = hEff - g.h; }
+    else { hEff = g.h; dhWave = 0; }
+    return { name: g.name, lat: g.lat, lon: g.lon, h: g.h,
+             dh_wave: dhWave, h_eff: hEff, fact: g.fact, note: g.note };
+  });
+}
+
+function getVisualPositions(rows) {
+  const buckets = {};
+  rows.forEach(function(r) {
+    const key = r.lat.toFixed(4) + "," + r.lon.toFixed(4);
+    if (!buckets[key]) buckets[key] = [];
+    buckets[key].push(r);
+  });
+  const positions = {};
+  const step = 0.8;
+  Object.keys(buckets).forEach(function(key) {
+    const list = buckets[key];
+    if (list.length === 1) positions[list[0].name] = { lat: list[0].lat, lon: list[0].lon };
+    else {
+      const start = -step * (list.length - 1) / 2;
+      list.forEach(function(r, idx) {
+        positions[r.name] = { lat: r.lat, lon: r.lon + start + idx * step };
+      });
+    }
+  });
+  return positions;
+}
+
+function getYearLimit() {
+  let y = parseInt($("yearLimit").value);
+  if (isNaN(y)) y = new Date().getFullYear() + 30;
+  if (y < 1942) y = 1942;
+  if (y > 2300) y = 2300;
+  return y;
+}
+
+// ============================================================
+// 6. ФОРМАТИРОВАНИЕ
+// ============================================================
+function fmtYear(y) {
+  const year = Math.floor(y);
+  const frac = y - year;
+  let month = Math.round(frac * 12) + 1;
+  if (month > 12) month = 12;
+  if (month < 1) month = 1;
+  const months = ["янв","фев","мар","апр","май","июн",
+                  "июл","авг","сен","окт","ноя","дек"];
+  return months[month-1] + " " + year;
+}
+
+function fmtSigned(v) {
+  if (v === 0) return "0";
+  return (v > 0 ? "+" : "") + v;
+}
+
+// ============================================================
+// 7. API ВЫСОТ
+// ============================================================
+const elevationCache = {};
+
+function cacheKey(lat, lon) {
+  return lat.toFixed(5) + "," + lon.toFixed(5);
+}
+
+async function fetchElevationBatch(points) {
+  if (!points || points.length === 0) return [];
+  const maxPerRequest = 100;
+  const results = [];
+
+  for (let i = 0; i < points.length; i += maxPerRequest) {
+    const chunk = points.slice(i, i + maxPerRequest);
+    let chunkResults = null;
+
+    try {
+      const body = { locations: chunk.map(p => ({ latitude: p[0], longitude: p[1] })) };
+      const resp = await fetch('https://api.open-elevation.com/api/v1/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data.results && Array.isArray(data.results) &&
+            data.results.length === chunk.length) {
+          chunkResults = data.results.map(r => {
+            const el = r.elevation;
+            return (el === null || el === undefined) ? 0 : el;
+          });
+        }
+      }
+    } catch (e) {
+      console.warn('Open-Elevation batch failed:', e);
+    }
+
+    if (!chunkResults || chunkResults.every(v => v === 0)) {
+      try {
+        const lats = chunk.map(p => p[0].toFixed(5)).join(',');
+        const lons = chunk.map(p => p[1].toFixed(5)).join(',');
+        const url = 'https://api.open-meteo.com/v1/elevation?latitude=' +
+                    lats + '&longitude=' + lons;
+        const resp = await fetch(url);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data.elevation && Array.isArray(data.elevation) &&
+              data.elevation.length === chunk.length) {
+            chunkResults = data.elevation.map(el => {
+              return (el === null || el === undefined) ? 0 : el;
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('Open-Meteo batch failed:', e);
+      }
+    }
+
+    if (chunkResults) {
+      chunkResults.forEach(v => results.push(v));
+    } else {
+      chunk.forEach(() => results.push(0));
+    }
+
+    if (i + maxPerRequest < points.length) {
+      await new Promise(r => setTimeout(r, 150));
+    }
+  }
+
+  return results;
+}
+
+async function fetchElevationSingle(lat, lon) {
+  const key = cacheKey(lat, lon);
+  if (elevationCache[key] !== undefined && elevationCache[key] > 0) {
+    return elevationCache[key];
+  }
+
+  try {
+    const url = 'https://api.open-meteo.com/v1/elevation?latitude=' +
+                lat.toFixed(6) + '&longitude=' + lon.toFixed(6) +
+                '&_=' + Date.now();
+    const resp = await fetch(url);
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.elevation && data.elevation.length > 0) {
+        const val = data.elevation[0];
+        if (val !== null && val !== undefined && val > 0) {
+          elevationCache[key] = val;
+          return val;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('Open-Meteo single failed:', e);
+  }
+
+  try {
+    const [el] = await fetchElevationBatch([[lat, lon]]);
+    if (el !== null && el !== undefined && el > 0) {
+      elevationCache[key] = el;
+      return el;
+    }
+  } catch (e) {
+    console.warn('Open-Elevation fallback failed:', e);
+  }
+
+  return null;
+}
+
+// ============================================================
+// 8. УТОЧНЯЮЩИЙ ЗАПРОС 8 ТОЧЕК ВОКРУГ
+// ============================================================
+async function queryNearbyElevations(lat, lon) {
+  const directions = [
+    { name: "север",          az: 0   },
+    { name: "северо-восток",  az: 45  },
+    { name: "восток",         az: 90  },
+    { name: "юго-восток",     az: 135 },
+    { name: "юг",             az: 180 },
+    { name: "юго-запад",      az: 225 },
+    { name: "запад",          az: 270 },
+    { name: "северо-запад",   az: 315 }
+  ];
+  const points = directions.map(d => {
+    const [ptLat, ptLon] = geodesicPoint(lat, lon, NEARBY_RADIUS_KM, d.az);
+    return { name: d.name, az: d.az, lat: ptLat, lon: ptLon };
+  });
+  const elevations = await fetchElevationBatch(points.map(p => [p.lat, p.lon]));
+  return points.map((p, i) => ({ ...p, elev: elevations[i] }));
+}
+
+function renderNearbyInfo(nearby, h) {
+  const valid = nearby.filter(p => p.elev != null && p.elev >= ELEV_MIN && p.elev <= ELEV_MAX);
+
+  let html = '<b style="color:#856404">🔍 Что рядом (радиус ' + NEARBY_RADIUS_KM + ' км):</b><br>';
+  html += '<span style="font-size:12px;color:#666">Высота в текущей точке: ' + Math.round(h) + ' м — вне диапазона портала (' + ELEV_MIN + '–' + ELEV_MAX + ' м)</span><br><br>';
+
+  nearby.forEach(p => {
+    const isValid = p.elev != null && p.elev >= ELEV_MIN && p.elev <= ELEV_MAX;
+    const mark = isValid ? '✓' : '✗';
+    const color = isValid ? '#27ae60' : '#999';
+    const elevText = (p.elev == null) ? '—' : Math.round(p.elev) + ' м';
+    html += '<span style="color:' + color + ';display:inline-block;min-width:170px">' + mark + ' ' + p.name + ':</span>';
+    html += '<span style="color:' + color + '">' + elevText + '</span><br>';
+  });
+
+  html += '<br>';
+  if (valid.length === 0) {
+    html += '<b style="color:#c0392b">❌ В радиусе ' + NEARBY_RADIUS_KM + ' км нет точек с подходящей высотой.</b><br>';
+    html += 'В этой местности портал не проходит. Ищите другое место.';
+  } else {
+    const best = valid.reduce((a, b) => (a.elev > b.elev ? a : b));
+    html += '<b style="color:#27ae60">✓ Подходящая высота есть в ' + valid.length + ' направлени' + (valid.length === 1 ? 'и' : 'ях') + '.</b><br>';
+    html += 'Ближайшая подходящая точка: <b>' + best.name + '</b> (' + Math.round(best.elev) + ' м, ' + NEARBY_RADIUS_KM + ' км от клика).<br>';
+    html += 'Проверьте это место — возможно, там портал может проявиться.';
+  }
+
+  return html;
+}
+
+async function findNearbySuitable(lat, lon, h) {
+  const myId = ++nearbyRequestId;
+  try {
+    const nearby = await queryNearbyElevations(lat, lon);
+    if (myId !== nearbyRequestId) return;
+    const el = document.getElementById("nearby-info");
+    if (el) el.innerHTML = renderNearbyInfo(nearby, h);
+  } catch (e) {
+    if (myId !== nearbyRequestId) return;
+    const el = document.getElementById("nearby-info");
+    if (el) el.innerHTML = '<span style="color:#c0392b">Не удалось получить высоты вокруг точки (сервис недоступен).</span>';
+  }
+}
+
+// ============================================================
+// 9. СРАВНЕНИЕ РЕАЛЬНОЙ ВЫСОТЫ С ТАБЛИЧНОЙ
+// ============================================================
+async function compareRealElevation() {
+  const lat = parseFloat($("lat").value);
+  const lon = parseFloat($("lon").value);
+  const hTable = parseFloat($("h").value);
+  const el = $("elev-comparison");
+  if (isNaN(lat) || isNaN(lon) || isNaN(hTable)) {
+    el.innerHTML = '<div class="range-edge">Ошибка: проверьте координаты и высоту в полях.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="range-edge">⛰️ Запрашиваю реальную высоту по координатам ' +
+                 lat.toFixed(4) + ', ' + lon.toFixed(4) + '…</div>';
+  try {
+    const realElev = await fetchElevationSingle(lat, lon);
+    if (realElev === null) {
+      el.innerHTML = '<div class="range-edge">⚠️ Не удалось получить высоту (сервис недоступен). Попробуйте позже.</div>';
+      return;
+    }
+    const diff = Math.abs(realElev - hTable);
+    let verdict;
+    if (diff <= 100) verdict = '✓ близко к табличной (расхождение < 100 м)';
+    else if (diff <= 300) verdict = '⚠️ заметное расхождение';
+    else verdict = '❌ большое расхождение — вероятно, координаты или высота в таблице приблизительные';
+
+    el.innerHTML =
+      '<div class="elev-comparison-box">' +
+        '<b>⛰️ Реальная высота по координатам ' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ':</b> ' + Math.round(realElev) + ' м<br>' +
+        '<b>h в программе (табличная):</b> ' + hTable + ' м<br>' +
+        '<b>Расхождение:</b> ' + Math.round(diff) + ' м — ' + verdict + '<br>' +
+        '<small>Высоты и координаты групп в программе — приблизительные, взяты из открытых источников. ' +
+        'Модель использует табличные значения h_эфф, но реальный рельеф в этих координатах может отличаться. ' +
+        'Это не ошибка программы, а ограничение исходных данных. Если вы загрузили группу из таблицы, ' +
+        'расхождение показывает, насколько табличная высота отличается от реальной на карте.</small>' +
+      '</div>';
+  } catch (e) {
+    el.innerHTML = '<div class="range-edge">⚠️ Ошибка API. Проверьте интернет.</div>';
+  }
+}
+
+// ============================================================
+// 10. GUI
+// ============================================================
+const $ = function(id) { return document.getElementById(id); };
+
+function showHelp() {
+  $("helpModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeHelp() {
+  $("helpModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function setPointTitle(r) {
+  const t = $("pointTitle");
+  t.classList.remove("from-group", "control-point", "from-map", "out-of-range", "out-of-elev");
+  if (!r) { t.textContent = "Своя точка"; return; }
+  if (r.isControl) { t.textContent = "Контрольная точка: " + r.name; t.classList.add("control-point"); }
+  else { t.textContent = "Группа: " + r.name; t.classList.add("from-group"); }
+}
+
+function setPointTitleFromMap(check, elevCheck) {
+  const t = $("pointTitle");
+  t.classList.remove("from-group", "control-point", "from-map", "out-of-range", "out-of-elev");
+  t.classList.add("from-map");
+  if (check && check.outOfRange) { t.textContent = "Своя точка (клик по карте) — ВНЕ СИСТЕМЫ КРУГОВ"; t.classList.add("out-of-range"); }
+  else if (elevCheck && elevCheck.outOfRange) { t.textContent = "Своя точка (клик по карте) — ВНЕ ЗОНЫ ПО ВЫСОТЕ"; t.classList.add("out-of-elev"); }
+  else t.textContent = "Своя точка (клик по карте)";
+}
+
+function resetPointTitle() { setPointTitle(null); }
+
+function setHStatus(state, text) {
+  const el = $("hStatus");
+  el.className = state || "";
+  el.textContent = text || "";
+}
+
+function calcPoint() {
+  const lat = parseFloat($("lat").value);
+  const lon = parseFloat($("lon").value);
+  const h = parseFloat($("h").value);
+  const dh = parseFloat($("dh").value) || 0;
+  const k = parseInt($("k").value) || 0;
+  const dtm = parseFloat($("dtm").value) || 0;
+  if ([lat, lon, h].some(v => isNaN(v))) {
+    $("result").innerHTML = '<div class="range-edge">Ошибка: проверьте координаты и высоту.</div>';
+    return;
+  }
+  const h_eff = h + dh;
+  const r = compute(lat, lon, h_eff, k, dtm);
+  const check = checkRange(lat, lon);
+  const elevCheck = checkElevation(h);
+
+  let body = "";
+  if (check.outOfRange) {
+    body =
+      "Координаты: " + lat.toFixed(4) + ", " + lon.toFixed(4) + "\n" +
+      "Расстояние до перевала: " + r.distance_km.toFixed(1) + " км\n" +
+      "Ближайший круг: n = " + r.n + " (идеальный радиус " + check.idealR.toFixed(1) + " км)\n" +
+      "Отклонение от круга: " + check.deviation.toFixed(1) + " км\n" +
+      "Высота рельефа: " + h + " м\n" +
+      "Азимут: " + r.azimuth.toFixed(1) + "°\n" +
+      "\n— — —\nРасчёт дат и k не выполняется: точка вне системы кругов порталов.";
+  } else if (elevCheck.outOfRange) {
+    body =
+      "Координаты: " + lat.toFixed(4) + ", " + lon.toFixed(4) + "\n" +
+      "Расстояние до перевала: " + r.distance_km.toFixed(1) + " км\n" +
+      "Круг: n = " + r.n + "\n" +
+      "Высота рельефа: " + h + " м\n" +
+      "Азимут: " + r.azimuth.toFixed(1) + "°\n" +
+      "\n— — —\nРасчёт дат и k не выполняется: высота рельефа вне диапазона " + ELEV_MIN + "–" + ELEV_MAX + " м.";
+  } else {
+    body =
+      "Расстояние до перевала: " + r.distance_km.toFixed(1) + " км\n" +
+      "Круг: n = " + r.n + " (идеальный радиус " + check.idealR.toFixed(1) + " км, отклонение " + check.deviation.toFixed(1) + " км)\n" +
+      "Азимут: " + r.azimuth.toFixed(1) + "°\n" +
+      "Δφ от Эльбруса: " + r.dphi.toFixed(1) + "°\n" +
+      "f: " + r.f.toFixed(3) + "\n" +
+      "h = " + h + " м, Δh_волна = " + fmtSigned(dh) + " м, h_эфф = " + h_eff + " м\n" +
+      "α = " + r.alpha.toFixed(3) + "\n" +
+      "Период T = " + r.T.toFixed(2) + " лет\n" +
+      "Формула: 1942 + " + r.T.toFixed(2) + "·(" + r.k + " + " + r.f.toFixed(3) + ") + " + r.dt_m.toFixed(2) + " = " + r.date.toFixed(2) + "\n" +
+      "Дата: " + r.date.toFixed(2) + " (" + fmtYear(r.date) + ")";
+  }
+
+  let html = "";
+  if (check.outOfRange) html += '<div class="' + check.className + '">' + check.text + '</div>';
+  else if (elevCheck.outOfRange) html += '<div class="' + elevCheck.className + '">' + elevCheck.text + '</div>';
+  else html += '<div class="' + check.className + '">' + check.text + '</div><div class="' + elevCheck.className + '">' + elevCheck.text + '</div>';
+  html += '<div class="result-body">' + body + '</div>';
+
+  const isGreyZone = !check.outOfRange && elevCheck.outOfRange;
+  if (isGreyZone) {
+    html += '<div id="nearby-info"><span style="color:#856404">🔍 Ищу подходящие высоты в радиусе ' + NEARBY_RADIUS_KM + ' км…</span></div>';
+  }
+
+  $("result").innerHTML = html;
+  $("elev-comparison").innerHTML = "";
+
+  if (isGreyZone) {
+    findNearbySuitable(lat, lon, h);
+  } else {
+    nearbyRequestId++;
+  }
+}
+
+function showKVarianty() {
+  const lat = parseFloat($("lat").value);
+  const lon = parseFloat($("lon").value);
+  const h = parseFloat($("h").value);
+  const dh = parseFloat($("dh").value) || 0;
+  if ([lat, lon, h].some(v => isNaN(v))) {
+    $("result").innerHTML = '<div class="range-edge">Ошибка: проверьте координаты и высоту.</div>';
+    return;
+  }
+  const check = checkRange(lat, lon);
+  if (check.outOfRange) {
+    $("result").innerHTML = '<div class="range-out">❌ РАСЧЁТ ВАРИАНТОВ k НЕ ВЫПОЛНЯЕТСЯ<small>Точка вне системы кругов. Портал проходит только в пределах 30–50 км от линии круга.</small></div>';
+    return;
+  }
+  const elevCheck = checkElevation(h);
+  if (elevCheck.outOfRange) {
+    $("result").innerHTML = '<div class="elev-out">❌ РАСЧЁТ ВАРИАНТОВ k НЕ ВЫПОЛНЯЕТСЯ<small>Высота рельефа ' + Math.round(h) + ' м — вне зоны действия порталов (' + ELEV_MIN + '–' + ELEV_MAX + ' м).</small></div>';
+    return;
+  }
+
+  const h_eff = h + dh;
+  const T = compute(lat, lon, h_eff, 0, 0).T;
+  const yearLimit = getYearLimit();
+  const currentYear = new Date().getFullYear();
+
+  const lines = [
+    "Варианты k для текущей точки (h_эфф = " + h_eff + " м, период T = " + T.toFixed(2) + " лет):",
+    "Каждое k — окно возможного проявления портала. Точность — несколько лет.",
+    "Расчёт до " + yearLimit + " года. Стрелка → — будущие окна.", ""
+  ];
+
+  let shown = 0;
+  for (let k = 0; k <= 500; k++) {
+    const r = compute(lat, lon, h_eff, k, 0);
+    if (r.date > yearLimit + T) break;
+    const mark = r.date > currentYear ? "  →" : "";
+    lines.push("k=" + k + ": " + r.date.toFixed(2) + " (" + fmtYear(r.date) + ")" + mark);
+    shown++;
+    if (shown > 200) break;
+  }
+  if (shown === 0) lines.push("(нет вариантов до " + yearLimit + " года)");
+
+  $("result").innerHTML =
+    '<div class="' + check.className + '">' + check.text + '</div>' +
+    '<div class="' + elevCheck.className + '">' + elevCheck.text + '</div>' +
+    '<div class="result-body">' + lines.join("\n") + '</div>';
+}
+
+function checkYear() {
+  const lat = parseFloat($("lat").value);
+  const lon = parseFloat($("lon").value);
+  const h = parseFloat($("h").value);
+  const dh = parseFloat($("dh").value) || 0;
+  const dtm = parseFloat($("dtm").value) || 0;
+  const year = parseInt($("checkYear").value);
+  if (isNaN(year) || year < 1942) {
+    $("result").innerHTML = '<div class="range-edge">Ошибка: введите год ≥ 1942.</div>';
+    return;
+  }
+  if ([lat, lon, h].some(v => isNaN(v))) {
+    $("result").innerHTML = '<div class="range-edge">Ошибка: проверьте координаты и высоту.</div>';
+    return;
+  }
+  const check = checkRange(lat, lon);
+  if (check.outOfRange) {
+    $("result").innerHTML = '<div class="range-out">❌ РАСЧЁТ k ДЛЯ ГОДА НЕ ВЫПОЛНЯЕТСЯ<small>Точка вне системы кругов.</small></div>';
+    return;
+  }
+  const elevCheck = checkElevation(h);
+  if (elevCheck.outOfRange) {
+    $("result").innerHTML = '<div class="elev-out">❌ РАСЧЁТ k ДЛЯ ГОДА НЕ ВЫПОЛНЯЕТСЯ<small>Высота рельефа ' + Math.round(h) + ' м — вне зоны действия порталов.</small></div>';
+    return;
+  }
+
+  const h_eff = h + dh;
+  const base = compute(lat, lon, h_eff, 0, 0);
+  const T = base.T, f = base.f;
+  const kExact = (year - 1942 - dtm) / T - f;
+  const kRound = Math.round(kExact);
+  const candidates = [];
+  for (let kk = kRound - 2; kk <= kRound + 2; kk++) {
+    if (kk < 0) continue;
+    const date = 1942 + T * (kk + f) + dtm;
+    candidates.push({ k: kk, date, diff: Math.abs(date - year) });
+  }
+  candidates.sort((a, b) => a.diff - b.diff);
+  const best = candidates[0];
+
+  let verdict;
+  if (best.diff <= 1.5) verdict = "⚠️ ОПАСНО: год попадает в окно возможного проявления портала";
+  else if (best.diff <= 3) verdict = "⚠️ НА ГРАНИЦЕ: год близок к окну (в пределах малого круга)";
+  else verdict = "✓ В этот год портал далеко от точки (разница > 3 лет)";
+
+  const lines = [
+    "Проверка года " + year + " для точки " + lat.toFixed(4) + ", " + lon.toFixed(4),
+    "h_эфф = " + h_eff + " м, T = " + T.toFixed(2) + " лет, f = " + f.toFixed(3),
+    "Расстояние " + base.distance_km.toFixed(1) + " км, n=" + base.n + ", отклонение " + check.deviation.toFixed(1) + " км",
+    "", "Ближайшие окна:"
+  ];
+  candidates.forEach(function(c) {
+    const mark = (c === best) ? " ← ближайшее" : "";
+    lines.push("  k=" + c.k + ": " + c.date.toFixed(2) + " (" + fmtYear(c.date) + "), разница " + c.diff.toFixed(2) + " лет" + mark);
+  });
+  lines.push("", verdict);
+
+  $("result").innerHTML =
+    '<div class="' + check.className + '">' + check.text + '</div>' +
+    '<div class="' + elevCheck.className + '">' + elevCheck.text + '</div>' +
+    '<div class="result-body">' + lines.join("\n") + '</div>';
+}
+
+function resetFields() {
+  $("lat").value = DEFAULTS.lat;
+  $("lon").value = DEFAULTS.lon;
+  $("h").value   = DEFAULTS.h;
+  $("dh").value  = DEFAULTS.dh;
+  $("k").value   = DEFAULTS.k;
+  $("dtm").value = DEFAULTS.dtm;
+  $("yearLimit").value = new Date().getFullYear() + 30;
+  setHStatus("", "");
+  resetPointTitle();
+  clearClickMarker();
+  nearbyRequestId++;
+  $("result").textContent = "Поля сброшены к значениям по умолчанию.";
+  $("elev-comparison").innerHTML = "";
+}
+
+function fillFromGroup(r) {
+  setPointTitle(r);
+  $("lat").value = r.lat.toFixed(4);
+  $("lon").value = r.lon.toFixed(4);
+  $("h").value   = r.h;
+  $("dh").value  = r.dh_wave;
+  $("k").value   = r.k;
+  $("dtm").value = r.dt_m.toFixed(2);
+  setHStatus("", "");
+  clearClickMarker();
+  calcPoint();
+  const card = $("pointCard");
+  card.classList.remove("highlight");
+  void card.offsetWidth;
+  card.classList.add("highlight");
+  card.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function variantsForGroup(r) {
+  setPointTitle(r);
+  $("lat").value = r.lat.toFixed(4);
+  $("lon").value = r.lon.toFixed(4);
+  $("h").value   = r.h;
+  $("dh").value  = r.dh_wave;
+  $("k").value   = r.k;
+  $("dtm").value = r.dt_m.toFixed(2);
+  setHStatus("", "");
+  clearClickMarker();
+  const yearLimit = getYearLimit();
+  const currentYear = new Date().getFullYear();
+  const lines = [
+    "Варианты k для группы «" + r.name + "» (факт " + fmtYear(r.fact) + "):",
+    "h = " + r.h + " м, Δh_волна = " + fmtSigned(r.dh_wave) + " м, h_эфф = " + r.h_eff + " м",
+    "азимут " + r.azimuth.toFixed(1) + "°, f = " + r.f.toFixed(3) + ", T = " + r.T.toFixed(2) + " лет",
+    "Расчёт до " + yearLimit + " года. ← — попадание в факт, → — будущие окна.", ""
+  ];
+  let shown = 0;
+  for (let k = 0; k <= 500; k++) {
+    const rr = compute(r.lat, r.lon, r.h_eff, k, 0);
+    if (rr.date > yearLimit + r.T) break;
+    let mark = "";
+    if (Math.abs(rr.date - r.fact) <= 1.5) mark = "  ←";
+    else if (rr.date > currentYear) mark = "  →";
+    lines.push("k=" + k + ": " + rr.date.toFixed(2) + " (" + fmtYear(rr.date) + ")" + mark);
+    shown++;
+    if (shown > 200) break;
+  }
+  if (shown === 0) lines.push("(нет вариантов до " + yearLimit + " года)");
+  $("result").innerHTML = '<div class="result-body">' + lines.join("\n") + '</div>';
+  $("elev-comparison").innerHTML = "";
+  const card = $("pointCard");
+  card.classList.remove("highlight");
+  void card.offsetWidth;
+  card.classList.add("highlight");
+  card.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+async function fetchElevationForInput() {
+  const lat = parseFloat($("lat").value);
+  const lon = parseFloat($("lon").value);
+  if (isNaN(lat) || isNaN(lon)) {
+    setHStatus("error", "ошибка координат");
+    return;
+  }
+  setHStatus("loading", "загружаю…");
+  try {
+    const el = await fetchElevationSingle(lat, lon);
+    if (el === null) {
+      setHStatus("error", "не удалось");
+      return;
+    }
+    $("h").value = Math.round(el);
+    setHStatus("ok", "рельеф: " + Math.round(el) + " м");
+    calcPoint();
+  } catch (e) {
+    setHStatus("error", "ошибка API");
+  }
+}
+
+let allRows = [];
+
+function refreshTable() {
+  const tbody = $("tbody");
+  tbody.innerHTML = "";
+  allRows = [];
+  const groups = getGroupsForMode(currentMode);
+  groups.forEach(function(g) {
+    const r = autoFit(g.lat, g.lon, g.h_eff, g.fact);
+    r.name = g.name; r.lat = g.lat; r.lon = g.lon;
+    r.h = g.h; r.dh_wave = g.dh_wave; r.h_eff = g.h_eff;
+    r.note = g.note; r.fact = g.fact;
+    r.isControl = CONTROL_POINTS.indexOf(g.name) !== -1;
+    allRows.push(r);
+    const tr = document.createElement("tr");
+    let cls = "green";
+    if (r.diff > 1.5) cls = "orange";
+    if (r.diff > 3) cls = "red";
+    tr.className = cls;
+    tr.title = r.name + " — клик, чтобы загрузить; двойной клик — окна проявления портала. ВНИМАНИЕ: высота приблизительная (см. «⛰ Сравнить с картой»)";
+    tr.innerHTML =
+      "<td>" + r.name + "</td>" +
+      "<td>" + r.distance_km.toFixed(0) + "</td>" +
+      "<td>" + r.azimuth.toFixed(1) + "°</td>" +
+      "<td>" + r.n + "</td>" +
+      "<td>" + r.h + "</td>" +
+      "<td>" + fmtSigned(r.dh_wave) + "</td>" +
+      "<td>" + r.h_eff + "</td>" +
+      "<td>" + r.alpha.toFixed(3) + "</td>" +
+      "<td>" + r.T.toFixed(2) + "</td>" +
+      "<td>" + r.f.toFixed(3) + "</td>" +
+      "<td>" + r.k + "</td>" +
+      "<td>" + r.dt_m.toFixed(2) + "</td>" +
+      "<td>" + r.date.toFixed(2) + "</td>" +
+      "<td>" + r.fact.toFixed(2) + "</td>" +
+      "<td>" + r.diff.toFixed(2) + "</td>";
+    tr.onclick = function() { fillFromGroup(r); };
+    tr.ondblclick = function() { variantsForGroup(r); };
+    tbody.appendChild(tr);
+  });
+  const ok = allRows.filter(r => r.diff <= 1.5).length;
+  $("status").textContent = "Всего: " + allRows.length + ", сходится (Δ≤1.5): " + ok;
+
+  const titleEl = $("tableTitle");
+  if (currentMode === "ideal") {
+    titleEl.innerHTML = 'Идеальная таблица <span class="badge badge-ideal">h_эфф подобрана</span>';
+    $("toggleBtn").textContent = "Показать таблицу по формуле";
+  } else {
+    titleEl.innerHTML = 'Таблица по формуле <span class="badge badge-formula">реальные высоты</span>';
+    $("toggleBtn").textContent = "Вернуться к идеальной таблице";
+  }
+  updateLegend();
+  updateMap();
+}
+
+function toggleMode() {
+  currentMode = (currentMode === "ideal") ? "formula" : "ideal";
+  resetPointTitle();
+  refreshTable();
+}
+
+function updateLegend() {
+  const legendEl = $("legend");
+  const zoneSpan = '<span title="Оранжевые утолщения вдоль кругов там, где по замерам есть подходящие высоты (750–7750 м). Это зоны возможного проявления портала, а не точные места. Точное место проверяйте кликом по карте"><span class="sw-zone"></span> зона возможного проявления</span>';
+  if (currentMode === "ideal") {
+    legendEl.innerHTML =
+      '<span title="Старт системы, 1942"><span class="sw" style="background:#e67e22;"></span> Эльбрус</span>' +
+      '<span title="Вторая контрольная точка, 1942"><span class="sw" style="background:#9b59b6;"></span> Фишт</span>' +
+      '<span title="Все группы сходятся"><span class="sw" style="background:#27ae60;"></span> группа</span>' +
+      zoneSpan;
+  } else {
+    legendEl.innerHTML =
+      '<span title="Старт системы, 1942"><span class="sw" style="background:#e67e22;"></span> Эльбрус</span>' +
+      '<span title="Вторая контрольная точка, 1942"><span class="sw" style="background:#9b59b6;"></span> Фишт</span>' +
+      '<span title="Δ≤1.5"><span class="sw" style="background:#27ae60;"></span> Δ≤1.5</span>' +
+      '<span title="Δ≤3"><span class="sw" style="background:#f39c12;"></span> Δ≤3</span>' +
+      '<span title="Δ>3"><span class="sw" style="background:#c0392b;"></span> Δ>3</span>' +
+      zoneSpan;
+  }
+}
+
+function exportCSV() {
+  if (!allRows.length) { alert("Сначала пересчитайте."); return; }
+  var modeName = (currentMode === "ideal") ? "ideal" : "formula";
+  let csv = "Таблица;" + modeName + "\n";
+  csv += "Группа;Расст_км;Азимут;n;h_м;Δh_волна_м;h_эфф_м;α;T_лет;f;k;dt_m;Расчёт;Факт;Δ\n";
+  allRows.forEach(function(r) {
+    csv += r.name + ";" + r.distance_km.toFixed(0) + ";" + r.azimuth.toFixed(1) + ";" +
+           r.n + ";" + r.h + ";" + r.dh_wave + ";" + r.h_eff + ";" +
+           r.alpha.toFixed(3) + ";" + r.T.toFixed(2) + ";" + r.f.toFixed(3) + ";" +
+           r.k + ";" + r.dt_m.toFixed(2) + ";" +
+           r.date.toFixed(2) + ";" + r.fact.toFixed(2) + ";" + r.diff.toFixed(2) + "\n";
+  });
+  const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "portals_" + modeName + ".csv";
+  a.click();
+}
+
+// ============================================================
+// 11. КАРТА
+// ============================================================
+let map, staticLayer, rayLayer, groupMarkerLayer, coverageLayer, modeControl;
+let clickMode = false;
+let clickMarker = null, clickLine = null;
+const LABEL_DIRS = ["right", "left", "top", "bottom"];
+const LABEL_OFFSETS = { right: [14, 0], left: [-14, 0], top: [0, -14], bottom: [0, 14] };
+
+const BASE_LAYERS = {
+  "OpenTopoMap (топо, видны горы)": L.tileLayer(
+    'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    { maxZoom: 19, maxNativeZoom: 17,
+      attribution: '© OpenTopoMap, © OpenStreetMap' }
+  ),
+  "OpenStreetMap": L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    { maxZoom: 19, attribution: '© OpenStreetMap' }
+  ),
+  "Спутник (Esri)": L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    { maxZoom: 19, maxNativeZoom: 17, attribution: '© Esri, Maxar, Earthstar Geographics' }
+  ),
+  "Рельеф (Esri Shaded Relief)": L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+    { maxZoom: 19, maxNativeZoom: 13, attribution: '© Esri' }
+  ),
+  "Топо Esri (спутник + топо)": L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    { maxZoom: 19, maxNativeZoom: 17, attribution: '© Esri' }
+  ),
+  "Гибрид (спутник + подписи)": L.layerGroup([
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, maxNativeZoom: 17 }
+    ),
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, maxNativeZoom: 17 }
+    )
+  ])
+};
+
+function initMap() {
+  map = L.map("map").setView([LAT0 + 3, LON0 + 5], 3);
+  BASE_LAYERS["OpenTopoMap (топо, видны горы)"].addTo(map);
+  L.control.layers(BASE_LAYERS, null, { position: 'topright', collapsed: true }).addTo(map);
+
+  staticLayer = L.layerGroup().addTo(map);
+  rayLayer = L.layerGroup().addTo(map);
+  groupMarkerLayer = L.layerGroup().addTo(map);
+  coverageLayer = L.layerGroup().addTo(map);
+
+  for (let n = 1; n <= 12; n++) {
+    const isFirst = (n === 1);
+    const pts = geodesicCirclePoints(LAT0, LON0, n * STEP_KM, 360);
+    L.polygon(pts, {
+      color: isFirst ? "#c0392b" : "#888",
+      weight: isFirst ? 2.5 : 1, fill: false,
+      dashArray: isFirst ? null : "4"
+    }).bindTooltip(n + "-й круг (" + (n*STEP_KM).toFixed(0) + " км)", {sticky: true})
+      .addTo(staticLayer);
+  }
+
+  const centerIcon = L.divIcon({
+    className: "",
+    html: '<div style="background:#c0392b;color:white;width:28px;height:28px;' +
+          'border-radius:50%;border:3px solid white;box-shadow:0 0 10px rgba(0,0,0,.7);' +
+          'display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;">Д</div>',
+    iconSize: [28, 28], iconAnchor: [14, 14]
+  });
+  L.marker([LAT0, LON0], {icon: centerIcon}).addTo(staticLayer)
+    .bindPopup("<b>Перевал Дятлова</b><br>Центр системы<br>61.7648° с.ш., 59.4541° в.д.")
+    .bindTooltip("Перевал Дятлова (центр)", {
+      permanent: true, direction: "bottom", offset: [0, 16],
+      className: "group-label", opacity: 1
+    });
+}
+
+function clearClickMarker() {
+  if (clickMarker) { map.removeLayer(clickMarker); clickMarker = null; }
+  if (clickLine) { map.removeLayer(clickLine); clickLine = null; }
+}
+
+function toggleClickMode() {
+  clickMode = $("clickMode").checked;
+  if (clickMode) {
+    map.on("click", handleMapClick);
+    map.getContainer().style.cursor = "crosshair";
+  } else {
+    map.off("click", handleMapClick);
+    map.getContainer().style.cursor = "";
+    clearClickMarker();
+  }
+}
+
+async function handleMapClick(e) {
+  if (!clickMode) return;
+  const lat = e.latlng.lat;
+  const lon = e.latlng.lng;
+
+  $("lat").value = lat.toFixed(4);
+  $("lon").value = lon.toFixed(4);
+  $("h").value = 0;
+  $("dh").value = 0;
+  $("k").value = 0;
+  $("dtm").value = 0;
+  $("elev-comparison").innerHTML = "";
+
+  clearClickMarker();
+  clickMarker = L.marker([lat, lon], {icon: L.divIcon({
+    className: "",
+    html: '<div style="background:#2c6bed;width:14px;height:14px;border-radius:50%;' +
+          'border:3px solid white;box-shadow:0 0 6px rgba(0,0,0,.7);"></div>',
+    iconSize: [14, 14], iconAnchor: [7, 7]
+  })}).addTo(map);
+  clickLine = L.polyline([[LAT0, LON0], [lat, lon]], {
+    color: "#2c6bed", weight: 2.5, dashArray: "8,5", opacity: 0.9
+  }).addTo(map);
+
+  setHStatus("loading", "загружаю…");
+  $("result").innerHTML = '<div class="range-edge">⛰️ Загружаю высоту рельефа…</div>';
+
+  let elev = null;
+  try {
+    elev = await fetchElevationSingle(lat, lon);
+  } catch (err) {
+    console.warn('Elevation fetch error:', err);
+    elev = null;
+  }
+
+  if (elev === null) {
+    setHStatus("error", "не удалось");
+    const check = checkRange(lat, lon);
+    setPointTitleFromMap(check, null);
+    $("result").innerHTML =
+      '<div class="range-edge">⚠️ Не удалось получить высоту рельефа.<br>' +
+      '<small>Сервис высот недоступен. Введите h вручную или нажмите ⛰ рядом с полем h.</small></div>';
+    styleClickMarker(check, null, null);
+    return;
+  }
+
+  $("h").value = Math.round(elev);
+  setHStatus("ok", "рельеф: " + Math.round(elev) + " м");
+
+  const check = checkRange(lat, lon);
+  const elevCheck = checkElevation(elev);
+  setPointTitleFromMap(check, elevCheck);
+  calcPoint();
+  styleClickMarker(check, elevCheck, elev);
+}
+
+function styleClickMarker(check, elevCheck, elev) {
+  if (!clickMarker) return;
+  let dotColor, lineColor, lineDash, popupExtra, labelText = null;
+  if (check.outOfRange) {
+    dotColor = "#888"; lineColor = "#888"; lineDash = "3,9";
+    popupExtra = "<br><span style='color:#c0392b;font-weight:700'>❌ ВНЕ СИСТЕМЫ КРУГОВ</span>";
+    labelText = "ВНЕ КРУГА";
+  } else if (elevCheck && elevCheck.outOfRange) {
+    dotColor = "#c0392b"; lineColor = "#c0392b"; lineDash = "3,3";
+    popupExtra = "<br><span style='color:#c0392b;font-weight:700'>❌ ВНЕ ЗОНЫ ПО ВЫСОТЕ (" + Math.round(elev) + " м)</span>";
+    labelText = "ВНЕ ЗОНЫ";
+  } else if (elevCheck === null) {
+    dotColor = "#e67e22"; lineColor = "#f39c12"; lineDash = "6,6";
+    popupExtra = "<br><span style='color:#856404;font-weight:600'>⚠️ высота не определена</span>";
+  } else if (check.status === "in") {
+    dotColor = "#2c6bed"; lineColor = "#27ae60"; lineDash = "8,5";
+    popupExtra = "<br><span style='color:#27ae60;font-weight:600'>✓ в пределах малого круга</span>" +
+                 (elev ? "<br><span style='color:#27ae60;font-size:11px'>рельеф: " + Math.round(elev) + " м</span>" : "");
+  } else {
+    dotColor = "#e67e22"; lineColor = "#f39c12"; lineDash = "6,6";
+    popupExtra = "<br><span style='color:#856404;font-weight:600'>⚠️ на границе малого круга</span>" +
+                 (elev ? "<br><span style='color:#856404;font-size:11px'>рельеф: " + Math.round(elev) + " м</span>" : "");
+  }
+
+  clickMarker.setIcon(L.divIcon({
+    className: "",
+    html: '<div style="background:' + dotColor + ';width:14px;height:14px;border-radius:50%;' +
+          'border:3px solid white;box-shadow:0 0 6px rgba(0,0,0,.7);"></div>',
+    iconSize: [14, 14], iconAnchor: [7, 7]
+  }));
+  const lat = parseFloat($("lat").value);
+  const lon = parseFloat($("lon").value);
+  clickMarker.bindPopup(
+    "<b>Своя точка</b><br>" + lat.toFixed(4) + ", " + lon.toFixed(4) +
+    popupExtra + "<br><i>Введите год и нажмите «Найти k для года»</i>"
+  );
+  if (clickLine) {
+    clickLine.setStyle({ color: lineColor, dashArray: lineDash,
+                         weight: check.outOfRange ? 2 : 2.5 });
+  }
+  if (labelText) {
+    const labelIcon = L.divIcon({
+      className: "",
+      html: '<div style="position:absolute;left:20px;top:-10px;">' +
+            '<div style="background:#c0392b;color:white;font-size:11px;font-weight:700;' +
+            'padding:3px 8px;border-radius:4px;white-space:nowrap;' +
+            'box-shadow:0 1px 4px rgba(0,0,0,0.3);">' + labelText + '</div></div>',
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+    const extraLabel = L.marker([lat, lon], {icon: labelIcon, interactive: false}).addTo(map);
+    clickMarker.on("remove", function() { map.removeLayer(extraLabel); });
+  }
+}
+
+function updateModeLabel() {
+  if (modeControl) { map.removeControl(modeControl); modeControl = null; }
+  modeControl = L.control({position: "bottomright"});
+  modeControl.onAdd = function() {
+    var div = L.DomUtil.create("div");
+    var txt = (currentMode === "ideal") ? "Данные: Идеальная таблица" : "Данные: Таблица по формуле";
+    var bg = (currentMode === "ideal") ? "#d4edda" : "#fff3cd";
+    var fg = (currentMode === "ideal") ? "#155724" : "#856404";
+    div.innerHTML = '<div style="background:' + bg + ';color:' + fg + ';' +
+      'padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;' +
+      'box-shadow:0 1px 4px rgba(0,0,0,0.3);border:1px solid rgba(0,0,0,0.1);">' +
+      txt + '</div>';
+    return div;
+  };
+  modeControl.addTo(map);
+}
+
+function updateMap() {
+  if (!map) return;
+  rayLayer.clearLayers();
+  groupMarkerLayer.clearLayers();
+  const showLabels = $("showLabels").checked;
+  const showRays = $("showRays").checked;
+  const visualPos = getVisualPositions(allRows);
+
+  const coordGroups = {};
+  allRows.forEach(function(r) {
+    const key = r.lat.toFixed(3) + "," + r.lon.toFixed(3);
+    if (!coordGroups[key]) coordGroups[key] = [];
+    coordGroups[key].push(r);
+  });
+  Object.keys(coordGroups).forEach(function(key) {
+    coordGroups[key].forEach(function(r, idx) { r._labelIdx = idx; });
+  });
+
+  if (showRays) {
+    allRows.forEach(function(r) {
+      const vp = visualPos[r.name] || {lat: r.lat, lon: r.lon};
+      let color, weight, dashArray, popupPrefix;
+      if (r.name === "Эльбрус") { color = "#e67e22"; weight = 3; dashArray = "10,6"; popupPrefix = "<b>Эльбрус</b> — контрольная точка (старт, 1942)<br>"; }
+      else if (r.name === "Фишт") { color = "#9b59b6"; weight = 3; dashArray = "10,6"; popupPrefix = "<b>Фишт</b> — контрольная точка (1942)<br>"; }
+      else {
+        if (currentMode === "ideal") color = "#27ae60";
+        else color = r.diff <= 1.5 ? "#27ae60" : r.diff <= 3 ? "#f39c12" : "#c0392b";
+        weight = 1.8; dashArray = "6,5";
+        popupPrefix = "<b>" + r.name + "</b><br>";
+      }
+      L.polyline([[LAT0, LON0], [vp.lat, vp.lon]], {
+        color, weight, dashArray, opacity: 0.85
+      }).addTo(rayLayer).bindPopup(popupPrefix +
+        "Азимут: " + r.azimuth.toFixed(1) + "°<br>Расстояние: " + r.distance_km.toFixed(0) +
+        " км<br>n = " + r.n + (r.isControl ? "" : ", f = " + r.f.toFixed(3)));
+    });
+  }
+
+  allRows.forEach(function(r) {
+    const vp = visualPos[r.name] || {lat: r.lat, lon: r.lon};
+    let color;
+    if (currentMode === "ideal") color = "green";
+    else color = r.diff <= 1.5 ? "green" : r.diff <= 3 ? "orange" : "red";
+    const icon = L.divIcon({
+      className: "",
+      html: '<div style="background:' + color + ';width:12px;height:12px;border-radius:50%;' +
+            'border:2px solid white;box-shadow:0 0 4px rgba(0,0,0,.5);"></div>',
+      iconSize: [12, 12], iconAnchor: [6, 6]
+    });
+    const marker = L.marker([vp.lat, vp.lon], {icon});
+    marker.bindPopup(
+      "<b>" + r.name + "</b>" + (r.isControl ? " <i>(контрольная точка)</i>" : "") + "<br>" +
+      (r.note ? "<i>" + r.note + "</i><br>" : "") +
+      "Расст.: " + r.distance_km.toFixed(0) + " км, n=" + r.n + "<br>" +
+      "Азимут: " + r.azimuth.toFixed(1) + "°, f=" + r.f.toFixed(3) + "<br>" +
+      "h=" + r.h + " м (приблизительно), Δh_волна=" + fmtSigned(r.dh_wave) + " м, h_эфф=" + r.h_eff + " м<br>" +
+      "α=" + r.alpha.toFixed(3) + ", T=" + r.T.toFixed(2) + "<br>" +
+      "Расчёт: " + r.date.toFixed(2) + "<br>Факт: " + r.fact.toFixed(2) + "<br>" +
+      "Δ = " + r.diff.toFixed(2) +
+      (visualPos[r.name] && (visualPos[r.name].lat !== r.lat || visualPos[r.name].lon !== r.lon)
+        ? "<br><i style='color:#999'>Визуально смещена от " + r.lat.toFixed(3) + ", " + r.lon.toFixed(3) + "</i>" : "")
+    );
+    marker.on("click", function(e) { L.DomEvent.stopPropagation(e); fillFromGroup(r); });
+    marker.on("dblclick", function(e) { L.DomEvent.stopPropagation(e); variantsForGroup(r); });
+    marker.addTo(groupMarkerLayer);
+
+    if (showLabels) {
+      const dir = LABEL_DIRS[r._labelIdx % LABEL_DIRS.length];
+      const off = LABEL_OFFSETS[dir];
+      const labelHtml = dir === "right"
+        ? '<div style="position:absolute;left:' + off[0] + 'px;top:' + off[1] + 'px;transform:translateY(-50%);"><div class="group-label">' + r.name + '</div></div>'
+        : dir === "left"
+        ? '<div style="position:absolute;right:' + Math.abs(off[0]) + 'px;top:' + off[1] + 'px;transform:translateY(-50%);"><div class="group-label">' + r.name + '</div></div>'
+        : dir === "top"
+        ? '<div style="position:absolute;left:0;bottom:' + Math.abs(off[1]) + 'px;transform:translateX(-50%);"><div class="group-label">' + r.name + '</div></div>'
+        : '<div style="position:absolute;left:0;top:' + off[1] + 'px;transform:translateX(-50%);"><div class="group-label">' + r.name + '</div></div>';
+      const labelIcon = L.divIcon({ className: "", html: labelHtml, iconSize: [0, 0], iconAnchor: [0, 0] });
+      const labelMarker = L.marker([vp.lat, vp.lon], {icon: labelIcon, zIndexOffset: 1000});
+      labelMarker.on("click", function(e) { L.DomEvent.stopPropagation(e); fillFromGroup(r); });
+      labelMarker.on("dblclick", function(e) { L.DomEvent.stopPropagation(e); variantsForGroup(r); });
+      labelMarker.bindTooltip("Клик — выбрать «" + r.name + "»", {direction: "top"});
+      labelMarker.addTo(groupMarkerLayer);
+    }
+  });
+
+  updateModeLabel();
+}
+
+// ============================================================
+// 12. ЗОНЫ ВОЗМОЖНОГО ПРОЯВЛЕНИЯ
+// ============================================================
+const circleCoverage = {};
+let coverageLoaded = false;
+let coverageLoading = false;
+
+function setCoverageStatus(text, color) {
+  const el = $("coverageStatus");
+  el.textContent = text || "";
+  if (color) el.style.color = color;
+}
+
+async function toggleCoverage() {
+  const on = $("showCoverage").checked;
+  if (!on) {
+    coverageLayer.clearLayers();
+    setCoverageStatus("", "");
+    return;
+  }
+  if (coverageLoaded) {
+    renderCoverage();
+    return;
+  }
+  if (coverageLoading) return;
+  coverageLoading = true;
+  await loadCoverageData();
+  coverageLoading = false;
+  coverageLoaded = true;
+  renderCoverage();
+}
+
+async function loadCoverageData() {
+  const samples = [];
+
+  for (let n = 1; n <= 12; n++) {
+    for (let i = 0; i < POINTS_PER_CIRCLE; i++) {
+      const theta = i * (360 / POINTS_PER_CIRCLE);
+      const [lat, lng] = geodesicPoint(LAT0, LON0, n * STEP_KM, theta);
+      samples.push({ n, theta, lat, lng, type: 'circle', elev: null });
+    }
+  }
+
+  GROUPS_FORMULA.forEach(g => {
+    const dist = haversine(LAT0, LON0, g.lat, g.lon);
+    const n = Math.max(1, Math.round(dist / STEP_KM));
+    const theta0 = azimuth(LAT0, LON0, g.lat, g.lon);
+    [-4, 0, 4].forEach(dTheta => {
+      const theta = (theta0 + dTheta + 360) % 360;
+      const [lat, lng] = geodesicPoint(LAT0, LON0, n * STEP_KM, theta);
+      samples.push({
+        n, theta, lat, lng, type: 'group',
+        name: g.name + (dTheta !== 0 ? '_' + dTheta : ''),
+        elev: g.h
+      });
+    });
+  });
+
+  const toFetch = samples.filter(s => s.type === 'circle');
+  const total = toFetch.length;
+  const batchSize = 100;
+  const numBatches = Math.ceil(total / batchSize);
+
+  for (let b = 0; b < numBatches; b++) {
+    const start = b * batchSize;
+    const end = Math.min(start + batchSize, total);
+    const batch = toFetch.slice(start, end);
+    setCoverageStatus("загрузка " + (b + 1) + "/" + numBatches + "…", "#e67e22");
+    try {
+      const elevations = await fetchElevationBatch(batch.map(s => [s.lat, s.lng]));
+      batch.forEach((s, i) => { s.elev = elevations[i]; });
+    } catch (e) {
+      console.error("Batch " + b + " failed:", e);
+      batch.forEach(s => { s.elev = null; });
+    }
+    if (b < numBatches - 1) await new Promise(r => setTimeout(r, 150));
+  }
+
+  for (let n = 1; n <= 12; n++) {
+    const pts = samples.filter(s => s.n === n)
+                       .sort((a, b) => a.theta - b.theta);
+    circleCoverage[n] = pts;
+  }
+}
+
+function renderCoverage() {
+  coverageLayer.clearLayers();
+  let validCount = 0;
+
+  for (let n = 1; n <= 12; n++) {
+    const pts = circleCoverage[n];
+    if (!pts || pts.length === 0) continue;
+    const R = n * STEP_KM;
+    const step_km = 2 * Math.PI * R / POINTS_PER_CIRCLE;
+
+    const valid = pts.map(p => p.elev != null && p.elev >= ELEV_MIN && p.elev <= ELEV_MAX && p.elev > 0);
+    valid.forEach(v => { if (v) validCount++; });
+
+    const segments = [];
+    let segStart = null;
+    for (let i = 0; i < pts.length; i++) {
+      if (valid[i] && segStart === null) segStart = i;
+      if (!valid[i] && segStart !== null) { segments.push({ start: segStart, end: i - 1 }); segStart = null; }
+    }
+    if (segStart !== null) segments.push({ start: segStart, end: pts.length - 1 });
+    if (segments.length >= 2 && valid[0] && valid[valid.length - 1]) {
+      const first = segments[0];
+      const last = segments[segments.length - 1];
+      segments[0] = { start: last.start - pts.length, end: first.end };
+      segments.pop();
+    }
+
+    const layers = [
+      { width: SMALL_CIRCLE_KM, opacity: 0.06 },
+      { width: SMALL_CIRCLE_KM * 0.6, opacity: 0.12 },
+      { width: SMALL_CIRCLE_KM * 0.3, opacity: 0.20 }
+    ];
+
+    segments.forEach(seg => {
+      const nPts = seg.end - seg.start + 1;
+      if (nPts < 2) return;
+
+      const thetas = [];
+      for (let j = seg.start; j <= seg.end; j++) {
+        const idx = ((j % pts.length) + pts.length) % pts.length;
+        thetas.push(pts[idx].theta);
+      }
+
+      layers.forEach(layer => {
+        const inner = [], outer = [];
+        thetas.forEach(th => {
+          inner.push(geodesicPoint(LAT0, LON0, R - layer.width, th));
+          outer.push(geodesicPoint(LAT0, LON0, R + layer.width, th));
+        });
+        const poly = inner.concat(outer.reverse());
+        L.polygon(poly, {
+          color: "none", fillColor: "#ff7043",
+          fillOpacity: layer.opacity, weight: 0, interactive: false
+        }).addTo(coverageLayer);
+      });
+    });
+
+    pts.forEach((p, i) => {
+      if (!valid[i]) return;
+      const prevValid = valid[(i - 1 + pts.length) % pts.length];
+      const nextValid = valid[(i + 1) % pts.length];
+      if (prevValid || nextValid) return;
+
+      const baseRadius = Math.min(SMALL_CIRCLE_KM, step_km / 2);
+      const radius = p.type === 'group' ? Math.max(baseRadius, 30) : baseRadius;
+
+      const bufPts = [];
+      for (let j = 0; j < 24; j++) {
+        const th = (j / 24) * 360;
+        bufPts.push(geodesicPoint(p.lat, p.lng, radius, th));
+      }
+      L.polygon(bufPts, {
+        color: "none", fillColor: "#ff7043",
+        fillOpacity: 0.15, weight: 0, interactive: false
+      }).addTo(coverageLayer);
+    });
+  }
+
+  if (validCount === 0) {
+    setCoverageStatus("нет данных: API не вернул высоты", "#c0392b");
+  } else {
+    setCoverageStatus("точек в зоне: " + validCount, "#27ae60");
+  }
+}
+
+// ============================================================
+// 13. СТАРТ
+// ============================================================
+document.addEventListener("DOMContentLoaded", function() {
+  if (!$("yearLimit").value || $("yearLimit").value === "2055") {
+    $("yearLimit").value = new Date().getFullYear() + 30;
+  }
+  initMap();
+  refreshTable();
+  calcPoint();
+
+  ["lat","lon","h","dh","k","dtm"].forEach(function(id) {
+    $(id).addEventListener("input", function() {
+      resetPointTitle();
+      setHStatus("", "");
+    });
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeHelp();
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фотоархив — Секретов нет</title>
+<meta name="description" content="Иллюстрации цикла: архивные кадры, портреты, документы и реконструкции.">
+<meta property="og:title" content="Фотоархив — Секретов нет">
+<meta property="og:description" content="Иллюстрации цикла: архивные кадры, портреты, документы и реконструкции.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/full/b1-003.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0f">
+<link rel="preload" href="assets/fonts/unbounded-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-photo">
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-head" id="head">
+  <a class="brand" href="index.html" aria-label="Секретов нет — на главную">
+    <span class="brand__mark"><span>СН</span></span>
+    <span class="brand__text">Секретов <b>нет</b></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Основная навигация"><a href="rassledovanie.html">Расследование</a><a href="knigi.html">Книги</a><a href="geografia.html">География</a><a href="foto.html" aria-current="page">Фотоархив</a><a href="model.html">Модель</a></nav>
+  <div class="head-cta"><a class="btn btn--solid" href="dostup.html">Вход по коду</a></div>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<main id="main">
+
+<section class="band band--ink-2" style="padding-top:clamp(120px,15vh,180px)">
+  <div class="shell">
+    <p class="kicker">Фотоархив</p>
+    <h1 class="h1">Все иллюстрации цикла</h1>
+    <p class="lead" style="margin-top:1.2em;color:#c9cdc8;max-width:54ch">Кадры из четырёх книг: архивные фотографии, портреты участников, документы, реконструкции и сканы расчётов. Подписи — авторские.</p>
+    <div class="meta" style="margin-top:1.2em">256 изображений · 133 реконструкций · 30 архивных кадров · 37 сканов расчётов</div>
+  </div>
+</section>
+
+<section class="band band--ink" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="shell">
+    <div style="display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:1em" id="photo-filters"><button class="chip is-active" data-kfilter="all">всё <span class="chip__count">256</span></button><button class="chip" data-kfilter="photo">реконструкция <span class="chip__count">133</span></button><button class="chip" data-kfilter="arch">архив <span class="chip__count">30</span></button><button class="chip" data-kfilter="portrait">портрет <span class="chip__count">37</span></button><button class="chip" data-kfilter="doc">документ <span class="chip__count">3</span></button><button class="chip" data-kfilter="map">карта <span class="chip__count">16</span></button><button class="chip" data-kfilter="formula">расчёт <span class="chip__count">37</span></button></div>
+    <div style="display:flex;gap:.5em;flex-wrap:wrap;align-items:center;margin-bottom:2em">
+      <div style="display:flex;gap:.4em;flex-wrap:wrap" id="book-filters">
+        <button class="chip chip--dark is-active" data-bfilter="all">все книги</button>
+        <button class="chip chip--dark" data-bfilter="b1">книга I</button><button class="chip chip--dark" data-bfilter="b2">книга II</button><button class="chip chip--dark" data-bfilter="b3">книга III</button><button class="chip chip--dark" data-bfilter="b4">книга IV</button>
+      </div>
+      <input id="photo-search" type="search" placeholder="поиск по подписи" aria-label="Поиск по подписи" style="margin-left:auto;background:transparent;border:1px solid var(--line-d);color:var(--paper);padding:.55em .8em;font-family:var(--serif);font-size:.85rem;min-width:220px">
+    </div>
+    <div class="photogrid" id="photogrid"><figure data-book="b1" data-kind="photo" data-cap="Фото 2: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-001.jpg" alt="Фото 2: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 2: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 2: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-002.jpg" alt="Фото 2: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 2: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 3: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-003.jpg" alt="Фото 3: Реконструкция событий." loading="lazy" width="1152" height="1400">
+        <figcaption>Фото 3: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 4: Поход группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-004.jpg" alt="Фото 4: Поход группы Дятлова." loading="lazy" width="700" height="466">
+        <figcaption>Фото 4: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 5: Поход группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-005.jpg" alt="Фото 5: Поход группы Дятлова." loading="lazy" width="700" height="470">
+        <figcaption>Фото 5: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 6: Игорь Дятлов (руководитель группы)." tabindex="0">
+        <img src="assets/img/thumb/b1-006.jpg" alt="Фото 6: Игорь Дятлов (руководитель группы)." loading="lazy" width="260" height="347">
+        <figcaption>Фото 6: Игорь Дятлов (руководитель группы).</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 7: Юрий Дорошенко" tabindex="0">
+        <img src="assets/img/thumb/b1-007.jpg" alt="Фото 7: Юрий Дорошенко" loading="lazy" width="152" height="200">
+        <figcaption>Фото 7: Юрий Дорошенко</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 8: Людмила Дубинина." tabindex="0">
+        <img src="assets/img/thumb/b1-008.jpg" alt="Фото 8: Людмила Дубинина." loading="lazy" width="254" height="368">
+        <figcaption>Фото 8: Людмила Дубинина.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 9: Александр Колеватов." tabindex="0">
+        <img src="assets/img/thumb/b1-009.jpg" alt="Фото 9: Александр Колеватов." loading="lazy" width="242" height="350">
+        <figcaption>Фото 9: Александр Колеватов.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 10: Зина Колмогорова." tabindex="0">
+        <img src="assets/img/thumb/b1-010.jpg" alt="Фото 10: Зина Колмогорова." loading="lazy" width="157" height="200">
+        <figcaption>Фото 10: Зина Колмогорова.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 11: Георгий Кривонищенко." tabindex="0">
+        <img src="assets/img/thumb/b1-011.jpg" alt="Фото 11: Георгий Кривонищенко." loading="lazy" width="146" height="200">
+        <figcaption>Фото 11: Георгий Кривонищенко.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 12: Рустем Слободин." tabindex="0">
+        <img src="assets/img/thumb/b1-012.jpg" alt="Фото 12: Рустем Слободин." loading="lazy" width="151" height="200">
+        <figcaption>Фото 12: Рустем Слободин.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 13: Николай Тибо-Бриньоль." tabindex="0">
+        <img src="assets/img/thumb/b1-013.jpg" alt="Фото 13: Николай Тибо-Бриньоль." loading="lazy" width="262" height="361">
+        <figcaption>Фото 13: Николай Тибо-Бриньоль.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 14: Семён Золотарёв." tabindex="0">
+        <img src="assets/img/thumb/b1-014.jpg" alt="Фото 14: Семён Золотарёв." loading="lazy" width="400" height="480">
+        <figcaption>Фото 14: Семён Золотарёв.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 15: Поход группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-015.jpg" alt="Фото 15: Поход группы Дятлова." loading="lazy" width="700" height="452">
+        <figcaption>Фото 15: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 16: Поход группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-016.jpg" alt="Фото 16: Поход группы Дятлова." loading="lazy" width="700" height="457">
+        <figcaption>Фото 16: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 17: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-017.jpg" alt="Фото 17: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 17: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 18: Поход группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-018.jpg" alt="Фото 18: Поход группы Дятлова." loading="lazy" width="700" height="450">
+        <figcaption>Фото 18: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 19: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-019.jpg" alt="Фото 19: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 19: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 20: Поисковые работы. Палатка туристов." tabindex="0">
+        <img src="assets/img/thumb/b1-020.jpg" alt="Фото 20: Поисковые работы. Палатка туристов." loading="lazy" width="700" height="486">
+        <figcaption>Фото 20: Поисковые работы. Палатка туристов.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 21: Поисковые работы. Склон горы Отортен." tabindex="0">
+        <img src="assets/img/thumb/b1-021.jpg" alt="Фото 21: Поисковые работы. Склон горы Отортен." loading="lazy" width="700" height="466">
+        <figcaption>Фото 21: Поисковые работы. Склон горы Отортен.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 22: Обнаруженный настил." tabindex="0">
+        <img src="assets/img/thumb/b1-022.jpg" alt="Фото 22: Обнаруженный настил." loading="lazy" width="300" height="201">
+        <figcaption>Фото 22: Обнаруженный настил.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 23: Тела четверых туристов в овраге." tabindex="0">
+        <img src="assets/img/thumb/b1-023.jpg" alt="Фото 23: Тела четверых туристов в овраге." loading="lazy" width="664" height="805">
+        <figcaption>Фото 23: Тела четверых туристов в овраге.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 24: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-024.jpg" alt="Фото 24: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 24: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 25: Странный кадр, возможно запечатлевший необычное явление. Из плёнок группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-025.jpg" alt="Фото 25: Странный кадр, возможно запечатлевший необычное явление. Из плёнок группы Дятлова." loading="lazy" width="700" height="453">
+        <figcaption>Фото 25: Странный кадр, возможно запечатлевший необычное явление. Из плёнок группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 26: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-026.jpg" alt="Фото 26: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 26: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 27: Следы на склоне." tabindex="0">
+        <img src="assets/img/thumb/b1-027.jpg" alt="Фото 27: Следы на склоне." loading="lazy" width="1200" height="788">
+        <figcaption>Фото 27: Следы на склоне.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 28: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-028.jpg" alt="Фото 28: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 28: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 29: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-029.jpg" alt="Фото 29: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 29: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 30: Палатка группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-030.jpg" alt="Фото 30: Палатка группы Дятлова." loading="lazy" width="476" height="357">
+        <figcaption>Фото 30: Палатка группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 31: Виктор Степанович Гребенников." tabindex="0">
+        <img src="assets/img/thumb/b1-031.jpg" alt="Фото 31: Виктор Степанович Гребенников." loading="lazy" width="620" height="593">
+        <figcaption>Фото 31: Виктор Степанович Гребенников.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 32: Антигравитационная платформа Гребенникова." tabindex="0">
+        <img src="assets/img/thumb/b1-032.jpg" alt="Фото 32: Антигравитационная платформа Гребенникова." loading="lazy" width="1216" height="509">
+        <figcaption>Фото 32: Антигравитационная платформа Гребенникова.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 33: Реконструктор событий." tabindex="0">
+        <img src="assets/img/thumb/b1-033.jpg" alt="Фото 33: Реконструктор событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 33: Реконструктор событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 34: Демонстрационный полёт платформы Гребенникова." tabindex="0">
+        <img src="assets/img/thumb/b1-034.jpg" alt="Фото 34: Демонстрационный полёт платформы Гребенникова." loading="lazy" width="1156" height="719">
+        <figcaption>Фото 34: Демонстрационный полёт платформы Гребенникова.</figcaption></figure><figure data-book="b1" data-kind="map" data-cap="Фото 35: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне. Вид от палатки Дятлова. Точками обозначены тела туристов." tabindex="0">
+        <img src="assets/img/wide/b1-035.jpg" alt="Фото 35: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне. Вид от палатки Дятлова. Точками обозначены тела туристов." loading="lazy" width="640" height="462">
+        <figcaption>Фото 35: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне. Вид от палатки Дятлова. Точками обозначены тела туристов.</figcaption></figure><figure data-book="b1" data-kind="map" data-cap="Фото 36: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне." tabindex="0">
+        <img src="assets/img/wide/b1-036.jpg" alt="Фото 36: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне." loading="lazy" width="640" height="455">
+        <figcaption>Фото 36: Иллюстрация, показывающая направление расположения тел относительно палатки на склоне.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 37: Семён Золотарёв." tabindex="0">
+        <img src="assets/img/thumb/b1-037.jpg" alt="Фото 37: Семён Золотарёв." loading="lazy" width="479" height="717">
+        <figcaption>Фото 37: Семён Золотарёв.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 38: Валентин Золотарёв." tabindex="0">
+        <img src="assets/img/thumb/b1-038.jpg" alt="Фото 38: Валентин Золотарёв." loading="lazy" width="678" height="941">
+        <figcaption>Фото 38: Валентин Золотарёв.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 39: Семён Золотарёв (слева). Валентин Золотарёв (справа)." tabindex="0">
+        <img src="assets/img/thumb/b1-039.jpg" alt="Фото 39: Семён Золотарёв (слева). Валентин Золотарёв (справа)." loading="lazy" width="424" height="304">
+        <figcaption>Фото 39: Семён Золотарёв (слева). Валентин Золотарёв (справа).</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 40: Наложение фотографий Семёна и Валентина Золотарёвых." tabindex="0">
+        <img src="assets/img/thumb/b1-040.jpg" alt="Фото 40: Наложение фотографий Семёна и Валентина Золотарёвых." loading="lazy" width="797" height="1108">
+        <figcaption>Фото 40: Наложение фотографий Семёна и Валентина Золотарёвых.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 41: Ушная раковина Валентина Золотарёва (слева) и Семёна Золотарёва (справа)." tabindex="0">
+        <img src="assets/img/thumb/b1-041.jpg" alt="Фото 41: Ушная раковина Валентина Золотарёва (слева) и Семёна Золотарёва (справа)." loading="lazy" width="503" height="284">
+        <figcaption>Фото 41: Ушная раковина Валентина Золотарёва (слева) и Семёна Золотарёва (справа).</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 42: События Великой Отечественной Войны." tabindex="0">
+        <img src="assets/img/thumb/b1-042.jpg" alt="Фото 42: События Великой Отечественной Войны." loading="lazy" width="1500" height="1000">
+        <figcaption>Фото 42: События Великой Отечественной Войны.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 43: Семён Золотарёв в роли преподавателя." tabindex="0">
+        <img src="assets/img/thumb/b1-043.jpg" alt="Фото 43: Семён Золотарёв в роли преподавателя." loading="lazy" width="479" height="313">
+        <figcaption>Фото 43: Семён Золотарёв в роли преподавателя.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 44: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-044.jpg" alt="Фото 44: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 44: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 45: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-045.jpg" alt="Фото 45: Реконструкция событий." loading="lazy" width="1136" height="1420">
+        <figcaption>Фото 45: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 46: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-046.jpg" alt="Фото 46: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 46: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 47: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-047.jpg" alt="Фото 47: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 47: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 48: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-048.jpg" alt="Фото 48: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 48: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 49: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-049.jpg" alt="Фото 49: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 49: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 50: Исследование палатки туристов группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b1-050.jpg" alt="Фото 50: Исследование палатки туристов группы Дятлова." loading="lazy" width="500" height="366">
+        <figcaption>Фото 50: Исследование палатки туристов группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 51: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-051.jpg" alt="Фото 51: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 51: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 52: Иллюстрация тибетской звуковой левитации." tabindex="0">
+        <img src="assets/img/thumb/b1-052.jpg" alt="Фото 52: Иллюстрация тибетской звуковой левитации." loading="lazy" width="653" height="476">
+        <figcaption>Фото 52: Иллюстрация тибетской звуковой левитации.</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 53: Людмила Коровина (руководитель группы)." tabindex="0">
+        <img src="assets/img/thumb/b1-053.jpg" alt="Фото 53: Людмила Коровина (руководитель группы)." loading="lazy" width="590" height="600">
+        <figcaption>Фото 53: Людмила Коровина (руководитель группы).</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 54: Александр Крысин." tabindex="0">
+        <img src="assets/img/thumb/b1-054.jpg" alt="Фото 54: Александр Крысин." loading="lazy" width="207" height="276">
+        <figcaption>Фото 54: Александр Крысин.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 55: Виктория Залесова." tabindex="0">
+        <img src="assets/img/thumb/b1-055.jpg" alt="Фото 55: Виктория Залесова." loading="lazy" width="202" height="276">
+        <figcaption>Фото 55: Виктория Залесова.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 56: Денис Швачкин." tabindex="0">
+        <img src="assets/img/thumb/b1-056.jpg" alt="Фото 56: Денис Швачкин." loading="lazy" width="203" height="272">
+        <figcaption>Фото 56: Денис Швачкин.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 57: Татьяна Филипенко." tabindex="0">
+        <img src="assets/img/thumb/b1-057.jpg" alt="Фото 57: Татьяна Филипенко." loading="lazy" width="207" height="274">
+        <figcaption>Фото 57: Татьяна Филипенко.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 58: Тимур Бапанов." tabindex="0">
+        <img src="assets/img/thumb/b1-058.jpg" alt="Фото 58: Тимур Бапанов." loading="lazy" width="200" height="274">
+        <figcaption>Фото 58: Тимур Бапанов.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 59: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-059.jpg" alt="Фото 59: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 59: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 60: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b1-060.jpg" alt="Фото 60: Реконструкция событий." loading="lazy" width="1024" height="1024">
+        <figcaption>Фото 60: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 61: Людмила Коровина (слева). Людмила Дубинина (справа)." tabindex="0">
+        <img src="assets/img/thumb/b1-061.jpg" alt="Фото 61: Людмила Коровина (слева). Людмила Дубинина (справа)." loading="lazy" width="607" height="374">
+        <figcaption>Фото 61: Людмила Коровина (слева). Людмила Дубинина (справа).</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 62: Искусственно состаренная Людмила Дубинина." tabindex="0">
+        <img src="assets/img/thumb/b1-062.jpg" alt="Фото 62: Искусственно состаренная Людмила Дубинина." loading="lazy" width="210" height="217">
+        <figcaption>Фото 62: Искусственно состаренная Людмила Дубинина.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 63: Людмила Коровина (слева). Мама Людмилы Дубининой." tabindex="0">
+        <img src="assets/img/thumb/b1-063.jpg" alt="Фото 63: Людмила Коровина (слева). Мама Людмилы Дубининой." loading="lazy" width="607" height="384">
+        <figcaption>Фото 63: Людмила Коровина (слева). Мама Людмилы Дубининой.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 64: Людмила Дубинина (слева). Людмила Коровина (справа)." tabindex="0">
+        <img src="assets/img/thumb/b1-064.jpg" alt="Фото 64: Людмила Дубинина (слева). Людмила Коровина (справа)." loading="lazy" width="607" height="419">
+        <figcaption>Фото 64: Людмила Дубинина (слева). Людмила Коровина (справа).</figcaption></figure><figure data-book="b1" data-kind="portrait" data-cap="Фото 65: Наложение фотографий Дубининой и Коровиной." tabindex="0">
+        <img src="assets/img/thumb/b1-065.jpg" alt="Фото 65: Наложение фотографий Дубининой и Коровиной." loading="lazy" width="535" height="768">
+        <figcaption>Фото 65: Наложение фотографий Дубининой и Коровиной.</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 66: Людмила Дубинина (слева). Людмила Коровина (справа)." tabindex="0">
+        <img src="assets/img/thumb/b1-066.jpg" alt="Фото 66: Людмила Дубинина (слева). Людмила Коровина (справа)." loading="lazy" width="607" height="378">
+        <figcaption>Фото 66: Людмила Дубинина (слева). Людмила Коровина (справа).</figcaption></figure><figure data-book="b1" data-kind="arch" data-cap="Фото 67: Выделяющийся зуб Дубининой (слева) и выделяющийся зуб Коровиной (справа)." tabindex="0">
+        <img src="assets/img/thumb/b1-067.jpg" alt="Фото 67: Выделяющийся зуб Дубининой (слева) и выделяющийся зуб Коровиной (справа)." loading="lazy" width="366" height="171">
+        <figcaption>Фото 67: Выделяющийся зуб Дубининой (слева) и выделяющийся зуб Коровиной (справа).</figcaption></figure><figure data-book="b1" data-kind="photo" data-cap="Фото 68: Наложение фотографий Дубининой и Коровиной." tabindex="0">
+        <img src="assets/img/thumb/b1-068.jpg" alt="Фото 68: Наложение фотографий Дубининой и Коровиной." loading="lazy" width="564" height="533">
+        <figcaption>Фото 68: Наложение фотографий Дубининой и Коровиной.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 69: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-069.jpg" alt="Фото 69: Реконструкция событий." loading="lazy" width="1135" height="1702">
+        <figcaption>Фото 69: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 70: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-070.jpg" alt="Фото 70: Реконструкция событий." loading="lazy" width="982" height="918">
+        <figcaption>Фото 70: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 71: Путешественник во времени." tabindex="0">
+        <img src="assets/img/thumb/b2a-071.jpg" alt="Фото 71: Путешественник во времени." loading="lazy" width="600" height="338">
+        <figcaption>Фото 71: Путешественник во времени.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 72: Изобретатель Машины времени." tabindex="0">
+        <img src="assets/img/thumb/b2a-072.jpg" alt="Фото 72: Изобретатель Машины времени." loading="lazy" width="1353" height="2030">
+        <figcaption>Фото 72: Изобретатель Машины времени.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 73: Бомж в большом городе." tabindex="0">
+        <img src="assets/img/thumb/b2a-073.jpg" alt="Фото 73: Бомж в большом городе." loading="lazy" width="951" height="1166">
+        <figcaption>Фото 73: Бомж в большом городе.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 74: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-074.jpg" alt="Фото 74: Реконструкция событий." loading="lazy" width="1192" height="1788">
+        <figcaption>Фото 74: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="portrait" data-cap="Фото 75: Семён Золотарёв 1947 год." tabindex="0">
+        <img src="assets/img/thumb/b2a-075.jpg" alt="Фото 75: Семён Золотарёв 1947 год." loading="lazy" width="343" height="480">
+        <figcaption>Фото 75: Семён Золотарёв 1947 год.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 76: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-076.jpg" alt="Фото 76: Реконструкция событий." loading="lazy" width="1186" height="1779">
+        <figcaption>Фото 76: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="formula" data-cap="Фото 77: Фрагмент постановления физико-технической экспертизы." tabindex="0">
+        <img src="assets/img/wide/b2a-077.jpg" alt="Фото 77: Фрагмент постановления физико-технической экспертизы." loading="lazy" width="800" height="360">
+        <figcaption>Фото 77: Фрагмент постановления физико-технической экспертизы.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 78: Фантом на горе Мертвецов идёт среди деревьев." tabindex="0">
+        <img src="assets/img/thumb/b2a-078.jpg" alt="Фото 78: Фантом на горе Мертвецов идёт среди деревьев." loading="lazy" width="799" height="807">
+        <figcaption>Фото 78: Фантом на горе Мертвецов идёт среди деревьев.</figcaption></figure><figure data-book="b2a" data-kind="portrait" data-cap="Фото 79: Фантом с увеличенной контрастностью." tabindex="0">
+        <img src="assets/img/thumb/b2a-079.jpg" alt="Фото 79: Фантом с увеличенной контрастностью." loading="lazy" width="341" height="425">
+        <figcaption>Фото 79: Фантом с увеличенной контрастностью.</figcaption></figure><figure data-book="b2a" data-kind="portrait" data-cap="Фото 80: Юрий Дорошенко." tabindex="0">
+        <img src="assets/img/thumb/b2a-080.jpg" alt="Фото 80: Юрий Дорошенко." loading="lazy" width="330" height="476">
+        <figcaption>Фото 80: Юрий Дорошенко.</figcaption></figure><figure data-book="b2a" data-kind="arch" data-cap="Фото 81: Юрий Дорошенко в походе группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b2a-081.jpg" alt="Фото 81: Юрий Дорошенко в походе группы Дятлова." loading="lazy" width="400" height="400">
+        <figcaption>Фото 81: Юрий Дорошенко в походе группы Дятлова.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 82: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-082.jpg" alt="Фото 82: Реконструкция событий." loading="lazy" width="832" height="1248">
+        <figcaption>Фото 82: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 83: Группа Игоря Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b2a-083.jpg" alt="Фото 83: Группа Игоря Дятлова." loading="lazy" width="653" height="376">
+        <figcaption>Фото 83: Группа Игоря Дятлова.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 84: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-084.jpg" alt="Фото 84: Реконструкция событий." loading="lazy" width="1221" height="1832">
+        <figcaption>Фото 84: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="arch" data-cap="Фото 85: Юрий Юдин в походе." tabindex="0">
+        <img src="assets/img/thumb/b2a-085.jpg" alt="Фото 85: Юрий Юдин в походе." loading="lazy" width="500" height="400">
+        <figcaption>Фото 85: Юрий Юдин в походе.</figcaption></figure><figure data-book="b2a" data-kind="arch" data-cap="Фото 86: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b2a-086.jpg" alt="Фото 86: Игорь Дятлов." loading="lazy" width="720" height="738">
+        <figcaption>Фото 86: Игорь Дятлов.</figcaption></figure><figure data-book="b2a" data-kind="portrait" data-cap="Фото 87: Александр Колеватов." tabindex="0">
+        <img src="assets/img/thumb/b2a-087.jpg" alt="Фото 87: Александр Колеватов." loading="lazy" width="300" height="477">
+        <figcaption>Фото 87: Александр Колеватов.</figcaption></figure><figure data-book="b2a" data-kind="doc" data-cap="Фото 88: Письмо Зины Колмогоровой." tabindex="0">
+        <img src="assets/img/wide/b2a-088.jpg" alt="Фото 88: Письмо Зины Колмогоровой." loading="lazy" width="800" height="826">
+        <figcaption>Фото 88: Письмо Зины Колмогоровой.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 89: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-089.jpg" alt="Фото 89: Реконструкция событий." loading="lazy" width="1149" height="1724">
+        <figcaption>Фото 89: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="portrait" data-cap="Фото 90: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b2a-090.jpg" alt="Фото 90: Игорь Дятлов." loading="lazy" width="234" height="273">
+        <figcaption>Фото 90: Игорь Дятлов.</figcaption></figure><figure data-book="b2a" data-kind="arch" data-cap="Фото 91: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b2a-091.jpg" alt="Фото 91: Игорь Дятлов." loading="lazy" width="720" height="943">
+        <figcaption>Фото 91: Игорь Дятлов.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 92: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-092.jpg" alt="Фото 92: Реконструкция событий." loading="lazy" width="1306" height="1959">
+        <figcaption>Фото 92: Реконструкция событий.</figcaption></figure><figure data-book="b2a" data-kind="portrait" data-cap="Фото 93: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b2a-093.jpg" alt="Фото 93: Игорь Дятлов." loading="lazy" width="513" height="694">
+        <figcaption>Фото 93: Игорь Дятлов.</figcaption></figure><figure data-book="b2a" data-kind="arch" data-cap="Фото 94: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b2a-094.jpg" alt="Фото 94: Игорь Дятлов." loading="lazy" width="720" height="859">
+        <figcaption>Фото 94: Игорь Дятлов.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 95: Участники 30-го Всесоюзного маршрута." tabindex="0">
+        <img src="assets/img/thumb/b2a-095.jpg" alt="Фото 95: Участники 30-го Всесоюзного маршрута." loading="lazy" width="600" height="385">
+        <figcaption>Фото 95: Участники 30-го Всесоюзного маршрута.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 96: 30-й Всесоюзный туристический маршрут." tabindex="0">
+        <img src="assets/img/thumb/b2a-096.jpg" alt="Фото 96: 30-й Всесоюзный туристический маршрут." loading="lazy" width="670" height="505">
+        <figcaption>Фото 96: 30-й Всесоюзный туристический маршрут.</figcaption></figure><figure data-book="b2a" data-kind="photo" data-cap="Фото 97: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2a-097.jpg" alt="Фото 97: Реконструкция событий." loading="lazy" width="1241" height="1862">
+        <figcaption>Фото 97: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 98: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-098.jpg" alt="Фото 98: Реконструкция событий." loading="lazy" width="1365" height="2048">
+        <figcaption>Фото 98: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 99: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-099.jpg" alt="Фото 99: Реконструкция событий." loading="lazy" width="1365" height="2048">
+        <figcaption>Фото 99: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 100: Фатима Хадуева." tabindex="0">
+        <img src="assets/img/thumb/b2b-100.jpg" alt="Фото 100: Фатима Хадуева." loading="lazy" width="700" height="419">
+        <figcaption>Фото 100: Фатима Хадуева.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 101: Реконструкция ДНК." tabindex="0">
+        <img src="assets/img/thumb/b2b-101.jpg" alt="Фото 101: Реконструкция ДНК." loading="lazy" width="622" height="567">
+        <figcaption>Фото 101: Реконструкция ДНК.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 102: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b2b-102.jpg" alt="Фото 102: Игорь Дятлов." loading="lazy" width="1097" height="1666">
+        <figcaption>Фото 102: Игорь Дятлов.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 103: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-103.jpg" alt="Фото 103: Реконструкция событий." loading="lazy" width="1329" height="1994">
+        <figcaption>Фото 103: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="portrait" data-cap="Фото 104: Зина Колмогорова." tabindex="0">
+        <img src="assets/img/thumb/b2b-104.jpg" alt="Фото 104: Зина Колмогорова." loading="lazy" width="531" height="898">
+        <figcaption>Фото 104: Зина Колмогорова.</figcaption></figure><figure data-book="b2b" data-kind="portrait" data-cap="Фото 105: Юрий Дорошенко." tabindex="0">
+        <img src="assets/img/thumb/b2b-105.jpg" alt="Фото 105: Юрий Дорошенко." loading="lazy" width="462" height="640">
+        <figcaption>Фото 105: Юрий Дорошенко.</figcaption></figure><figure data-book="b2b" data-kind="portrait" data-cap="Фото 106: Александр Колеватов 1956 год." tabindex="0">
+        <img src="assets/img/thumb/b2b-106.jpg" alt="Фото 106: Александр Колеватов 1956 год." loading="lazy" width="163" height="258">
+        <figcaption>Фото 106: Александр Колеватов 1956 год.</figcaption></figure><figure data-book="b2b" data-kind="portrait" data-cap="Фото 107: Александр Колеватов 1957 год." tabindex="0">
+        <img src="assets/img/thumb/b2b-107.jpg" alt="Фото 107: Александр Колеватов 1957 год." loading="lazy" width="332" height="547">
+        <figcaption>Фото 107: Александр Колеватов 1957 год.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 108: Людмила Дубинина." tabindex="0">
+        <img src="assets/img/thumb/b2b-108.jpg" alt="Фото 108: Людмила Дубинина." loading="lazy" width="750" height="908">
+        <figcaption>Фото 108: Людмила Дубинина.</figcaption></figure><figure data-book="b2b" data-kind="arch" data-cap="Фото 109: Группа Дятлова в походе." tabindex="0">
+        <img src="assets/img/thumb/b2b-109.jpg" alt="Фото 109: Группа Дятлова в походе." loading="lazy" width="700" height="454">
+        <figcaption>Фото 109: Группа Дятлова в походе.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 110: Дом отшельника (не Олега) в горах." tabindex="0">
+        <img src="assets/img/thumb/b2b-110.jpg" alt="Фото 110: Дом отшельника (не Олега) в горах." loading="lazy" width="1325" height="1988">
+        <figcaption>Фото 110: Дом отшельника (не Олега) в горах.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 111: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-111.jpg" alt="Фото 111: Реконструкция событий." loading="lazy" width="457" height="425">
+        <figcaption>Фото 111: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 112: Туристическая группа студентов. г Куйбышев. Чивруай." tabindex="0">
+        <img src="assets/img/thumb/b2b-112.jpg" alt="Фото 112: Туристическая группа студентов. г Куйбышев. Чивруай." loading="lazy" width="827" height="465">
+        <figcaption>Фото 112: Туристическая группа студентов. г Куйбышев. Чивруай.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 113: Михаил Кузнецов." tabindex="0">
+        <img src="assets/img/thumb/b2b-113.jpg" alt="Фото 113: Михаил Кузнецов." loading="lazy" width="758" height="898">
+        <figcaption>Фото 113: Михаил Кузнецов.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 114: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-114.jpg" alt="Фото 114: Реконструкция событий." loading="lazy" width="1269" height="1904">
+        <figcaption>Фото 114: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 115: Туристы в СССР." tabindex="0">
+        <img src="assets/img/thumb/b2b-115.jpg" alt="Фото 115: Туристы в СССР." loading="lazy" width="1200" height="849">
+        <figcaption>Фото 115: Туристы в СССР.</figcaption></figure><figure data-book="b2b" data-kind="portrait" data-cap="Фото 116: Зина Колмогорова." tabindex="0">
+        <img src="assets/img/thumb/b2b-116.jpg" alt="Фото 116: Зина Колмогорова." loading="lazy" width="401" height="497">
+        <figcaption>Фото 116: Зина Колмогорова.</figcaption></figure><figure data-book="b2b" data-kind="doc" data-cap="Фото 117: Письмо Зины. Хибина." tabindex="0">
+        <img src="assets/img/wide/b2b-117.jpg" alt="Фото 117: Письмо Зины. Хибина." loading="lazy" width="719" height="918">
+        <figcaption>Фото 117: Письмо Зины. Хибина.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 118: Гора Лиинахамари." tabindex="0">
+        <img src="assets/img/thumb/b2b-118.jpg" alt="Фото 118: Гора Лиинахамари." loading="lazy" width="1248" height="832">
+        <figcaption>Фото 118: Гора Лиинахамари.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 119: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-119.jpg" alt="Фото 119: Реконструкция событий." loading="lazy" width="1291" height="1937">
+        <figcaption>Фото 119: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 120: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-120.jpg" alt="Фото 120: Реконструкция событий." loading="lazy" width="618" height="567">
+        <figcaption>Фото 120: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 121: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b2b-121.jpg" alt="Фото 121: Реконструкция событий." loading="lazy" width="614" height="567">
+        <figcaption>Фото 121: Реконструкция событий.</figcaption></figure><figure data-book="b2b" data-kind="photo" data-cap="Фото 122: Реконструкция неверного представления о зомби." tabindex="0">
+        <img src="assets/img/thumb/b2b-122.jpg" alt="Фото 122: Реконструкция неверного представления о зомби." loading="lazy" width="574" height="567">
+        <figcaption>Фото 122: Реконструкция неверного представления о зомби.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 123: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-123.jpg" alt="Фото 123: Реконструкция событий." loading="lazy" width="1241" height="1862">
+        <figcaption>Фото 123: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 124: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-124.jpg" alt="Фото 124: Реконструкция событий." loading="lazy" width="1262" height="1893">
+        <figcaption>Фото 124: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 125: Юрий Юдин прощается с группой." tabindex="0">
+        <img src="assets/img/thumb/b3-125.jpg" alt="Фото 125: Юрий Юдин прощается с группой." loading="lazy" width="700" height="464">
+        <figcaption>Фото 125: Юрий Юдин прощается с группой.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 126: Поисковые работы. Палатка." tabindex="0">
+        <img src="assets/img/thumb/b1-021.jpg" alt="Фото 126: Поисковые работы. Палатка." loading="lazy" width="700" height="466">
+        <figcaption>Фото 126: Поисковые работы. Палатка.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 127: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-127.jpg" alt="Фото 127: Реконструкция событий." loading="lazy" width="1295" height="1942">
+        <figcaption>Фото 127: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="portrait" data-cap="Фото 128: Крестик." tabindex="0">
+        <img src="assets/img/thumb/b3-128.jpg" alt="Фото 128: Крестик." loading="lazy" width="610" height="813">
+        <figcaption>Фото 128: Крестик.</figcaption></figure><figure data-book="b3" data-kind="portrait" data-cap="Фото 129. Иконка." tabindex="0">
+        <img src="assets/img/thumb/b3-129.jpg" alt="Фото 129. Иконка." loading="lazy" width="605" height="807">
+        <figcaption>Фото 129. Иконка.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 130 : Верёвочка." tabindex="0">
+        <img src="assets/img/thumb/b3-130.jpg" alt="Фото 130 : Верёвочка." loading="lazy" width="858" height="644">
+        <figcaption>Фото 130 : Верёвочка.</figcaption></figure><figure data-book="b3" data-kind="portrait" data-cap="Фото 131: Дужка крестика." tabindex="0">
+        <img src="assets/img/thumb/b3-131.jpg" alt="Фото 131: Дужка крестика." loading="lazy" width="680" height="907">
+        <figcaption>Фото 131: Дужка крестика.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 132: Дужка иконки." tabindex="0">
+        <img src="assets/img/thumb/b3-132.jpg" alt="Фото 132: Дужка иконки." loading="lazy" width="948" height="711">
+        <figcaption>Фото 132: Дужка иконки.</figcaption></figure><figure data-book="b3" data-kind="arch" data-cap="Фото 133: Следы-столбики." tabindex="0">
+        <img src="assets/img/thumb/b3-133.jpg" alt="Фото 133: Следы-столбики." loading="lazy" width="700" height="457">
+        <figcaption>Фото 133: Следы-столбики.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 134: Перевал Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-134.jpg" alt="Фото 134: Перевал Дятлова." loading="lazy" width="700" height="466">
+        <figcaption>Фото 134: Перевал Дятлова.</figcaption></figure><figure data-book="b3" data-kind="arch" data-cap="Фото 135: Перевал Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-135.jpg" alt="Фото 135: Перевал Дятлова." loading="lazy" width="700" height="466">
+        <figcaption>Фото 135: Перевал Дятлова.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 136: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-136.jpg" alt="Фото 136: Реконструкция событий." loading="lazy" width="1280" height="1920">
+        <figcaption>Фото 136: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 137: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-137.jpg" alt="Фото 137: Реконструкция событий." loading="lazy" width="1262" height="1893">
+        <figcaption>Фото 137: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 138: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-138.jpg" alt="Фото 138: Реконструкция событий." loading="lazy" width="1252" height="1885">
+        <figcaption>Фото 138: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 139: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b3-139.jpg" alt="Фото 139: Реконструкция событий." loading="lazy" width="1255" height="1883">
+        <figcaption>Фото 139: Реконструкция событий.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 140: Поход группы Дятлова. Дерево манси." tabindex="0">
+        <img src="assets/img/thumb/b3-140.jpg" alt="Фото 140: Поход группы Дятлова. Дерево манси." loading="lazy" width="1897" height="2898">
+        <figcaption>Фото 140: Поход группы Дятлова. Дерево манси.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 141: Зомби на Гаити." tabindex="0">
+        <img src="assets/img/thumb/b3-141.jpg" alt="Фото 141: Зомби на Гаити." loading="lazy" width="830" height="1155">
+        <figcaption>Фото 141: Зомби на Гаити.</figcaption></figure><figure data-book="b3" data-kind="portrait" data-cap="Фото 142. Фелиция Феликс-Ментор." tabindex="0">
+        <img src="assets/img/thumb/b3-142.jpg" alt="Фото 142. Фелиция Феликс-Ментор." loading="lazy" width="646" height="720">
+        <figcaption>Фото 142. Фелиция Феликс-Ментор.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 143: Зомби на Гаити." tabindex="0">
+        <img src="assets/img/thumb/b3-143.jpg" alt="Фото 143: Зомби на Гаити." loading="lazy" width="1276" height="1926">
+        <figcaption>Фото 143: Зомби на Гаити.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 144: Кенигсберг-13" tabindex="0">
+        <img src="assets/img/thumb/b3-144.jpg" alt="Фото 144: Кенигсберг-13" loading="lazy" width="1200" height="628">
+        <figcaption>Фото 144: Кенигсберг-13</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 145: Поход группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-145.jpg" alt="Фото 145: Поход группы Дятлова." loading="lazy" width="1338" height="891">
+        <figcaption>Фото 145: Поход группы Дятлова.</figcaption></figure><figure data-book="b3" data-kind="arch" data-cap="Фото 146: Поисковые работы на перевале Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-146.jpg" alt="Фото 146: Поисковые работы на перевале Дятлова." loading="lazy" width="700" height="469">
+        <figcaption>Фото 146: Поисковые работы на перевале Дятлова.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 147: Сбор картошки." tabindex="0">
+        <img src="assets/img/thumb/b3-147.jpg" alt="Фото 147: Сбор картошки." loading="lazy" width="800" height="531">
+        <figcaption>Фото 147: Сбор картошки.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 148: Золотарёв в походе группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-148.jpg" alt="Фото 148: Золотарёв в походе группы Дятлова." loading="lazy" width="660" height="441">
+        <figcaption>Фото 148: Золотарёв в походе группы Дятлова.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 149: Семён Золотарёв с родственниками. 1939 год." tabindex="0">
+        <img src="assets/img/thumb/b3-149.jpg" alt="Фото 149: Семён Золотарёв с родственниками. 1939 год." loading="lazy" width="507" height="480">
+        <figcaption>Фото 149: Семён Золотарёв с родственниками. 1939 год.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 150: Оккупация Краснодарского края." tabindex="0">
+        <img src="assets/img/thumb/b3-150.jpg" alt="Фото 150: Оккупация Краснодарского края." loading="lazy" width="1200" height="800">
+        <figcaption>Фото 150: Оккупация Краснодарского края.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 151: Найденные тела у кедра. Перевал Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-151.jpg" alt="Фото 151: Найденные тела у кедра. Перевал Дятлова." loading="lazy" width="1200" height="841">
+        <figcaption>Фото 151: Найденные тела у кедра. Перевал Дятлова.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 152: Акт судмедэкспертизы. Татуировки Золотарёва." tabindex="0">
+        <img src="assets/img/thumb/b3-152.jpg" alt="Фото 152: Акт судмедэкспертизы. Татуировки Золотарёва." loading="lazy" width="1200" height="1926">
+        <figcaption>Фото 152: Акт судмедэкспертизы. Татуировки Золотарёва.</figcaption></figure><figure data-book="b3" data-kind="photo" data-cap="Фото 153: Семён Золотарёв. Перевал Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b3-153.jpg" alt="Фото 153: Семён Золотарёв. Перевал Дятлова." loading="lazy" width="1280" height="720">
+        <figcaption>Фото 153: Семён Золотарёв. Перевал Дятлова.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 154: Конец оккупации Краснодара. 12 февраля 1943 года." tabindex="0">
+        <img src="assets/img/thumb/b4a-154.jpg" alt="Фото 154: Конец оккупации Краснодара. 12 февраля 1943 года." loading="lazy" width="800" height="717">
+        <figcaption>Фото 154: Конец оккупации Краснодара. 12 февраля 1943 года.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 155: Обнаружение настила группы Дятлова поисковиками." tabindex="0">
+        <img src="assets/img/thumb/b4a-155.jpg" alt="Фото 155: Обнаружение настила группы Дятлова поисковиками." loading="lazy" width="1000" height="754">
+        <figcaption>Фото 155: Обнаружение настила группы Дятлова поисковиками.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 156: Настил." tabindex="0">
+        <img src="assets/img/thumb/b4a-156.jpg" alt="Фото 156: Настил." loading="lazy" width="605" height="434">
+        <figcaption>Фото 156: Настил.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 157: Район настила." tabindex="0">
+        <img src="assets/img/thumb/b4a-157.jpg" alt="Фото 157: Район настила." loading="lazy" width="537" height="396">
+        <figcaption>Фото 157: Район настила.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 158: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4a-158.jpg" alt="Фото 158: Реконструкция событий." loading="lazy" width="1314" height="1970">
+        <figcaption>Фото 158: Реконструкция событий.</figcaption></figure><figure data-book="b4a" data-kind="doc" data-cap="Фото 159: Документы на Золотарёва." tabindex="0">
+        <img src="assets/img/wide/b4a-159.jpg" alt="Фото 159: Документы на Золотарёва." loading="lazy" width="623" height="338">
+        <figcaption>Фото 159: Документы на Золотарёва.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 160: Наградной лист на Золотарёва." tabindex="0">
+        <img src="assets/img/thumb/b4a-160.jpg" alt="Фото 160: Наградной лист на Золотарёва." loading="lazy" width="2538" height="3586">
+        <figcaption>Фото 160: Наградной лист на Золотарёва.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 161: Семён Золотарёв во время ВОВ." tabindex="0">
+        <img src="assets/img/thumb/b4a-161.jpg" alt="Фото 161: Семён Золотарёв во время ВОВ." loading="lazy" width="1320" height="990">
+        <figcaption>Фото 161: Семён Золотарёв во время ВОВ.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 162: Донесение на Золотарёва." tabindex="0">
+        <img src="assets/img/thumb/b4a-162.jpg" alt="Фото 162: Донесение на Золотарёва." loading="lazy" width="720" height="771">
+        <figcaption>Фото 162: Донесение на Золотарёва.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 163: Докладная про тайник." tabindex="0">
+        <img src="assets/img/thumb/b4a-163.jpg" alt="Фото 163: Докладная про тайник." loading="lazy" width="720" height="715">
+        <figcaption>Фото 163: Докладная про тайник.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 164: Одна из анкет Золотарёва." tabindex="0">
+        <img src="assets/img/thumb/b4a-164.jpg" alt="Фото 164: Одна из анкет Золотарёва." loading="lazy" width="1129" height="1653">
+        <figcaption>Фото 164: Одна из анкет Золотарёва.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 165: Рекомендации по борьбе с диверсантами." tabindex="0">
+        <img src="assets/img/thumb/b4a-165.jpg" alt="Фото 165: Рекомендации по борьбе с диверсантами." loading="lazy" width="1080" height="423">
+        <figcaption>Фото 165: Рекомендации по борьбе с диверсантами.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 166: Реконструкция событий. Ночь, улица, Свердловск." tabindex="0">
+        <img src="assets/img/thumb/b4a-166.jpg" alt="Фото 166: Реконструкция событий. Ночь, улица, Свердловск." loading="lazy" width="1298" height="1948">
+        <figcaption>Фото 166: Реконструкция событий. Ночь, улица, Свердловск.</figcaption></figure><figure data-book="b4a" data-kind="portrait" data-cap="Фото 167: Семён Золотарёв." tabindex="0">
+        <img src="assets/img/thumb/b4a-167.jpg" alt="Фото 167: Семён Золотарёв." loading="lazy" width="539" height="697">
+        <figcaption>Фото 167: Семён Золотарёв.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 168: Доклад из Вижая." tabindex="0">
+        <img src="assets/img/thumb/b4a-168.jpg" alt="Фото 168: Доклад из Вижая." loading="lazy" width="1080" height="1324">
+        <figcaption>Фото 168: Доклад из Вижая.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 165: Рекомендации по борьбе с диверсантами." tabindex="0">
+        <img src="assets/img/thumb/b4a-165.jpg" alt="Фото 165: Рекомендации по борьбе с диверсантами." loading="lazy" width="1080" height="423">
+        <figcaption>Фото 165: Рекомендации по борьбе с диверсантами.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 169: Тайна перевала Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b4a-170.jpg" alt="Фото 169: Тайна перевала Дятлова." loading="lazy" width="1024" height="1536">
+        <figcaption>Фото 169: Тайна перевала Дятлова.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 170: Туризм в СССР." tabindex="0">
+        <img src="assets/img/thumb/b4a-171.jpg" alt="Фото 170: Туризм в СССР." loading="lazy" width="1306" height="820">
+        <figcaption>Фото 170: Туризм в СССР.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 171: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4a-172.jpg" alt="Фото 171: Реконструкция событий." loading="lazy" width="1291" height="1937">
+        <figcaption>Фото 171: Реконструкция событий.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 172: Павел Винтонюк." tabindex="0">
+        <img src="assets/img/thumb/b4a-173.jpg" alt="Фото 172: Павел Винтонюк." loading="lazy" width="540" height="405">
+        <figcaption>Фото 172: Павел Винтонюк.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 173: Группа Беркещука." tabindex="0">
+        <img src="assets/img/thumb/b4a-174.jpg" alt="Фото 173: Группа Беркещука." loading="lazy" width="888" height="500">
+        <figcaption>Фото 173: Группа Беркещука.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="фото 174: Из блога Романа Беркещук." tabindex="0">
+        <img src="assets/img/thumb/b4a-175.jpg" alt="фото 174: Из блога Романа Беркещук." loading="lazy" width="1080" height="1080">
+        <figcaption>фото 174: Из блога Романа Беркещук.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 175: Павел Винтонюк." tabindex="0">
+        <img src="assets/img/thumb/b4a-176.jpg" alt="Фото 175: Павел Винтонюк." loading="lazy" width="540" height="405">
+        <figcaption>Фото 175: Павел Винтонюк.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 176: Павел Винтонюк." tabindex="0">
+        <img src="assets/img/thumb/b4a-177.jpg" alt="Фото 176: Павел Винтонюк." loading="lazy" width="600" height="300">
+        <figcaption>Фото 176: Павел Винтонюк.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 177: Роман Беркещук." tabindex="0">
+        <img src="assets/img/thumb/b4a-178.jpg" alt="Фото 177: Роман Беркещук." loading="lazy" width="600" height="474">
+        <figcaption>Фото 177: Роман Беркещук.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 178: Из соцсетей. Один из них Роман Беркещук." tabindex="0">
+        <img src="assets/img/thumb/b4a-179.jpg" alt="Фото 178: Из соцсетей. Один из них Роман Беркещук." loading="lazy" width="1080" height="720">
+        <figcaption>Фото 178: Из соцсетей. Один из них Роман Беркещук.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 179: Роман Беркещук." tabindex="0">
+        <img src="assets/img/thumb/b4a-180.jpg" alt="Фото 179: Роман Беркещук." loading="lazy" width="817" height="410">
+        <figcaption>Фото 179: Роман Беркещук.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 180: Павел Винтонюк." tabindex="0">
+        <img src="assets/img/thumb/b4a-181.jpg" alt="Фото 180: Павел Винтонюк." loading="lazy" width="620" height="349">
+        <figcaption>Фото 180: Павел Винтонюк.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 181: Юрий Кривонищенко." tabindex="0">
+        <img src="assets/img/thumb/b4a-182.jpg" alt="Фото 181: Юрий Кривонищенко." loading="lazy" width="500" height="426">
+        <figcaption>Фото 181: Юрий Кривонищенко.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 182: Юрий Кривонищенко." tabindex="0">
+        <img src="assets/img/thumb/b4a-183.jpg" alt="Фото 182: Юрий Кривонищенко." loading="lazy" width="1280" height="720">
+        <figcaption>Фото 182: Юрий Кривонищенко.</figcaption></figure><figure data-book="b4a" data-kind="portrait" data-cap="Фото 183: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b4a-184.jpg" alt="Фото 183: Игорь Дятлов." loading="lazy" width="436" height="604">
+        <figcaption>Фото 183: Игорь Дятлов.</figcaption></figure><figure data-book="b4a" data-kind="portrait" data-cap="Фото 184: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b4a-185.jpg" alt="Фото 184: Игорь Дятлов." loading="lazy" width="361" height="544">
+        <figcaption>Фото 184: Игорь Дятлов.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 185: Роман Беркещук." tabindex="0">
+        <img src="assets/img/thumb/b4a-186.jpg" alt="Фото 185: Роман Беркещук." loading="lazy" width="1080" height="1080">
+        <figcaption>Фото 185: Роман Беркещук.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 186: Игорь Дятлов." tabindex="0">
+        <img src="assets/img/thumb/b4a-187.jpg" alt="Фото 186: Игорь Дятлов." loading="lazy" width="720" height="1079">
+        <figcaption>Фото 186: Игорь Дятлов.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 187: «Немецкий аэродром» на Эльбрусе." tabindex="0">
+        <img src="assets/img/thumb/b4a-188.jpg" alt="Фото 187: «Немецкий аэродром» на Эльбрусе." loading="lazy" width="800" height="519">
+        <figcaption>Фото 187: «Немецкий аэродром» на Эльбрусе.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 188: Эльбрус времён ВОВ." tabindex="0">
+        <img src="assets/img/thumb/b4a-189.jpg" alt="Фото 188: Эльбрус времён ВОВ." loading="lazy" width="620" height="410">
+        <figcaption>Фото 188: Эльбрус времён ВОВ.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 189: Немецкие горные войска." tabindex="0">
+        <img src="assets/img/thumb/b4a-190.jpg" alt="Фото 189: Немецкие горные войска." loading="lazy" width="620" height="410">
+        <figcaption>Фото 189: Немецкие горные войска.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 190: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4a-191.jpg" alt="Фото 190: Реконструкция событий." loading="lazy" width="1255" height="1883">
+        <figcaption>Фото 190: Реконструкция событий.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 191: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4a-192.jpg" alt="Фото 191: Реконструкция событий." loading="lazy" width="1234" height="1852">
+        <figcaption>Фото 191: Реконструкция событий.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 192: Тибо и Золотарёв из группы Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b4a-193.jpg" alt="Фото 192: Тибо и Золотарёв из группы Дятлова." loading="lazy" width="1200" height="780">
+        <figcaption>Фото 192: Тибо и Золотарёв из группы Дятлова.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 193. Коллективная радиостанция времён СССР." tabindex="0">
+        <img src="assets/img/thumb/b4a-194.jpg" alt="Фото 193. Коллективная радиостанция времён СССР." loading="lazy" width="450" height="412">
+        <figcaption>Фото 193. Коллективная радиостанция времён СССР.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 194:Координаты на перевале Дятлова." tabindex="0">
+        <img src="assets/img/thumb/b4a-195.jpg" alt="Фото 194:Координаты на перевале Дятлова." loading="lazy" width="1005" height="646">
+        <figcaption>Фото 194:Координаты на перевале Дятлова.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 195: Азимут: перевал Дятлова – Ижевск." tabindex="0">
+        <img src="assets/img/thumb/b4a-196.jpg" alt="Фото 195: Азимут: перевал Дятлова – Ижевск." loading="lazy" width="683" height="514">
+        <figcaption>Фото 195: Азимут: перевал Дятлова – Ижевск.</figcaption></figure><figure data-book="b4a" data-kind="map" data-cap="Фото 196: Расстояние от Перевала Дятлова (место стоянки группы) до Ижевска." tabindex="0">
+        <img src="assets/img/wide/b4a-197.jpg" alt="Фото 196: Расстояние от Перевала Дятлова (место стоянки группы) до Ижевска." loading="lazy" width="965" height="637">
+        <figcaption>Фото 196: Расстояние от Перевала Дятлова (место стоянки группы) до Ижевска.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус." tabindex="0">
+        <img src="assets/img/thumb/b4a-198.jpg" alt="Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус." loading="lazy" width="839" height="494">
+        <figcaption>Фото 197: Азимут: перевал Дятлова-Ижевск-Эльбрус.</figcaption></figure><figure data-book="b4a" data-kind="map" data-cap="Фото 198: Расстояние: перевал Дятлова – Эльбрус." tabindex="0">
+        <img src="assets/img/wide/b4a-199.jpg" alt="Фото 198: Расстояние: перевал Дятлова – Эльбрус." loading="lazy" width="630" height="573">
+        <figcaption>Фото 198: Расстояние: перевал Дятлова – Эльбрус.</figcaption></figure><figure data-book="b4a" data-kind="arch" data-cap="Фото 200: Азимут: перевал Дятлова – гора Фишт." tabindex="0">
+        <img src="assets/img/thumb/b4a-200.jpg" alt="Фото 200: Азимут: перевал Дятлова – гора Фишт." loading="lazy" width="637" height="555">
+        <figcaption>Фото 200: Азимут: перевал Дятлова – гора Фишт.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 200: Азимут: перевал Дятлова – гора Фишт." tabindex="0">
+        <img src="assets/img/thumb/b4a-201.jpg" alt="Фото 200: Азимут: перевал Дятлова – гора Фишт." loading="lazy" width="839" height="494">
+        <figcaption>Фото 200: Азимут: перевал Дятлова – гора Фишт.</figcaption></figure><figure data-book="b4a" data-kind="map" data-cap="Фото 201: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." tabindex="0">
+        <img src="assets/img/wide/b4a-202.jpg" alt="Фото 201: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." loading="lazy" width="966" height="649">
+        <figcaption>Фото 201: Фишт – Эльбрус. Расстояние показано через перевал Дятлова.</figcaption></figure><figure data-book="b4a" data-kind="map" data-cap="Фото 202: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." tabindex="0">
+        <img src="assets/img/wide/b4a-203.jpg" alt="Фото 202: Фишт – Эльбрус. Расстояние показано через перевал Дятлова." loading="lazy" width="937" height="631">
+        <figcaption>Фото 202: Фишт – Эльбрус. Расстояние показано через перевал Дятлова.</figcaption></figure><figure data-book="b4a" data-kind="photo" data-cap="Фото 203: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4a-204.jpg" alt="Фото 203: Реконструкция событий." loading="lazy" width="550" height="341">
+        <figcaption>Фото 203: Реконструкция событий.</figcaption></figure><figure data-book="b4b" data-kind="map" data-cap="Фото 204: Расстояние: перевал Дятлова — Чивруай." tabindex="0">
+        <img src="assets/img/wide/b4b-205.jpg" alt="Фото 204: Расстояние: перевал Дятлова — Чивруай." loading="lazy" width="630" height="573">
+        <figcaption>Фото 204: Расстояние: перевал Дятлова — Чивруай.</figcaption></figure><figure data-book="b4b" data-kind="map" data-cap="Фото 205: Расстояние: перевал Дятлова — Чивруай." tabindex="0">
+        <img src="assets/img/wide/b4b-206.jpg" alt="Фото 205: Расстояние: перевал Дятлова — Чивруай." loading="lazy" width="630" height="573">
+        <figcaption>Фото 205: Расстояние: перевал Дятлова — Чивруай.</figcaption></figure><figure data-book="b4b" data-kind="map" data-cap="Фото 206: Расстояние: перевал Дятлова — группа Коровиной." tabindex="0">
+        <img src="assets/img/wide/b4b-207.jpg" alt="Фото 206: Расстояние: перевал Дятлова — группа Коровиной." loading="lazy" width="630" height="573">
+        <figcaption>Фото 206: Расстояние: перевал Дятлова — группа Коровиной.</figcaption></figure><figure data-book="b4b" data-kind="photo" data-cap="Фото 207: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4b-208.jpg" alt="Фото 207: Реконструкция событий." loading="lazy" width="1329" height="1994">
+        <figcaption>Фото 207: Реконструкция событий.</figcaption></figure><figure data-book="b4b" data-kind="photo" data-cap="Фото 208: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4b-209.jpg" alt="Фото 208: Реконструкция событий." loading="lazy" width="1353" height="2030">
+        <figcaption>Фото 208: Реконструкция событий.</figcaption></figure><figure data-book="b4b" data-kind="map" data-cap="Фото 209: Расстояние от перевала Дятлова до группы Шатаевой (Памир)." tabindex="0">
+        <img src="assets/img/wide/b4b-210.jpg" alt="Фото 209: Расстояние от перевала Дятлова до группы Шатаевой (Памир)." loading="lazy" width="625" height="578">
+        <figcaption>Фото 209: Расстояние от перевала Дятлова до группы Шатаевой (Памир).</figcaption></figure><figure data-book="b4b" data-kind="photo" data-cap="Фото 210: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4b-211.jpg" alt="Фото 210: Реконструкция событий." loading="lazy" width="848" height="1264">
+        <figcaption>Фото 210: Реконструкция событий.</figcaption></figure><figure data-book="b4b" data-kind="map" data-cap="Фото 211: Расстояние от перевала Дятлова до группы Орлова (Сохондо)." tabindex="0">
+        <img src="assets/img/wide/b4b-212.jpg" alt="Фото 211: Расстояние от перевала Дятлова до группы Орлова (Сохондо)." loading="lazy" width="625" height="578">
+        <figcaption>Фото 211: Расстояние от перевала Дятлова до группы Орлова (Сохондо).</figcaption></figure><figure data-book="b4b" data-kind="photo" data-cap="Фото 212: Реконструкция событий." tabindex="0">
+        <img src="assets/img/thumb/b4b-213.jpg" alt="Фото 212: Реконструкция событий." loading="lazy" width="1266" height="1898">
+        <figcaption>Фото 212: Реконструкция событий.</figcaption></figure><figure data-book="b4c" data-kind="map" data-cap="Фото 213: Направление: Чивруай — перевал Дятлова — группа Коровиной." tabindex="0">
+        <img src="assets/img/wide/b4c-214.jpg" alt="Фото 213: Направление: Чивруай — перевал Дятлова — группа Коровиной." loading="lazy" width="637" height="555">
+        <figcaption>Фото 213: Направление: Чивруай — перевал Дятлова — группа Коровиной.</figcaption></figure><figure data-book="b4c" data-kind="map" data-cap="Фото 214: Направление: Чивруай — перевал Дятлова — Фишт." tabindex="0">
+        <img src="assets/img/wide/b4c-215.jpg" alt="Фото 214: Направление: Чивруай — перевал Дятлова — Фишт." loading="lazy" width="637" height="507">
+        <figcaption>Фото 214: Направление: Чивруай — перевал Дятлова — Фишт.</figcaption></figure><figure data-book="b4c" data-kind="map" data-cap="Фото 215: Направление: Чивруай — перевал Дятлова — Фишт — группа Коровиной." tabindex="0">
+        <img src="assets/img/wide/b4c-216.jpg" alt="Фото 215: Направление: Чивруай — перевал Дятлова — Фишт — группа Коровиной." loading="lazy" width="623" height="523">
+        <figcaption>Фото 215: Направление: Чивруай — перевал Дятлова — Фишт — группа Коровиной.</figcaption></figure><figure data-book="b4c" data-kind="map" data-cap="Фото 216: Направление: Чивруай — перевал Дятлова — Поп-Иван — Фишт — Эльбрус — группа Коровиной." tabindex="0">
+        <img src="assets/img/wide/b4c-217.jpg" alt="Фото 216: Направление: Чивруай — перевал Дятлова — Поп-Иван — Фишт — Эльбрус — группа Коровиной." loading="lazy" width="630" height="523">
+        <figcaption>Фото 216: Направление: Чивруай — перевал Дятлова — Поп-Иван — Фишт — Эльбрус — группа Коровиной.</figcaption></figure><figure data-book="b4c" data-kind="map" data-cap="Фото 217: Карта появления порталов." tabindex="0">
+        <img src="assets/img/wide/b4c-218.jpg" alt="Фото 217: Карта появления порталов." loading="lazy" width="945" height="638">
+        <figcaption>Фото 217: Карта появления порталов.</figcaption></figure><figure data-book="b4c" data-kind="photo" data-cap="Фото 218: Малый круг группы Коровиной." tabindex="0">
+        <img src="assets/img/thumb/b4c-219.jpg" alt="Фото 218: Малый круг группы Коровиной." loading="lazy" width="325" height="220">
+        <figcaption>Фото 218: Малый круг группы Коровиной.</figcaption></figure><figure data-book="b4c" data-kind="photo" data-cap="Фото 219: Реконструкция расчётов порталов." tabindex="0">
+        <img src="assets/img/thumb/b4c-220.jpg" alt="Фото 219: Реконструкция расчётов порталов." loading="lazy" width="1306" height="1959">
+        <figcaption>Фото 219: Реконструкция расчётов порталов.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 220: Линейный закон по номеру круга." tabindex="0">
+        <img src="assets/img/wide/b4c-221.jpg" alt="Фото 220: Линейный закон по номеру круга." loading="lazy" width="325" height="63">
+        <figcaption>Фото 220: Линейный закон по номеру круга.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 221: Формула экспонента" tabindex="0">
+        <img src="assets/img/wide/b4c-222.jpg" alt="Фото 221: Формула экспонента" loading="lazy" width="501" height="73">
+        <figcaption>Фото 221: Формула экспонента</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 222: Проверка по Шатаевой." tabindex="0">
+        <img src="assets/img/wide/b4c-223.jpg" alt="Фото 222: Проверка по Шатаевой." loading="lazy" width="746" height="55">
+        <figcaption>Фото 222: Проверка по Шатаевой.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 223: Итоговая высотная формула:" tabindex="0">
+        <img src="assets/img/wide/b4c-224.jpg" alt="Фото 223: Итоговая высотная формула:" loading="lazy" width="635" height="154">
+        <figcaption>Фото 223: Итоговая высотная формула:</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 224: Общая формула даты события:" tabindex="0">
+        <img src="assets/img/wide/b4c-225.jpg" alt="Фото 224: Общая формула даты события:" loading="lazy" width="668" height="112">
+        <figcaption>Фото 224: Общая формула даты события:</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 225: проверка Клочкова." tabindex="0">
+        <img src="assets/img/wide/b4c-226.jpg" alt="Фото 225: проверка Клочкова." loading="lazy" width="786" height="219">
+        <figcaption>Фото 225: проверка Клочкова.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 226: Сводная таблица." tabindex="0">
+        <img src="assets/img/wide/b4c-227.jpg" alt="Фото 226: Сводная таблица." loading="lazy" width="1021" height="347">
+        <figcaption>Фото 226: Сводная таблица.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 227: высотный коэффициент к таблице." tabindex="0">
+        <img src="assets/img/wide/b4c-228.jpg" alt="Фото 227: высотный коэффициент к таблице." loading="lazy" width="184" height="36">
+        <figcaption>Фото 227: высотный коэффициент к таблице.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 228: Финальная формула." tabindex="0">
+        <img src="assets/img/wide/b4c-229.jpg" alt="Фото 228: Финальная формула." loading="lazy" width="667" height="99">
+        <figcaption>Фото 228: Финальная формула.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 229: Высотный коэффициент для формулы." tabindex="0">
+        <img src="assets/img/wide/b4c-230.jpg" alt="Фото 229: Высотный коэффициент для формулы." loading="lazy" width="123" height="33">
+        <figcaption>Фото 229: Высотный коэффициент для формулы.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 230: Расчёт портала." tabindex="0">
+        <img src="assets/img/wide/b4c-231.jpg" alt="Фото 230: Расчёт портала." loading="lazy" width="48" height="16">
+        <figcaption>Фото 230: Расчёт портала.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 231: Расчёты Брагинец." tabindex="0">
+        <img src="assets/img/wide/b4c-232.jpg" alt="Фото 231: Расчёты Брагинец." loading="lazy" width="712" height="181">
+        <figcaption>Фото 231: Расчёты Брагинец.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 232: Пересчёт Брагинец 1" tabindex="0">
+        <img src="assets/img/wide/b4c-233.jpg" alt="Фото 232: Пересчёт Брагинец 1" loading="lazy" width="734" height="200">
+        <figcaption>Фото 232: Пересчёт Брагинец 1</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 233: Пересчёт Брагинец 2" tabindex="0">
+        <img src="assets/img/wide/b4c-234.jpg" alt="Фото 233: Пересчёт Брагинец 2" loading="lazy" width="444" height="94">
+        <figcaption>Фото 233: Пересчёт Брагинец 2</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 234: Пересчёт Брагинец 3" tabindex="0">
+        <img src="assets/img/wide/b4c-235.jpg" alt="Фото 234: Пересчёт Брагинец 3" loading="lazy" width="433" height="109">
+        <figcaption>Фото 234: Пересчёт Брагинец 3</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 235: Расчёт Поп-Иван." tabindex="0">
+        <img src="assets/img/wide/b4c-236.jpg" alt="Фото 235: Расчёт Поп-Иван." loading="lazy" width="477" height="108">
+        <figcaption>Фото 235: Расчёт Поп-Иван.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 236: Поп-Иван пересчёт 1." tabindex="0">
+        <img src="assets/img/wide/b4c-237.jpg" alt="Фото 236: Поп-Иван пересчёт 1." loading="lazy" width="515" height="152">
+        <figcaption>Фото 236: Поп-Иван пересчёт 1.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 237: Поп-Иван пересчёт 2." tabindex="0">
+        <img src="assets/img/wide/b4c-238.jpg" alt="Фото 237: Поп-Иван пересчёт 2." loading="lazy" width="439" height="68">
+        <figcaption>Фото 237: Поп-Иван пересчёт 2.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 238: Поп-Иван пересчёт 3." tabindex="0">
+        <img src="assets/img/wide/b4c-239.jpg" alt="Фото 238: Поп-Иван пересчёт 3." loading="lazy" width="439" height="74">
+        <figcaption>Фото 238: Поп-Иван пересчёт 3.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 239: Поп-Иван. Уточнённый расчёт 1." tabindex="0">
+        <img src="assets/img/wide/b4c-240.jpg" alt="Фото 239: Поп-Иван. Уточнённый расчёт 1." loading="lazy" width="540" height="66">
+        <figcaption>Фото 239: Поп-Иван. Уточнённый расчёт 1.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 240: Поп-Иван. Уточнённый расчёт 2." tabindex="0">
+        <img src="assets/img/wide/b4c-241.jpg" alt="Фото 240: Поп-Иван. Уточнённый расчёт 2." loading="lazy" width="596" height="163">
+        <figcaption>Фото 240: Поп-Иван. Уточнённый расчёт 2.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 241: Расчёт Орлов." tabindex="0">
+        <img src="assets/img/wide/b4c-242.jpg" alt="Фото 241: Расчёт Орлов." loading="lazy" width="436" height="108">
+        <figcaption>Фото 241: Расчёт Орлов.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 242: Первый расчёт Орлов." tabindex="0">
+        <img src="assets/img/wide/b4c-243.jpg" alt="Фото 242: Первый расчёт Орлов." loading="lazy" width="406" height="103">
+        <figcaption>Фото 242: Первый расчёт Орлов.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 243: Уточнённый расчёт Орлов 1." tabindex="0">
+        <img src="assets/img/wide/b4c-244.jpg" alt="Фото 243: Уточнённый расчёт Орлов 1." loading="lazy" width="412" height="112">
+        <figcaption>Фото 243: Уточнённый расчёт Орлов 1.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 244: Уточнённый расчёт Орлов 2." tabindex="0">
+        <img src="assets/img/wide/b4c-245.jpg" alt="Фото 244: Уточнённый расчёт Орлов 2." loading="lazy" width="419" height="111">
+        <figcaption>Фото 244: Уточнённый расчёт Орлов 2.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 245: Уточнённый расчёт Орлов 3." tabindex="0">
+        <img src="assets/img/wide/b4c-246.jpg" alt="Фото 245: Уточнённый расчёт Орлов 3." loading="lazy" width="413" height="101">
+        <figcaption>Фото 245: Уточнённый расчёт Орлов 3.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 246: Расчёт Чивруай 1." tabindex="0">
+        <img src="assets/img/wide/b4c-247.jpg" alt="Фото 246: Расчёт Чивруай 1." loading="lazy" width="469" height="112">
+        <figcaption>Фото 246: Расчёт Чивруай 1.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 247: Расчёт Чивруай 2." tabindex="0">
+        <img src="assets/img/wide/b4c-248.jpg" alt="Фото 247: Расчёт Чивруай 2." loading="lazy" width="726" height="54">
+        <figcaption>Фото 247: Расчёт Чивруай 2.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 248: Новый расчёт Чивруай 1." tabindex="0">
+        <img src="assets/img/wide/b4c-249.jpg" alt="Фото 248: Новый расчёт Чивруай 1." loading="lazy" width="452" height="116">
+        <figcaption>Фото 248: Новый расчёт Чивруай 1.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 249: Новый расчёт Чивруай 2" tabindex="0">
+        <img src="assets/img/wide/b4c-250.jpg" alt="Фото 249: Новый расчёт Чивруай 2" loading="lazy" width="679" height="53">
+        <figcaption>Фото 249: Новый расчёт Чивруай 2</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 250: Новый расчёт Чивруай 3." tabindex="0">
+        <img src="assets/img/wide/b4c-251.jpg" alt="Фото 250: Новый расчёт Чивруай 3." loading="lazy" width="475" height="101">
+        <figcaption>Фото 250: Новый расчёт Чивруай 3.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 251: Новый расчёт Чивруай 4." tabindex="0">
+        <img src="assets/img/wide/b4c-252.jpg" alt="Фото 251: Новый расчёт Чивруай 4." loading="lazy" width="708" height="60">
+        <figcaption>Фото 251: Новый расчёт Чивруай 4.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 252: Новый расчёт Чивруай 5." tabindex="0">
+        <img src="assets/img/wide/b4c-253.jpg" alt="Фото 252: Новый расчёт Чивруай 5." loading="lazy" width="473" height="108">
+        <figcaption>Фото 252: Новый расчёт Чивруай 5.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 253: Новый расчёт Чивруай 6." tabindex="0">
+        <img src="assets/img/wide/b4c-254.jpg" alt="Фото 253: Новый расчёт Чивруай 6." loading="lazy" width="426" height="100">
+        <figcaption>Фото 253: Новый расчёт Чивруай 6.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 254: Новая формула." tabindex="0">
+        <img src="assets/img/wide/b4c-255.jpg" alt="Фото 254: Новая формула." loading="lazy" width="559" height="100">
+        <figcaption>Фото 254: Новая формула.</figcaption></figure><figure data-book="b4c" data-kind="formula" data-cap="Фото 255: Новая сводная таблица." tabindex="0">
+        <img src="assets/img/wide/b4c-256.jpg" alt="Фото 255: Новая сводная таблица." loading="lazy" width="1290" height="315">
+        <figcaption>Фото 255: Новая сводная таблица.</figcaption></figure></div>
+    <p class="small muted" style="margin-top:1.6em">Часть сканов формул и таблиц читается только в полном размере — они открыты в <a class="link-u" href="dostup.html">закрытом разделе</a>.</p>
+  </div>
+</section>
+
+<section class="band band--ink" style="padding-top:0">
+  <div class="shell">
+    <div class="note note--dark" id="sources" style="max-width:820px">
+      <p class="note__title">Об источниках</p>
+      <p>Часть кадров в архиве — архивные фотографии, документы, газетные полосы, кадры телевидения и снимки экранов карт. Они приведены как цитаты и в исследовательских целях, с указанием источника там, где он известен.</p>
+      <p class="small" style="color:var(--muted-2)">Остальное — авторские реконструкции и схемы. Если вы правообладатель и хотите уточнить подпись, добавить ссылку на источник или убрать материал — <a class="link-u" href="ob-avtore.html#contacts">напишите автору</a>, поправим.</p>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+  <div class="lb__bar"><span id="lb-count"></span><button class="lb__close" id="lb-close">закрыть</button></div>
+  <div class="lb__img"><img id="lb-img" alt=""></div>
+  <div class="lb__cap" id="lb-cap"></div>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div class="foot__brand">
+      <div class="brand" style="margin-bottom:1.2em"><span class="brand__mark">СН</span><span class="brand__text">Секретов <b>нет</b></span></div>
+      <p>Сайт-приложение к циклу расследований о перевале Дятлова. Не заменяет книги: здесь — обзор, карты, досье и материалы, которых нет в тексте.</p>
+    </div>
+    <div><h4>Разделы</h4><ul>
+      <li><a href="rassledovanie.html">О расследовании</a></li>
+      <li><a href="knigi.html">Книги I–IV</a></li>
+      <li><a href="geografia.html">Другие перевалы</a></li>
+      <li><a href="foto.html">Фотоархив</a></li>
+    </ul></div>
+    <div><h4>Читателям</h4><ul>
+      <li><a href="dostup.html">Вход по коду из книги</a></li>
+      <li><a href="model.html">Как устроена модель</a></li>
+      <li><a href="ob-avtore.html">Об авторе и проекте</a></li>
+      <li><a href="https://author.today/work/602409" rel="noopener" target="_blank">Купить на Author.Today</a></li>
+    </ul></div>
+    <div><h4>Правовое</h4><ul>
+      <li><a href="ob-avtore.html#disclaimer">Дисклеймер</a></li>
+      <li><a href="ob-avtore.html#rights">Права на материалы</a></li>
+      <li><a href="ob-avtore.html#contacts">Связаться</a></li>
+    </ul></div>
+  </div>
+  <div class="shell foot__bottom">
+    <span>© Сергей Подгорных. Тексты и изображения книг цикла.</span>
+    <span>Сделано как приложение к серии, а не замена ей.</span>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

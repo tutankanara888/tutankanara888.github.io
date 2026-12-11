@@ -1,0 +1,330 @@
+(function () {
+  'use strict';
+
+  /* ---------- шапка ---------- */
+  var head = document.getElementById('head');
+  if (head) {
+    var onScroll = function () { head.classList.toggle('is-solid', window.scrollY > 24); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- мобильное меню ---------- */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- появление блоков ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- главы: делегирование (работает и для добавленных из кода) ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.chap__head');
+    if (!btn || btn.tagName !== 'BUTTON') return;
+    var chap = btn.closest('.chap');
+    var open = chap.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---------- фильтры кейсов ---------- */
+  var caseWrap = document.getElementById('cases');
+  var caseFilters = document.getElementById('case-filters');
+  if (caseWrap && caseFilters) {
+    caseFilters.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]');
+      if (!b) return;
+      caseFilters.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      var f = b.dataset.filter;
+      caseWrap.querySelectorAll('.case').forEach(function (card) {
+        card.style.display = (f === 'all' || card.dataset.book === f) ? '' : 'none';
+      });
+    });
+  }
+
+  /* ---------- фотофильтры ---------- */
+  var grid = document.getElementById('photogrid');
+  var kindFilters = document.getElementById('photo-filters');
+  var bookFilters = document.getElementById('book-filters');
+  var search = document.getElementById('photo-search');
+  var state = { kind: 'all', book: 'all', q: '' };
+
+  function applyPhotoFilters() {
+    if (!grid) return;
+    grid.querySelectorAll('figure').forEach(function (f) {
+      var okKind = state.kind === 'all' || f.dataset.kind === state.kind;
+      var okBook = state.book === 'all' || f.dataset.book === state.book;
+      var okQ = !state.q || (f.dataset.cap || '').toLowerCase().indexOf(state.q) !== -1;
+      f.style.display = (okKind && okBook && okQ) ? '' : 'none';
+    });
+  }
+  if (kindFilters) {
+    kindFilters.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kfilter]');
+      if (!b) return;
+      kindFilters.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      state.kind = b.dataset.kfilter;
+      applyPhotoFilters();
+    });
+  }
+  if (bookFilters) {
+    bookFilters.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bfilter]');
+      if (!b) return;
+      bookFilters.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      state.book = b.dataset.bfilter;
+      applyPhotoFilters();
+    });
+  }
+  if (search) {
+    search.addEventListener('input', function () {
+      state.q = search.value.trim().toLowerCase();
+      applyPhotoFilters();
+    });
+  }
+
+  /* ---------- лайтбокс ---------- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbCount = document.getElementById('lb-count');
+  var visible = [];
+  var index = 0;
+
+  function openLb(fig) {
+    if (!lb) return;
+    visible = Array.prototype.slice.call(grid.querySelectorAll('figure')).filter(function (f) { return f.style.display !== 'none'; });
+    index = visible.indexOf(fig);
+    renderLb();
+    lb.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function renderLb() {
+    var fig = visible[index];
+    if (!fig) return;
+    var img = fig.querySelector('img');
+    var src = img.getAttribute('src');
+    if (src.indexOf('/thumb/') !== -1) src = src.replace('/thumb/', '/full/');
+    lbImg.src = src;
+    lbImg.alt = img.alt || '';
+    lbCap.textContent = fig.dataset.cap || '';
+    lbCount.textContent = (index + 1) + ' / ' + visible.length;
+  }
+  function closeLb() {
+    if (!lb) return;
+    lb.classList.remove('is-open');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+  }
+  function step(d) {
+    if (!visible.length) return;
+    index = (index + d + visible.length) % visible.length;
+    renderLb();
+  }
+  if (grid) {
+    grid.addEventListener('click', function (e) {
+      var fig = e.target.closest('figure');
+      if (fig) openLb(fig);
+    });
+    grid.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        var fig = e.target.closest('figure');
+        if (fig) { e.preventDefault(); openLb(fig); }
+      }
+    });
+  }
+  if (lb) {
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb__img')) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+  }
+
+  /* ============================================================
+     Доступ по коду — целиком в браузере.
+     Главы 5+ лежат в data/locked.json, зашифрованном AES-GCM;
+     ключ выводится из кода через PBKDF2.
+     ============================================================ */
+  var SN = (function () {
+    var BASE = location.pathname.indexOf('/private/') !== -1 ? '../' : '';
+    var DATA_URL = BASE + 'data/locked.json';
+    var STORE = 'sn_key';
+    var cached = null;
+
+    function toBytes(b64) {
+      return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); });
+    }
+
+    function load() {
+      if (cached) return Promise.resolve(cached);
+      return fetch(DATA_URL, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('data');
+        return r.json();
+      }).then(function (j) { cached = j; return j; });
+    }
+
+    function derive(code, salt, iterations) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey'])
+        .then(function (base) {
+          return crypto.subtle.deriveKey(
+            { name: 'PBKDF2', salt: toBytes(salt), iterations: iterations, hash: 'SHA-256' },
+            base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+        });
+    }
+
+    function dec(key, d) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: toBytes(d.iv) }, key, toBytes(d.data))
+        .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+    }
+
+    function unlock(code) {
+      return load().then(function (d) {
+        return derive(code, d.salt, d.iterations).then(function (key) {
+          return dec(key, d).then(function (data) {
+            return crypto.subtle.exportKey('raw', key).then(function (raw) {
+              localStorage.setItem(STORE, btoa(String.fromCharCode.apply(null, new Uint8Array(raw))));
+              return data;
+            });
+          });
+        });
+      });
+    }
+
+    function stored() {
+      var s = localStorage.getItem(STORE);
+      if (!s) return Promise.resolve(null);
+      return load().then(function (d) {
+        return crypto.subtle.importKey('raw', toBytes(s), { name: 'AES-GCM' }, false, ['decrypt'])
+          .then(function (key) { return dec(key, d); });
+      }).catch(function () { localStorage.removeItem(STORE); return null; });
+    }
+
+    return {
+      unlock: unlock,
+      stored: stored,
+      isUnlocked: function () { return !!localStorage.getItem(STORE); },
+      lock: function () { localStorage.removeItem(STORE); },
+      home: function () { return BASE + 'index.html'; }
+    };
+  })();
+
+  window.SN = SN;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function renderChap(ch, num) {
+    var claims = (ch.claims && ch.claims.length)
+      ? '<ul class="claims">' + ch.claims.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '';
+    var quote = (ch.quote && ch.quote.text)
+      ? '<blockquote class="blockquote">«' + esc(ch.quote.text) + '»<cite>Книга ' + esc(num) + ', глава ' + ch.n + '</cite></blockquote>' : '';
+    var spoil = ch.spoiler_note
+      ? '<p class="small muted" style="margin-top:1em"><span class="tag">спойлер</span> ' + esc(ch.spoiler_note) + '</p>' : '';
+    var ent = (ch.entities && ch.entities.length)
+      ? '<p class="small muted" style="margin-top:1em">В главе: ' + esc(ch.entities.join(', ')) + '.</p>' : '';
+    var n = String(ch.n);
+    return '<article class="chap" id="ch-' + n + '">' +
+      '<button class="chap__head" aria-expanded="false" aria-controls="chb-' + n + '">' +
+      '<span class="chap__n">гл. ' + (n.length < 2 ? '0' + n : n) + '</span>' +
+      '<span class="chap__title">' + esc(ch.title) + '</span>' +
+      '<span class="chap__toggle">что внутри <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 1v12M1 7h12"/></svg></span>' +
+      '</button><div class="chap__body" id="chb-' + n + '"><p>' + esc(ch.summary) + '</p>' +
+      claims + quote + spoil + ent + '</div></article>';
+  }
+
+  function openBook(shell, data) {
+    var id = shell.dataset.book;
+    var num = shell.dataset.num;
+    var chapters = (data && data[id]) || [];
+    chapters.forEach(function (ch) {
+      var el = shell.querySelector('.chap--locked[data-n="' + ch.n + '"]');
+      if (el) el.outerHTML = renderChap(ch, num);
+    });
+    var note = document.getElementById('access-locked-note');
+    if (note) {
+      note.className = 'access-open';
+      note.innerHTML = '<p><b>Доступ открыт.</b> Все главы книги доступны. <button class="link-btn" data-logout>Выйти</button></p>';
+    }
+  }
+
+  var shell = document.querySelector('.chapters[data-book]');
+  if (shell && SN.isUnlocked()) {
+    SN.stored().then(function (data) { if (data) openBook(shell, data); });
+  }
+
+  /* кабинет: без кода — на страницу входа */
+  if (location.pathname.indexOf('/private/') !== -1 && !SN.isUnlocked()) {
+    location.replace('../dostup.html');
+  }
+
+  /* ---------- форма входа ---------- */
+  var form = document.getElementById('access-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('code');
+      var msg = document.getElementById('access-msg');
+      var btn = document.getElementById('access-submit');
+      var code = (input.value || '').trim();
+      if (!code) {
+        msg.textContent = 'Введите код из книги.';
+        msg.className = 'access__msg is-error';
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = 'Проверяем…';
+      msg.className = 'access__msg';
+      SN.unlock(code).then(function () {
+        msg.textContent = 'Код принят. Открываем кабинет…';
+        msg.className = 'access__msg is-ok';
+        var next = new URLSearchParams(location.search).get('next');
+        window.location.href = next || 'private/index.html';
+      }).catch(function () {
+        msg.textContent = 'Код не подошёл. Проверьте последнюю главу четвёртой книги.';
+        msg.className = 'access__msg is-error';
+        btn.disabled = false;
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-logout]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      SN.lock();
+      window.location.href = SN.home();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-logout]');
+    if (!b) return;
+    SN.lock();
+    window.location.href = SN.home();
+  });
+})();
