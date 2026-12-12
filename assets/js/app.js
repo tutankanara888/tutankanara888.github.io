@@ -345,7 +345,11 @@
       var b = (im.getAttribute('src') || '').split('/').pop().replace('.jpg', '');
       if (b) have[b] = 1;
     });
-    var html = data.photos.filter(function (p) { return !have[p.base]; }).map(renderPhoto).join('');
+    var html = data.photos.filter(function (p) {
+      if (have[p.base]) return false;
+      have[p.base] = 1;
+      return true;
+    }).map(renderPhoto).join('');
     grid.insertAdjacentHTML('beforeend', html);
     updatePhotoCounts();
     applyPhotoFilters();
