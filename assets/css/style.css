@@ -516,3 +516,11 @@ p:last-child{margin-bottom:0}
 .code-only{display:none !important}
 body.is-unlocked .code-only{display:revert !important}
 @media (max-width:860px){.head-access{margin-left:auto;font-size:.6rem;padding:.4em .55em}}
+
+/* секретный раздел в меню — виден только с кодом */
+.nav__secret{display:none;align-items:center;gap:.45em;color:var(--red-2);white-space:nowrap}
+body.is-unlocked .nav__secret{display:inline-flex}
+.nav__secret:hover{color:var(--paper)}
+.nav__secret-dot{width:6px;height:6px;border-radius:50%;background:var(--red-2);box-shadow:0 0 6px rgba(196,68,58,.8);flex:none}
+.nav__secret-badge{font-style:normal;font-family:var(--sans);font-size:.53rem;letter-spacing:.08em;
+  text-transform:uppercase;border:1px solid rgba(196,68,58,.5);color:var(--red-2);padding:.18em .4em;border-radius:2px}

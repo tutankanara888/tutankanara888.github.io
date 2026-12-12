@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b0e0f">
 <link rel="preload" href="assets/fonts/unbounded-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=587edcd7">
+<link rel="stylesheet" href="assets/css/style.css?v=c8d912e3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-photo">
@@ -23,7 +23,7 @@
     <span class="brand__mark"><span>СН</span></span>
     <span class="brand__text">Секретов <b>нет</b></span>
   </a>
-  <nav class="nav" id="nav" aria-label="Основная навигация"><a href="rassledovanie.html">Расследование</a><a href="knigi.html">Книги</a><a href="geografia.html">География</a><a href="foto.html" aria-current="page">Фотоархив</a><a href="materialy.html">Материалы</a><a href="model.html">Модель</a></nav>
+  <nav class="nav" id="nav" aria-label="Основная навигация"><a href="rassledovanie.html">Расследование</a><a href="knigi.html">Книги</a><a href="geografia.html">География</a><a href="foto.html" aria-current="page">Фотоархив</a><a href="materialy.html">Материалы</a><a href="model.html">Модель</a><a class="nav__secret" href="private/index.html"><span class="nav__secret-dot" aria-hidden="true"></span>Секретный раздел<i class="nav__secret-badge">программа</i></a></nav>
   <div class="head-access" id="access-state" data-login="dostup.html">
     <span class="head-access__dot" aria-hidden="true"></span>
     <span class="head-access__label" id="access-label">гостевой доступ</span>
@@ -38,13 +38,13 @@
     <p class="kicker">Фотоархив</p>
     <h1 class="h1">Все иллюстрации цикла</h1>
     <p class="lead" style="margin-top:1.2em;color:#c9cdc8;max-width:54ch">Кадры из четырёх книг: архивные фотографии, портреты участников, документы, реконструкции и сканы расчётов. Подписи — авторские.</p>
-    <div class="meta" style="margin-top:1.2em" id="photo-summary">115 изображений открыто · ещё 138 — по коду · реконструкций — 33 · архивных кадров — 35 · портретов — 22</div>
+    <div class="meta" style="margin-top:1.2em" id="photo-summary">115 изображений открыто · ещё 138 — по коду · реконструкций — 33 · архивных кадров — 33 · портретов — 24</div>
   </div>
 </section>
 
 <section class="band band--ink" style="padding-top:clamp(28px,4vw,48px)">
   <div class="shell">
-    <div style="display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:1em" id="photo-filters"><button class="chip" data-kfilter="recon">реконструкция <span class="chip__count" data-count="recon">33</span></button><button class="chip" data-kfilter="arch">архив <span class="chip__count" data-count="arch">35</span></button><button class="chip" data-kfilter="portrait">портрет <span class="chip__count" data-count="portrait">22</span></button><button class="chip" data-kfilter="doc">документ <span class="chip__count" data-count="doc">1</span></button><button class="chip" data-kfilter="map">карта <span class="chip__count" data-count="map">0</span></button><button class="chip" data-kfilter="formula">расчёт <span class="chip__count" data-count="formula">0</span></button></div>
+    <div style="display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:1em" id="photo-filters"><button class="chip" data-kfilter="recon">реконструкция <span class="chip__count" data-count="recon">33</span></button><button class="chip" data-kfilter="arch">архив <span class="chip__count" data-count="arch">33</span></button><button class="chip" data-kfilter="portrait">портрет <span class="chip__count" data-count="portrait">24</span></button><button class="chip" data-kfilter="doc">документ <span class="chip__count" data-count="doc">1</span></button><button class="chip" data-kfilter="map">карта <span class="chip__count" data-count="map">0</span></button><button class="chip" data-kfilter="formula">расчёт <span class="chip__count" data-count="formula">0</span></button></div>
     <div style="display:flex;gap:.5em;flex-wrap:wrap;align-items:center;margin-bottom:1.2em">
       <div style="display:flex;gap:.4em;flex-wrap:wrap" id="book-filters"><button class="chip chip--dark is-active" data-bfilter="b1">книга I <span class="chip__count" data-bcount="b1">43</span></button><button class="chip chip--dark" data-bfilter="b2">книга II <span class="chip__count" data-bcount="b2">28</span></button><button class="chip chip--dark" data-bfilter="b3">книга III <span class="chip__count" data-bcount="b3">20</span></button><button class="chip chip--dark" data-bfilter="b4">книга IV <span class="chip__count" data-bcount="b4">24</span></button></div>
       <input id="photo-search" type="search" placeholder="поиск по подписи" aria-label="Поиск по подписи" style="margin-left:auto;background:transparent;border:1px solid var(--line-d);color:var(--paper);padding:.55em .8em;font-family:var(--serif);font-size:.85rem;min-width:220px">
@@ -60,7 +60,7 @@
         <img src="assets/img/thumb/b1-004.jpg" data-full="assets/img/full/b1-004.jpg" alt="Фото 4: Поход группы Дятлова." loading="lazy" width="700" height="466">
         <figcaption>Фото 4: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="arch" data-chapter="1" data-cap="Фото 5: Поход группы Дятлова." tabindex="0">
         <img src="assets/img/thumb/b1-005.jpg" data-full="assets/img/full/b1-005.jpg" alt="Фото 5: Поход группы Дятлова." loading="lazy" width="700" height="470">
-        <figcaption>Фото 5: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="arch" data-chapter="1" data-cap="Фото 6: Игорь Дятлов (руководитель группы)." tabindex="0">
+        <figcaption>Фото 5: Поход группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-chapter="1" data-cap="Фото 6: Игорь Дятлов (руководитель группы)." tabindex="0">
         <img src="assets/img/thumb/b1-006.jpg" data-full="assets/img/full/b1-006.jpg" alt="Фото 6: Игорь Дятлов (руководитель группы)." loading="lazy" width="260" height="347">
         <figcaption>Фото 6: Игорь Дятлов (руководитель группы).</figcaption></figure><figure data-book="b1" data-kind="portrait" data-chapter="1" data-cap="Фото 7: Юрий Дорошенко" tabindex="0">
         <img src="assets/img/thumb/b1-007.jpg" data-full="assets/img/full/b1-007.jpg" alt="Фото 7: Юрий Дорошенко" loading="lazy" width="152" height="200">
@@ -110,7 +110,7 @@
         <img src="assets/img/thumb/b1-029.jpg" data-full="assets/img/full/b1-029.jpg" alt="Фото 29: Реконструкция событий." loading="lazy" width="1024" height="1024">
         <figcaption>Фото 29: Реконструкция событий.</figcaption></figure><figure data-book="b1" data-kind="photo" data-chapter="3" data-cap="Фото 30: Палатка группы Дятлова." tabindex="0">
         <img src="assets/img/thumb/b1-030.jpg" data-full="assets/img/full/b1-030.jpg" alt="Фото 30: Палатка группы Дятлова." loading="lazy" width="476" height="357">
-        <figcaption>Фото 30: Палатка группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="arch" data-chapter="3" data-cap="Фото 31: Виктор Степанович Гребенников." tabindex="0">
+        <figcaption>Фото 30: Палатка группы Дятлова.</figcaption></figure><figure data-book="b1" data-kind="portrait" data-chapter="3" data-cap="Фото 31: Виктор Степанович Гребенников." tabindex="0">
         <img src="assets/img/thumb/b1-031.jpg" data-full="assets/img/full/b1-031.jpg" alt="Фото 31: Виктор Степанович Гребенников." loading="lazy" width="620" height="593">
         <figcaption>Фото 31: Виктор Степанович Гребенников.</figcaption></figure><figure data-book="b1" data-kind="photo" data-chapter="3" data-cap="Фото 32: Антигравитационная платформа Гребенникова." tabindex="0">
         <img src="assets/img/thumb/b1-032.jpg" data-full="assets/img/full/b1-032.jpg" alt="Фото 32: Антигравитационная платформа Гребенникова." loading="lazy" width="1216" height="509">
@@ -329,6 +329,6 @@
     <span>Сделано как приложение к серии, а не замена ей.</span>
   </div>
 </footer>
-<script src="assets/js/app.js?v=e7f335a9" defer></script>
+<script src="assets/js/app.js?v=f18eb935" defer></script>
 </body>
 </html>

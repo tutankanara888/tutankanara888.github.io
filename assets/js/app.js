@@ -365,7 +365,9 @@
       var b = (im.getAttribute('src') || '').split('/').pop().replace('.jpg', '');
       if (b) have[b] = 1;
     });
+    var allowed = grid.dataset && grid.dataset.kinds ? grid.dataset.kinds.split(',') : null;
     var html = data.photos.filter(function (p) {
+      if (allowed && allowed.indexOf(p.kind) === -1) return false;
       if (have[p.base]) return false;
       have[p.base] = 1;
       return true;
@@ -495,6 +497,9 @@
 
   /* ---------- форма входа ---------- */
   var form = document.getElementById('access-form');
+  if (form && SN.isUnlocked()) {
+    window.location.replace('private/index.html');
+  }
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
