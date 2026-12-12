@@ -65,7 +65,7 @@
   var kindFilters = document.getElementById('photo-filters');
   var bookFilters = document.getElementById('book-filters');
   var search = document.getElementById('photo-search');
-  var state = { kind: 'all', book: 'b1', q: '' };
+  var state = { kind: 'all', book: 'all', q: '' };
 
   function applyPhotoFilters() {
     if (!grid) return;
@@ -344,7 +344,7 @@
     });
     refreshFilterChips();
     document.querySelectorAll('[data-bcount]').forEach(function (el) {
-      el.textContent = byBook[el.dataset.bcount] || 0;
+      el.textContent = el.dataset.bcount === 'all' ? figs.length : (byBook[el.dataset.bcount] || 0);
     });
   }
 
