@@ -306,9 +306,11 @@
     }
   }
 
+  var ASSET = location.pathname.indexOf('/private/') !== -1 ? '../' : '';
+
   function photoSrc(p) {
     var wide = p.kind === 'formula' || p.kind === 'map' || p.kind === 'doc';
-    return 'assets/img/' + (wide ? 'wide' : 'thumb') + '/' + p.base + '.jpg';
+    return ASSET + 'assets/img/' + (wide ? 'wide' : 'thumb') + '/' + p.base + '.jpg';
   }
 
   function renderPhoto(p) {
@@ -364,7 +366,7 @@
       filters.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
       if (chip) chip.classList.add('is-active');
       matGrid.innerHTML = album.photos.map(function (ph) {
-        var dir = 'assets/materials/' + album.id + '/';
+        var dir = ASSET + 'assets/materials/' + album.id + '/';
         return '<figure data-full="' + dir + ph.file + '.jpg" data-cap="" tabindex="0">' +
           '<img src="' + dir + ph.file + '-t.jpg" loading="lazy" alt=""></figure>';
       }).join('');
@@ -437,7 +439,7 @@
     if (!fig) return;
     var img = fig.querySelector('img');
     if (img) {
-      img.src = 'assets/img/art/map1.jpg';
+      img.src = ASSET + 'assets/img/art/map1.jpg';
       img.alt = 'Карта появления порталов';
     }
     var cap = fig.querySelector('figcaption');
