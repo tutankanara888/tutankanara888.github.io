@@ -65,7 +65,7 @@
   var kindFilters = document.getElementById('photo-filters');
   var bookFilters = document.getElementById('book-filters');
   var search = document.getElementById('photo-search');
-  var state = { kind: 'all', book: 'all', q: '' };
+  var state = { kind: 'all', book: 'b1', q: '' };
 
   function applyPhotoFilters() {
     if (!grid) return;
@@ -309,13 +309,18 @@
   var ASSET = location.pathname.indexOf('/private/') !== -1 ? '../' : '';
 
   function photoSrc(p) {
-    var wide = p.kind === 'formula' || p.kind === 'map' || p.kind === 'doc';
-    return ASSET + 'assets/img/' + (wide ? 'wide' : 'thumb') + '/' + p.base + '.jpg';
+    var sub = p.asset || ((p.kind === 'formula' || p.kind === 'map' || p.kind === 'doc') ? 'wide' : 'thumb');
+    return ASSET + 'assets/img/' + sub + '/' + p.base + '.jpg';
+  }
+
+  function photoFull(p) {
+    if (!p.full) return '';
+    return ASSET + 'assets/img/' + p.full + '/' + p.base + '.jpg';
   }
 
   function renderPhoto(p) {
     return '<figure data-book="' + p.book + '" data-kind="' + p.kind + '" data-chapter="' +
-      (p.chapter_num || 0) + '" data-cap="' + esc(p.caption) + '" tabindex="0">' +
+      (p.chapter_num || 0) + '" data-full="' + photoFull(p) + '" data-cap="' + esc(p.caption) + '" tabindex="0">' +
       '<img src="' + photoSrc(p) + '" alt="' + esc(p.caption) + '" loading="lazy">' +
       '<figcaption>' + esc(p.caption) + '</figcaption></figure>';
   }
