@@ -531,3 +531,7 @@ body.is-unlocked .nav__secret{display:inline-flex}
   .head-access{margin-left:.5em;font-size:.62rem;padding:.42em .55em}
   .nav__secret-badge{font-size:.5rem;padding:.14em .32em}
 }
+
+/* «Модель» — только по коду */
+.nav__code{display:none}
+body.is-unlocked .nav__code{display:inline-flex;align-items:center}

@@ -492,13 +492,17 @@
 
   /* кабинет: без кода — на страницу входа */
   if (location.pathname.indexOf('/private/') !== -1 && !SN.isUnlocked()) {
-    location.replace('../dostup.html');
+    var back = location.pathname.replace(/^\//, '');
+    location.replace('../dostup.html?next=' + encodeURIComponent(back));
   }
 
   /* ---------- форма входа ---------- */
   var form = document.getElementById('access-form');
+  function safeNext(value) {
+    return value && /^[a-z0-9_\-\/]+\.html$/i.test(value) ? value : '';
+  }
   if (form && SN.isUnlocked()) {
-    window.location.replace('private/index.html');
+    window.location.replace(safeNext(new URLSearchParams(location.search).get('next')) || 'private/index.html');
   }
   if (form) {
     form.addEventListener('submit', function (e) {
