@@ -80,9 +80,14 @@
     kindFilters.addEventListener('click', function (e) {
       var b = e.target.closest('[data-kfilter]');
       if (!b) return;
+      var wasActive = b.classList.contains('is-active');
       kindFilters.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
-      b.classList.add('is-active');
-      state.kind = b.dataset.kfilter;
+      if (wasActive) {
+        state.kind = 'all';
+      } else {
+        b.classList.add('is-active');
+        state.kind = b.dataset.kfilter;
+      }
       applyPhotoFilters();
     });
   }
