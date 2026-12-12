@@ -340,7 +340,12 @@
 
   function addLockedPhotos(data) {
     if (!grid || !data || !data.photos || !data.photos.length) return;
-    var html = data.photos.map(renderPhoto).join('');
+    var have = {};
+    grid.querySelectorAll('figure img').forEach(function (im) {
+      var b = (im.getAttribute('src') || '').split('/').pop().replace('.jpg', '');
+      if (b) have[b] = 1;
+    });
+    var html = data.photos.filter(function (p) { return !have[p.base]; }).map(renderPhoto).join('');
     grid.insertAdjacentHTML('beforeend', html);
     updatePhotoCounts();
     applyPhotoFilters();
