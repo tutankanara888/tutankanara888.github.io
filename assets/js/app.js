@@ -102,7 +102,7 @@
       applyPhotoFilters();
     });
   }
-  if (grid) applyPhotoFilters();
+  if (grid) { applyPhotoFilters(); refreshFilterChips(); }
 
   /* ---------- лайтбокс ---------- */
   var lb = document.getElementById('lightbox');
@@ -320,22 +320,32 @@
       '<figcaption>' + esc(p.caption) + '</figcaption></figure>';
   }
 
+  function refreshFilterChips() {
+    if (!grid) return;
+    var figs = grid.querySelectorAll('figure');
+    var byKind = {};
+    figs.forEach(function (f) {
+      byKind[f.dataset.kind] = (byKind[f.dataset.kind] || 0) + 1;
+    });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var n = el.dataset.count === 'all' ? figs.length : (byKind[el.dataset.count] || 0);
+      el.textContent = n;
+      var chip = el.closest('[data-kfilter]');
+      if (chip) chip.hidden = n === 0;
+    });
+  }
+
   function updatePhotoCounts() {
     if (!grid) return;
     var figs = grid.querySelectorAll('figure');
-    var byKind = {}, byBook = {};
+    var byBook = {};
     figs.forEach(function (f) {
-      byKind[f.dataset.kind] = (byKind[f.dataset.kind] || 0) + 1;
       byBook[f.dataset.book] = (byBook[f.dataset.book] || 0) + 1;
     });
-    document.querySelectorAll('[data-count]').forEach(function (el) {
-      el.textContent = el.dataset.count === 'all' ? figs.length : (byKind[el.dataset.count] || 0);
-    });
+    refreshFilterChips();
     document.querySelectorAll('[data-bcount]').forEach(function (el) {
       el.textContent = byBook[el.dataset.bcount] || 0;
     });
-    var sum = document.getElementById('photo-summary');
-    if (sum) sum.textContent = figs.length + ' изображений открыто';
   }
 
   function addLockedPhotos(data) {
