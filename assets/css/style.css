@@ -646,3 +646,9 @@ body.is-unlocked .nav__code{display:inline-flex;align-items:center}
 .obook{align-items:start}
 .obook__cover{align-self:start;background:none}
 @media (max-width:520px){.obook__ann{font-size:.86rem}}
+/* на телефоне — обложка сверху, текст во всю ширину */
+@media (max-width:560px){
+  .obook{grid-template-columns:1fr;gap:14px}
+  .obook__cover{max-width:132px}
+  .obook__ann{font-size:.92rem;line-height:1.6}
+}
