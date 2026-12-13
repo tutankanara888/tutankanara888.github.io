@@ -886,65 +886,76 @@ function cacheKey(lat, lon) {
   return lat.toFixed(5) + "," + lon.toFixed(5);
 }
 
+async function fetchJsonWithTimeout(url, options, timeoutMs) {
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs);
+  try {
+    const opts = Object.assign({}, options || {});
+    if (ctrl) opts.signal = ctrl.signal;
+    const resp = await fetch(url, opts);
+    if (!resp.ok) return null;
+    return await resp.json();
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function parseElevations(data) {
+  if (!data) return null;
+  if (Array.isArray(data.elevation)) {
+    return data.elevation.map(function (v) {
+      return (v === null || v === undefined) ? 0 : v;
+    });
+  }
+  if (Array.isArray(data.results)) {
+    return data.results.map(function (r) {
+      const v = r ? r.elevation : null;
+      return (v === null || v === undefined) ? 0 : v;
+    });
+  }
+  return null;
+}
+
 async function fetchElevationBatch(points) {
   if (!points || points.length === 0) return [];
-  const maxPerRequest = 100;
+  const maxPerRequest = 100;          // предел open-meteo: 100 координат за запрос
   const results = [];
 
   for (let i = 0; i < points.length; i += maxPerRequest) {
     const chunk = points.slice(i, i + maxPerRequest);
     let chunkResults = null;
 
-    try {
-      const body = { locations: chunk.map(p => ({ latitude: p[0], longitude: p[1] })) };
-      const resp = await fetch('https://api.open-elevation.com/api/v1/lookup', {
+    // основной источник — open-meteo: быстрее и без POST
+    const lats = chunk.map(function (p) { return p[0].toFixed(5); }).join(',');
+    const lons = chunk.map(function (p) { return p[1].toFixed(5); }).join(',');
+    const data = await fetchJsonWithTimeout(
+      'https://api.open-meteo.com/v1/elevation?latitude=' + lats + '&longitude=' + lons,
+      null, 20000);
+    chunkResults = parseElevations(data);
+    if (chunkResults && chunkResults.length !== chunk.length) chunkResults = null;
+
+    // запасной источник — open-elevation
+    if (!chunkResults || chunkResults.every(function (v) { return v === 0; })) {
+      const body = { locations: chunk.map(function (p) { return { latitude: p[0], longitude: p[1] }; }) };
+      const alt = await fetchJsonWithTimeout('https://api.open-elevation.com/api/v1/lookup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        if (data.results && Array.isArray(data.results) &&
-            data.results.length === chunk.length) {
-          chunkResults = data.results.map(r => {
-            const el = r.elevation;
-            return (el === null || el === undefined) ? 0 : el;
-          });
-        }
-      }
-    } catch (e) {
-      console.warn('Open-Elevation batch failed:', e);
-    }
-
-    if (!chunkResults || chunkResults.every(v => v === 0)) {
-      try {
-        const lats = chunk.map(p => p[0].toFixed(5)).join(',');
-        const lons = chunk.map(p => p[1].toFixed(5)).join(',');
-        const url = 'https://api.open-meteo.com/v1/elevation?latitude=' +
-                    lats + '&longitude=' + lons;
-        const resp = await fetch(url);
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data.elevation && Array.isArray(data.elevation) &&
-              data.elevation.length === chunk.length) {
-            chunkResults = data.elevation.map(el => {
-              return (el === null || el === undefined) ? 0 : el;
-            });
-          }
-        }
-      } catch (e) {
-        console.warn('Open-Meteo batch failed:', e);
-      }
+      }, 20000);
+      const parsed = parseElevations(alt);
+      if (parsed && parsed.length === chunk.length) chunkResults = parsed;
     }
 
     if (chunkResults) {
-      chunkResults.forEach(v => results.push(v));
+      chunkResults.forEach(function (v) { results.push(v); });
     } else {
-      chunk.forEach(() => results.push(0));
+      chunk.forEach(function () { results.push(0); });
     }
 
     if (i + maxPerRequest < points.length) {
-      await new Promise(r => setTimeout(r, 150));
+      await new Promise(function (r) { setTimeout(r, 80); });
     }
   }
 
@@ -1846,10 +1857,20 @@ async function toggleCoverage() {
   }
   if (coverageLoading) return;
   coverageLoading = true;
-  await loadCoverageData();
-  coverageLoading = false;
-  coverageLoaded = true;
-  renderCoverage();
+  setCoverageStatus("загрузка 0/" + Math.ceil((12 * POINTS_PER_CIRCLE) / 100) + " · 0%", "#e67e22");
+  try {
+    await loadCoverageData();
+  } finally {
+    coverageLoading = false;
+  }
+  let drawn = renderCoverage();
+  // если сервис высот не ответил — разрешаем повторить, сняв и поставив галочку
+  coverageLoaded = drawn > 0;
+  // на телефонах карта иногда не перерисовывается сама — подталкиваем
+  setTimeout(function () {
+    if (map) { map.invalidateSize(); }
+    renderCoverage();
+  }, 250);
 }
 
 async function loadCoverageData() {
@@ -1887,7 +1908,8 @@ async function loadCoverageData() {
     const start = b * batchSize;
     const end = Math.min(start + batchSize, total);
     const batch = toFetch.slice(start, end);
-    setCoverageStatus("загрузка " + (b + 1) + "/" + numBatches + "…", "#e67e22");
+    const pct = Math.round((start / total) * 100);
+    setCoverageStatus("загрузка " + (b + 1) + "/" + numBatches + " · " + pct + "%", "#e67e22");
     try {
       const elevations = await fetchElevationBatch(batch.map(s => [s.lat, s.lng]));
       batch.forEach((s, i) => { s.elev = elevations[i]; });
@@ -1895,7 +1917,7 @@ async function loadCoverageData() {
       console.error("Batch " + b + " failed:", e);
       batch.forEach(s => { s.elev = null; });
     }
-    if (b < numBatches - 1) await new Promise(r => setTimeout(r, 150));
+    if (b < numBatches - 1) await new Promise(r => setTimeout(r, 80));
   }
 
   for (let n = 1; n <= 12; n++) {
@@ -1984,10 +2006,11 @@ function renderCoverage() {
   }
 
   if (validCount === 0) {
-    setCoverageStatus("нет данных: API не вернул высоты", "#c0392b");
+    setCoverageStatus("нет данных: сервис высот не ответил", "#c0392b");
   } else {
     setCoverageStatus("точек в зоне: " + validCount, "#27ae60");
   }
+  return validCount;
 }
 
 // ============================================================
