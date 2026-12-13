@@ -624,3 +624,12 @@ body.is-unlocked .nav__code{display:inline-flex;align-items:center}
 @media (max-width:980px){
   .nav__secret{font-size:.56rem}
 }
+@media (max-width:1700px){
+  .site-head{gap:clamp(8px,.9vw,14px)}
+  .nav{gap:clamp(8px,.85vw,14px);min-width:0}
+  .nav a{font-size:.62rem;letter-spacing:.035em;white-space:nowrap}
+  .head-access{margin-left:.6em;padding:.36em .5em;gap:.4em}
+  .head-access__label{display:none}
+  .head-access__btn{font-size:.6rem}
+  .nav__secret-badge{display:none}
+}
