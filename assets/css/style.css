@@ -564,3 +564,32 @@ body.is-unlocked .nav__code{display:inline-flex;align-items:center}
 .sec-block .kicker{color:var(--red)}
 @media (max-width:1000px){.subsec-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.subsec-grid{grid-template-columns:1fr}.subsec{min-height:200px}}
+/* ===== другие книги автора ===== */
+.obook-group{margin-bottom:clamp(44px,6vw,76px)}
+.obook-group:last-of-type{margin-bottom:0}
+.obook-group .kicker{color:var(--red);margin-bottom:.5em}
+.obook-group .h2{margin-bottom:clamp(20px,2.6vw,32px)}
+.obooks{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-p);border:1px solid var(--line-p)}
+.obook{display:grid;grid-template-columns:150px 1fr;gap:clamp(18px,2.2vw,28px);padding:clamp(18px,2.2vw,26px);background:var(--paper);text-decoration:none;color:inherit;transition:background .2s}
+.obook:hover{background:var(--paper-2)}
+.obook__cover{margin:0;background:var(--ink-3);overflow:hidden}
+.obook__cover img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.obook__body{display:flex;flex-direction:column;gap:.5em;min-width:0}
+.obook__title{font-family:var(--sans);font-weight:400;font-size:1.06rem;line-height:1.25;letter-spacing:-.01em;margin:0}
+.obook__meta{font-family:var(--sans);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin:0}
+.obook__ann{font-size:.88rem;line-height:1.55;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.obook__go{display:inline-flex;align-items:center;gap:.5em;margin-top:auto;padding-top:.9em;font-family:var(--sans);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.obook__arrow svg{width:22px;height:9px;display:block}
+@media (max-width:900px){.obooks{grid-template-columns:1fr}}
+@media (max-width:520px){.obook{grid-template-columns:110px 1fr}.obook__ann{-webkit-line-clamp:4}}
+/* компактный хедер при большом числе пунктов меню */
+@media (max-width:1560px){
+  .site-head{gap:clamp(10px,1.2vw,20px)}
+  .nav{gap:clamp(7px,.9vw,13px)}
+  .nav a{font-size:.68rem;letter-spacing:.06em}
+  .brand__text{font-size:.82rem}
+}
+@media (max-width:1320px){
+  .nav a{font-size:.62rem;letter-spacing:.04em}
+  .head-access{font-size:.6rem;padding:.4em .5em}
+}
