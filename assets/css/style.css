@@ -593,3 +593,16 @@ body.is-unlocked .nav__code{display:inline-flex;align-items:center}
   .nav a{font-size:.62rem;letter-spacing:.04em}
   .head-access{font-size:.6rem;padding:.4em .5em}
 }
+/* мобильная шапка: убираем длинную подпись, чтобы всё влезало */
+@media (max-width:860px){
+  .head-access{margin-left:auto;padding:.36em .5em;gap:.45em}
+  .head-access__label{display:none}
+  .head-access__btn{font-size:.6rem}
+  .burger{margin-left:.5em}
+  .brand__text{font-size:.64rem;letter-spacing:.1em}
+  .brand__mark{width:30px;height:30px;font-size:.56rem}
+}
+@media (max-width:420px){
+  .brand__text{font-size:.58rem}
+  .head-access__dot{display:none}
+}
