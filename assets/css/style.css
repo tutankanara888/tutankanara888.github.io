@@ -642,3 +642,7 @@ body.is-unlocked .nav__code{display:inline-flex;align-items:center}
   .nav.is-open a{padding:.8em 0;font-size:.9rem;width:100%;border-bottom:1px solid var(--line-d);white-space:normal}
   .head-access{margin-left:auto}
 }
+/* обложка не растягивается на всю высоту карточки */
+.obook{align-items:start}
+.obook__cover{align-self:start;background:none}
+@media (max-width:520px){.obook__ann{font-size:.86rem}}
