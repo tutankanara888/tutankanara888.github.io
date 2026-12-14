@@ -668,3 +668,16 @@ body.is-unlocked .nav__code{display:inline-flex;align-items:center}
 .author-strip__text b{color:var(--text);font-weight:600}
 .author-strip__link{margin-left:auto;font-family:var(--sans);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 @media (max-width:600px){.author-strip__link{margin-left:0}}
+/* строка об авторе: не даём тексту вылезать за экран */
+.author-strip{row-gap:6px}
+.author-strip__text{flex:1 1 220px;min-width:0;max-width:60ch}
+.author-strip__photo{width:40px;height:40px}
+@media (max-width:600px){
+  .author-strip{padding-top:14px}
+  .author-strip__text{font-size:.82rem}
+  .author-strip__link{margin-left:auto}
+}
+/* блок биографии на странице автора */
+@media (max-width:820px){
+  .author__photo{max-width:100%;width:min(320px,100%)}
+}
